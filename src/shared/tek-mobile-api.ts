@@ -40,11 +40,12 @@ export async function requestTekJson(url: string): Promise<unknown> {
   }
 }
 
+// The 1 GB query includes the full ordinary mobile-plan list, paginated by Tek.
+// Stop explicitly if it outgrows our finite bound; never silently publish half.
+export const TEK_CATALOGUE_MAX_PAGES = 8;
 export async function getTekCataloguePlans(requestJson: JsonRequest): Promise<Record<string, unknown>[]> {
-  // The 1 GB query includes the full ordinary mobile-plan list, paginated by Tek.
-  // Stop explicitly if it outgrows our finite bound; never silently publish half.
   const first = readTekPage(await requestJson(tekPlansUrl(1), { credentials: "omit" }));
-  if (first.pages > 8) throw new Error("Tek operatører: listen overstiger 8 sider");
+  if (first.pages > TEK_CATALOGUE_MAX_PAGES) throw new Error(`Tek operatører: listen overstiger ${TEK_CATALOGUE_MAX_PAGES} sider`);
   const rows = [...first.rows];
   for (let page = 2; page <= first.pages; page++) {
     rows.push(...readTekPage(await requestJson(tekPlansUrl(1, page), { credentials: "omit" })).rows);

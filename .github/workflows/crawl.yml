@@ -95,6 +95,8 @@ jobs:
           # Kept for the 14-day fallback when Pokepris is unavailable.
           if [ -f data/pokepris-catalog.json ]; then git add --force data/pokepris-catalog.json; fi
           if [ -f data/electricity-suppliers.json ]; then git add data/electricity-suppliers.json; fi
+          # Bundled into the extension and userscript; expires after 14 days.
+          if [ -f data/mobile-suppliers.json ]; then git add data/mobile-suppliers.json; fi
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

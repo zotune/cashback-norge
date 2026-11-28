@@ -803,7 +803,7 @@ test("Kiwi links keep cabin, date window and readable search paths", () => {
     cabinClass: "business",
     dateFlex: { outboundBefore: 3, outboundAfter: 3, inboundBefore: 3, inboundAfter: 3 },
     maxDurationMinutes: 1530,
-  })));
+  }), "best", NOW));
   assert.equal(url.searchParams.get("cabinClass"), "BUSINESS-false");
   assert.equal(url.searchParams.get("flightDurationMax"), "25");
   assert.deepEqual(readKiwiSearchPath(url), {
@@ -812,6 +812,9 @@ test("Kiwi links keep cabin, date window and readable search paths", () => {
     outbound: "2026-12-02_2026-12-08",
     inbound: "2026-12-11_2026-12-17",
   });
+  // The flexible window never starts before today.
+  const late = new URL(buildKiwiFlightSearchUrl(meta({ dateFlex: { outboundBefore: 3, outboundAfter: 3, inboundBefore: 0, inboundAfter: 0 } }), "best", new Date("2026-12-04T12:00:00Z")));
+  assert.equal(readKiwiSearchPath(late)?.outbound, "2026-12-04_2026-12-08");
   assert.deepEqual(readKiwiDatePart("2026-12-11_2026-12-17"), { date: "2026-12-14", flexDays: 3 });
   assert.deepEqual(readKiwiDatePart("2026-12-14"), { date: "2026-12-14", flexDays: 0 });
   assert.equal(readKiwiDatePart("no-return"), undefined);

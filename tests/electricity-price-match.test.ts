@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { before, test } from "node:test";
 import { buildElectricityComparisonTooltip, findElectricityPriceMatches, getElectricityLocalGrids, isElectricityPriceMatchUrl, isElectricityPriceDetails } from "../src/shared/electricity-price-match.js";
+import { buildElectricitySupplierCatalog } from "../src/shared/electricity-supplier-catalog.js";
+import { loadElectricitySuppliers } from "../src/shared/electricity-suppliers.js";
 import { isGetPriceMatchForProductMessage, type GetPriceMatchForProductMessage } from "../src/shared/extension-messages.js";
 import { findPriceMatches } from "../src/shared/price-match.js";
 import { PROVIDER_COLORS, buildProviderMeta } from "../src/shared/provider-data.js";
@@ -13,13 +15,19 @@ const suppliersFixture = () => JSON.parse(readFileSync(new URL("./fixtures/forbr
 const subsidyFixture = () => JSON.parse(readFileSync(new URL("./fixtures/forbrukerradet-electricity-stromstotte.json", import.meta.url), "utf8"));
 const NOW = new Date("2026-11-04T12:00:00Z");
 const message: GetPriceMatchForProductMessage = { type: "get-price-match-for-product", url: "https://klarkraft.no/", searchTerm: "Strømavtaler", electricity: { localGridId: 5, yearlyKwh: 14400, norgespris: true } };
+// Supplier identity built from the source fixtures and stamped now. These tests
+// cover price matching, not the age or contents of the daily-crawled
+// data/electricity-suppliers.json; a stale or changed bundle must not fail the
+// crawl's own test step. Catalogue rules: electricity-supplier-catalog.test.ts.
+const supplierCatalog = () => buildElectricitySupplierCatalog([...fixture(), ...suppliersFixture()], new Date().toISOString());
+before(() => loadElectricitySuppliers(async () => supplierCatalog()));
 
 test("electricity: first page load searches automatically, without user input, and reuses the result", async () => {
   let gridsCalls = 0;
   let searchCalls = 0;
   const comparison = createElectricityComparison({
     getUrl: () => "https://klarkraft.no/",
-    requestJson: async (url) => { if (url.includes("electricity-suppliers.json")) return JSON.parse(readFileSync(new URL("../data/electricity-suppliers.json", import.meta.url), "utf8")); gridsCalls++; return [{ id: 5, name: "Oslo", areaCode: "NO1" }]; },
+    requestJson: async (url) => { if (url.includes("electricity-suppliers.json")) return supplierCatalog(); gridsCalls++; return [{ id: 5, name: "Oslo", areaCode: "NO1" }]; },
     findOffers: async (query) => { searchCalls++; assert.deepEqual(query.electricity, { ...message.electricity, municipality: "Oslo", areaCode: "NO1" }); return findElectricityPriceMatches(query, async () => fixture(), NOW); },
   });
   assert.equal(comparison.isSupported(), true);
@@ -199,10 +207,6 @@ test("electricity: guarded public-page pipeline and runtime message validation",
 test("electricity: Fjordkraft and Norwegian Fortum pages show the same cheapest market shortlist", async () => {
   for (const url of ["https://www.fjordkraft.no/strom/", "https://www.fjordkraft.no/strom/stromavtale/strom-til-spotpris/",
     "https://www.fortum.com/no/strom", "https://www.fortum.com/no/strom/stromavtale/spotpris", "https://cheapenergy.no/privat/cheap-spot-12/", "https://www.agva.no/"]) {
-    // Uses the bundled, daily-crawled supplier catalogue: only list suppliers
-    // that are stable there (Hurum Kraft left Forbrukerrådet's list 2026-11-10).
-    // Catalogue lookups themselves are covered with a fixture in
-    // electricity-supplier-catalog.test.ts.
     assert.equal(isElectricityPriceMatchUrl(url), true);
     const offers = await findElectricityPriceMatches({ ...message, url }, async () => [...fixture(), ...suppliersFixture()], NOW);
     assert.equal(offers[0]!.amount, 729);
@@ -253,7 +257,7 @@ test("electricity: automatically requests all five source-resolved areas and kee
   const queries: GetPriceMatchForProductMessage[] = [];
   const comparison = createElectricityComparison({
     getUrl: () => message.url,
-    requestJson: async (url) => url.includes("electricity-suppliers.json") ? JSON.parse(readFileSync(new URL("../data/electricity-suppliers.json", import.meta.url), "utf8")) : grids,
+    requestJson: async (url) => url.includes("electricity-suppliers.json") ? supplierCatalog() : grids,
     findOffers: async (query) => { queries.push(query); return findElectricityPriceMatches(query, async () => fixture(), NOW); },
   });
   const offers = await comparison.getOffers();

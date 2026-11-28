@@ -1446,12 +1446,12 @@ const KIWI_CABIN_CLASSES: Record<FlightCabinClass, string> = {
 
 // Kiwi krever stedsnavn i stien. Lenken bærer IATA-koder, og innholdsskriptet bytter dem mot
 // navnene når siden åpnes. Parametrene er verifisert mot kiwi.com (2026-11-02).
-export function buildKiwiFlightSearchUrl(flightMeta: FlightSearchMeta, sortMode: FlightSortMode = "best"): string {
+export function buildKiwiFlightSearchUrl(flightMeta: FlightSearchMeta, sortMode: FlightSortMode = "best", now = new Date()): string {
   const { dateFlex } = flightMeta;
   const formatDate = (date: string, before = 0, after = 0): string => {
     return before === 0 && after === 0
       ? date
-      : `${shiftFlightDateNotBeforeToday(date, -before)}_${shiftFlightDateNotBeforeToday(date, after)}`;
+      : `${shiftFlightDateNotBeforeToday(date, -before, now)}_${shiftFlightDateNotBeforeToday(date, after, now)}`;
   };
   const pathParts = [
     flightMeta.origin,

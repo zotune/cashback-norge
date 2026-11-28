@@ -37,6 +37,8 @@ export type CollectPrisjaktDealsInput = {
   copyImageDirectory?: string;
   imageRequestUrl?: (url: string) => string;
   merchantDomain?: (name: string) => string | undefined;
+  /** Time a detail response was received. Defaults to the wall clock. */
+  now?: () => Date;
 };
 
 export async function collectPrisjaktDeals(input: CollectPrisjaktDealsInput): Promise<PrisjaktDealsCatalog | undefined> {
@@ -86,7 +88,7 @@ export async function enrichPrisjaktDeals(catalog: PrisjaktDealsCatalog, input: 
     const index = request.userData.index as number;
     // Prisjakt's newestHistoryItem is the time of the response, so validate against the fetch time:
     // the catalogue's generatedAt is from the start of a crawl that can run for many minutes.
-    const fetchedAt = new Date().toISOString();
+    const fetchedAt = (input.now?.() ?? new Date()).toISOString();
     if (request.userData.kind === "history") {
       let json: unknown;
       try { json = JSON.parse(body); } catch { throw new NoRetryError("Prisjakt history: invalid JSON"); }

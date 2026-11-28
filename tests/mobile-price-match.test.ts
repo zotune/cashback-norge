@@ -1,15 +1,26 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { before, test } from "node:test";
 import { findMobilePriceMatches, isMobilePriceDetails, mobileTierLabel, selectMobileComparisonPlans } from "../src/shared/mobile-price-match.js";
-import { buildMobileSupplierCatalog, findMobileSupplier, isMobileSupplierCatalog } from "../src/shared/mobile-suppliers.js";
-import { getTekCataloguePlans, tekPlansUrl } from "../src/shared/tek-mobile-api.js";
+import { buildMobileSupplierCatalog, findMobileSupplier, getMobileSupplier, isMobileSupplierCatalog, loadMobileSuppliers } from "../src/shared/mobile-suppliers.js";
+import { getTekCataloguePlans, TEK_MOBILE_API, tekPlansUrl } from "../src/shared/tek-mobile-api.js";
 import { findPriceMatches } from "../src/shared/price-match.js";
 import { isGetPriceMatchForProductMessage } from "../src/shared/extension-messages.js";
 import { createPublicCatalogStore } from "../src/shared/public-catalog.js";
 const fixture = () => JSON.parse(readFileSync(new URL("./fixtures/tek-mobile.json", import.meta.url), "utf8"));
 const networkFixture = () => JSON.parse(readFileSync(new URL("./fixtures/tek-mobile-networks.json", import.meta.url), "utf8"));
 const message = { type: "get-price-match-for-product" as const, url: "https://www.ice.no/", searchTerm: "Mobilabonnement", mobile: true };
+// The visited supplier, stamped now and handed over as a client's cached
+// catalogue (always newer than the bundle; no Tek request). These tests cover
+// price matching, not the age or contents of the daily-crawled
+// data/mobile-suppliers.json; a stale or changed bundle must not fail the
+// crawl's own test step.
+const supplierCatalog = () => ({ version: 1, source: TEK_MOBILE_API, generatedAt: new Date().toISOString(),
+  suppliers: [{ id: 7, name: "Ice", hostname: "ice.no", path: "/", evidence: "tek-destination", supplierUrl: "https://ice.no/" }] });
+before(async () => {
+  await loadMobileSuppliers(async () => { throw new Error("No Tek request expected"); }, { read: async () => supplierCatalog(), write: async () => {} });
+  assert.equal(getMobileSupplier(message.url)?.name, "Ice");
+});
 function transport(value = fixture(), calls: string[] = []) {
   return async (url: string, init?: { credentials?: RequestCredentials }) => {
     calls.push(url); assert.equal(init?.credentials, "omit");

@@ -35,6 +35,7 @@ import { collectProductDeals } from "./product-deals.js";
 import { pruneOfferImages } from "./offer-images.js";
 import { createDealMerchantLookup } from "../shared/deal-merchants.js";
 import { collectElectricitySupplierCatalog } from "./electricity-supplier-catalog.js";
+import { collectMobileSupplierCatalog } from "./mobile-supplier-catalog.js";
 import { crawlRemember } from "./providers/remember.js";
 import { fetchSas } from "./providers/sas.js";
 import { fetchDealpass } from "./providers/dealpass.js";
@@ -207,6 +208,8 @@ type CliConfig = {
   pokeprisCatalogPath: string;
   skipElectricityCatalog: boolean;
   electricityCatalogPath: string;
+  skipMobileCatalog: boolean;
+  mobileCatalogPath: string;
   skipGroceryOffers: boolean;
   groceryOffersPath: string;
   skipPrisjaktDeals: boolean;
@@ -287,6 +290,10 @@ async function main(): Promise<void> {
   }));
   const electricityCatalogPromise = config.skipElectricityCatalog ? undefined : startEarly(collectElectricitySupplierCatalog({
     generatedAt, logger, previousPath: config.electricityCatalogPath,
+  }));
+  // Not a cashback source: Tek's operator domains for the mobile price match.
+  const mobileCatalogPromise = config.skipMobileCatalog ? undefined : startEarly(collectMobileSupplierCatalog({
+    generatedAt, logger, previousPath: config.mobileCatalogPath,
   }));
   // Not a cashback source: this week's supermarket flyer offers for cashbacknorge.no/dagligvarer.
   const groceryOffersPromise = config.skipGroceryOffers ? undefined : startEarly(collectGroceryOffers({ generatedAt, logger }));
@@ -1193,6 +1200,12 @@ async function main(): Promise<void> {
     await copyFile(config.electricityCatalogPath, resolve("site/electricity-suppliers.json"));
     logger.info(`Wrote Forbrukerrådet supplier catalogue (${electricityCatalog.suppliers.length} domains)`);
   }
+  // Bundled by the client builds; clients refresh it from Tek themselves.
+  const mobileCatalog = await mobileCatalogPromise;
+  if (mobileCatalog !== undefined) {
+    await writeJsonFile(config.mobileCatalogPath, mobileCatalog);
+    logger.info(`Wrote Tek mobile supplier catalogue (${mobileCatalog.generatedAt}, ${mobileCatalog.suppliers.length} domains) to ${config.mobileCatalogPath}`);
+  }
   const groceryOffers = await groceryOffersPromise;
   if (groceryOffers !== undefined) {
     await writeJsonFile(config.groceryOffersPath, groceryOffers);
@@ -1359,6 +1372,8 @@ function readCliConfig(args: string[]): CliConfig {
     pokeprisCatalogPath: resolve(readArgumentValue(args, "--pokepris-catalog-output") ?? "data/pokepris-catalog.json"),
     skipElectricityCatalog: args.includes("--skip-electricity-catalog"),
     electricityCatalogPath: resolve(readArgumentValue(args, "--electricity-catalog-output") ?? "data/electricity-suppliers.json"),
+    skipMobileCatalog: args.includes("--skip-mobile-catalog"),
+    mobileCatalogPath: resolve(readArgumentValue(args, "--mobile-catalog-output") ?? "data/mobile-suppliers.json"),
     skipGroceryOffers: args.includes("--skip-grocery-offers"),
     groceryOffersPath: resolve(readArgumentValue(args, "--grocery-offers-output") ?? "data/grocery-offers.json"),
     skipPrisjaktDeals: args.includes("--skip-prisjakt-deals"),
