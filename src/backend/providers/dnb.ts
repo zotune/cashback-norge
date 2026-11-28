@@ -304,6 +304,11 @@ function findPageContent(value: unknown): { sections: unknown[] } | undefined {
     if (isRecord(value.pageData) && isContentSections(value.pageData.content)) {
       return value.pageData.content;
     }
+    // Since 2026-11 the page component receives its sections directly as props.
+    // Require DNB's own section metadata, so another component's list can't match.
+    if (isDnbSectionList(value.sections)) {
+      return { sections: value.sections };
+    }
     for (const child of Object.values(value)) {
       const content = findPageContent(child);
       if (content) return content;
@@ -393,6 +398,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function isContentSections(value: unknown): value is { sections: unknown[] } {
   return isRecord(value) && Array.isArray(value.sections);
+}
+
+function isDnbSectionList(value: unknown): value is unknown[] {
+  return Array.isArray(value) && value.length > 0 && value.every((section) =>
+    isRecord(section) && isRecord(section._meta) &&
+    typeof section._meta.id === "string" && section._meta.id.startsWith("@dnb-openpages/"));
 }
 
 function isDnbPageData(value: unknown): value is DnbPageData {

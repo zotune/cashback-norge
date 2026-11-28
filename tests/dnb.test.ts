@@ -18,9 +18,22 @@ const codeSection = (code: string) => ({
 
 // Match DNB's public Next.js transport without depending on its HTML layout.
 function flightPage(sections: unknown[]): string {
-  const record = `48:${JSON.stringify(["$", "$L4a", null, {
+  return flightRecord(["$", "$L4a", null, {
     children: ["$", "main", null, { pageData: { content: { sections } } }],
-  }])}\n`;
+  }]);
+}
+
+// Since 2026-11: the page component gets its sections as props, each with DNB's
+// own component id, beside unresolved child references.
+const dnbSection = (id: string, section: Record<string, unknown>) => ({ ...section, _meta: { id: `@dnb-openpages/${id}/v1` } });
+function propsFlightPage(sections: unknown[]): string {
+  return flightRecord(["$", "$L4a", null, {
+    children: ["$", "main", null, { children: [["$", "$L85", null, { sections, children: ["$L86", "$L87"] }]] }],
+  }]);
+}
+
+function flightRecord(element: unknown): string {
+  const record = `48:${JSON.stringify(element)}\n`;
   const split = Math.floor(record.length / 2);
   return `<html><body><script>self.__next_f.push([0])</script>
     <script>self.__next_f.push(${JSON.stringify([1, "1:I[123,[],\"default\"]\n" + record.slice(0, split)])})</script>
@@ -78,6 +91,32 @@ test("a rotated code is picked up without a code change", async () => {
     assert.equal(offer?.discountCode, "DNB9999");
     assert.match(offer!.terms, /DNB9999/);
     assert.doesNotMatch(offer!.terms, /DNB4935|DNB5437/);
+  });
+});
+
+test("the current props format is read, and only DNB's own section list is accepted", async () => {
+  const sections = [
+    dnbSection("page-title", { title: "Faste rabatter" }),
+    dnbSection("text", { priceContent: { title: "Benytt rabattkode:", price: "DNB4456" } }),
+    dnbSection("card-discounts", { filterLabel: "Faste rabatter", cardDiscountsItems: [card, { ...card, title: "Hidden", hidden: true }] }),
+  ];
+  await withPage(propsFlightPage(sections), async (pageDataUrl) => {
+    const offers = await fetchDnb({ pageDataUrl, generatedAt, logger });
+    assert.deepEqual(offers.map((offer) => [offer.merchantName, offer.discountCode]), [["Example shop", "DNB4456"]]);
+  });
+  await withPage(propsFlightPage([
+    dnbSection("page-title", { title: "SATS" }),
+    dnbSection("selling-point-cards", { items: [{ description: "Premium gir 30 % rabatt." }] }),
+  ]), async (pageDataUrl) => {
+    assert.equal((await fetchDnbSats({ pageDataUrl, generatedAt, logger }))[0]?.reward, "30 %");
+  });
+  // A month without a super-offer component is still a valid empty result.
+  await withPage(propsFlightPage([dnbSection("page-title", { title: "Månedens tilbud" })]), async (pageDataUrl) => {
+    assert.deepEqual(await fetchDnbSupertilbud({ pageDataUrl, generatedAt, logger }), []);
+  });
+  // Another component's "sections" (without DNB section ids) is not page content.
+  await withPage(propsFlightPage([codeSection("DNB4456"), { cardDiscountsItems: [card] }]), async (pageDataUrl) => {
+    await assert.rejects(fetchDnb({ pageDataUrl, generatedAt, logger }), /structured page content not found/);
   });
 });
 
