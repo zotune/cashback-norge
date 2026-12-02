@@ -253,7 +253,12 @@ async function main(): Promise<void> {
       "logger" | "previousOffersByProvider"
     >,
   ) => {
+    // One failing source must not abort the whole crawl: by default every
+    // provider reuses its own offers for up to 14 days (original updatedAt
+    // kept) and is omitted after that. A source can still override this.
     return collectProviderOffers({
+      maxPreviousOfferAgeDays: STALE_PROVIDER_FALLBACK_MAX_AGE_DAYS,
+      reusePreviousOnFailure: true,
       ...options,
       logger,
       previousOffersByProvider,
@@ -737,18 +742,26 @@ async function main(): Promise<void> {
     }),
     config.skipCuponation ? Promise.resolve([]) : collectOffers({
       label: "CupoNation",
+      // The code sources below share the "rabattkode" key; on failure each
+      // reuses only offers from its own site, never Rabattkode's or another's.
+      provider: "rabattkode",
+      previousOfferFilter: (offer) => hasSourceHost(offer, "cuponation.no"),
       run: () => crawlCuponation({
         generatedAt, logger, startUrl: config.cuponationStartUrl,
       }),
     }),
     config.skipTrustdeals ? Promise.resolve([]) : collectOffers({
       label: "TrustDeals",
+      provider: "rabattkode",
+      previousOfferFilter: (offer) => hasSourceHost(offer, "trustdeals.no"),
       run: () => crawlTrustdeals({
         generatedAt, logger, startUrl: config.trustdealsStartUrl,
       }),
     }),
     config.skipKickback ? Promise.resolve([]) : collectOffers({
       label: "Kickback",
+      provider: "rabattkode",
+      previousOfferFilter: (offer) => hasSourceHost(offer, "kickback.no"),
       run: () => crawlKickback({
         domainLookup, generatedAt, logger,
         maxRequestsPerCrawl: config.maxRequestsPerCrawl, startUrl: config.kickbackStartUrl,
@@ -756,6 +769,10 @@ async function main(): Promise<void> {
     }),
     config.skipFinnkupongkoder ? Promise.resolve([]) : collectOffers({
       label: "FinnKupongkoder",
+      // Its offers usually link the merchant's own store URL, so a failed run
+      // mostly finds nothing to reuse and skips the source instead.
+      provider: "rabattkode",
+      previousOfferFilter: (offer) => hasSourceHost(offer, "finnkupongkoder.no"),
       run: () => crawlFinnkupongkoder({
         generatedAt, logger,
         maxRequestsPerCrawl: config.maxRequestsPerCrawl, startUrl: config.finnkupongkoderStartUrl,
@@ -1505,7 +1522,9 @@ function buildScraperApiProxyUrls(): string[] {
 main().catch((error: unknown) => {
   const logger = createConsoleLogger();
   const message = error instanceof Error ? error.message : "Unknown error";
-  logger.error(message);
+  // Sources started early keep running until they settle, so this line can
+  // be minutes before the process exits; say plainly that the crawl stopped.
+  logger.error(`Crawl aborted, index not written: ${message}`);
   process.exitCode = 1;
 });
 
@@ -1555,6 +1574,10 @@ function formatError(error: unknown): string {
 const OTHER_CODE_SOURCE_HOSTS = ["trustdeals.no", "cuponation.no", "kickback.no", "bob.no", "rabatta.app", "finnkupongkoder.no"];
 
 function isOtherCodeSourceOffer(offer: CashbackOffer): boolean {
+  return OTHER_CODE_SOURCE_HOSTS.some((source) => hasSourceHost(offer, source));
+}
+
+function hasSourceHost(offer: CashbackOffer, source: string): boolean {
   const host = parseUrl(offer.sourceUrl)?.hostname.replace(/^www\./, "") ?? "";
-  return OTHER_CODE_SOURCE_HOSTS.some((source) => host === source || host.endsWith(`.${source}`));
+  return host === source || host.endsWith(`.${source}`);
 }
