@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T05:55:24.736Z",
+  "generatedAt": "2026-12-04T06:35:31.684Z",
   "source": "https://strom-api.forbrukerradet.no/products/grid/5?yearlyKwhConsumption=14400&norgespris=true&consumptionCode=35",
   "suppliers": [
     {
@@ -14,7 +14,7 @@
       "id": 10134,
       "name": "Austevoll Kraftlag SA",
       "hostname": "akkraft.no",
-      "supplierUrl": "https://akkraft.no/Kundeservice/Prisliste/Utg%C3%A5tte-avtaler",
+      "supplierUrl": "https://akkraft.no/prisliste-aktive-avtaler/",
       "evidence": "reported-pricelist"
     },
     {
