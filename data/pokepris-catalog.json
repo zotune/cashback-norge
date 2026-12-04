@@ -1,4 +1,4 @@
-{"version":1,"generatedAt":"2026-12-04T10:07:55.431Z","source":"https://www.pokepris.no","products":[
+{"version":1,"generatedAt":"2026-12-04T14:01:07.419Z","source":"https://www.pokepris.no","products":[
 {"id":3311,"canonicalId":"en_upc_mega_charizard_x","name":"Mega Charizard X ex Ultra Premium Collection","category":"ultra_premium","language":"en"},
 {"id":3313,"canonicalId":"jp_inferno_x_booster_pack","name":"Inferno X Booster Pack [JP]","category":"booster_pack","language":"jp"},
 {"id":3314,"canonicalId":"en_phantasmal_flames_booster_pack","name":"Phantasmal Flames Booster Pack","category":"booster_pack","setName":"Phantasmal Flames","language":"en"},
@@ -1160,7 +1160,9 @@
 {"id":28172,"canonicalId":"jp_celebration_collection_30th_bundle","name":"Celebration Collection 30Th Bundle [JP]","category":"bundle","setName":"Celebration Collection (30th Anniversary)","language":"jp"},
 {"id":28180,"canonicalId":"en_character_red_elite_trainer_box","name":"[BESTILLINGSVARE] – Pokémon S&S: Base Set Elite Trainer Box (ETB): Zamazenta (Blue/Red) – Rare","category":"etb","language":"en"},
 {"id":28394,"canonicalId":"en_xy_phantom_forces_blister_3pack","name":"Xy Phantom Forces Blister","category":"blister","language":"en"},
-{"id":28412,"canonicalId":"en_character_mew_figure_collection","name":"Figure Collection Mew","category":"Pokemon","language":"en"}
+{"id":28412,"canonicalId":"en_character_mew_figure_collection","name":"Figure Collection Mew","category":"Pokemon","language":"en"},
+{"id":28540,"canonicalId":"en_character_mega_rayquaza_tin","name":"Heroic Charge Tin Mega Rayquaza ex","category":"tin","language":"en"},
+{"id":28541,"canonicalId":"en_black_white_base_blister","name":"Black White Base Blister","category":"blister","language":"en"}
 ],"urls":{
 "24collectcards.no/products/pokemon-prismatic-evolutions-elite-trainer-box":3594,
 "24collectcards.no/products/pokemon-prismatic-evolutions-poster-collection":5364,
@@ -1793,6 +1795,9 @@
 "cardcenter.no/products/pokemon-go-premium-collection-radiant-eevee":5200,
 "cardcenter.no/products/pokemon-greninja-ex-kingdra-ex-special-collection-box":4400,
 "cardcenter.no/products/pokemon-greninja-ex-ultra-premium-collection":4954,
+"cardcenter.no/products/pokemon-heroic-charge-tin-eevee-ex":25169,
+"cardcenter.no/products/pokemon-heroic-charge-tin-mega-rayquaza-ex":28540,
+"cardcenter.no/products/pokemon-heroic-charge-tin-pikachu-ex":22965,
 "cardcenter.no/products/pokemon-hops-zacian-ex-collection-box":3511,
 "cardcenter.no/products/pokemon-incineroar-ex-torterra-ex-special-collection-box-usa-eksklusiv":5725,
 "cardcenter.no/products/pokemon-inferno-x-japansk-boosterpakke":3313,
@@ -5085,6 +5090,7 @@
 "packsofnorway.no/products/breakpoint-sleeved-booster-pack":14935,
 "packsofnorway.no/products/diamond-and-pearl-base-set-booster-pack":5328,
 "packsofnorway.no/products/hidden-fates-booster-pack":3319,
+"packsofnorway.no/products/pokemon-black-white-base-set-blister-pack":28541,
 "packsofnorway.no/products/pokemon-celebrations-booster-pack":3707,
 "packsofnorway.no/products/pokemon-double-crisis-booster-pack":3438,
 "packsofnorway.no/products/pokemon-japanese-m2-inferno-x-booster-pack":3313,
@@ -6645,6 +6651,7 @@
 "pokio.no/products/pokemon-30th-celebration-booster-bundle":12994,
 "pokio.no/products/pokemon-30th-celebration-booster-pack":12614,
 "pokio.no/products/pokemon-30th-celebration-booster-pack-japansk":13523,
+"pokio.no/products/pokemon-30th-celebration-classic-collection-pack":8098,
 "pokio.no/products/pokemon-30th-celebration-etb":12985,
 "pokio.no/products/pokemon-30th-celebration-ex-tin":22557,
 "pokio.no/products/pokemon-30th-celebration-knock-out-collection-eevee":12989,
