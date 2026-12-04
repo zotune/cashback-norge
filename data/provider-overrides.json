@@ -1248,12 +1248,10 @@
       "notteroykulturhus.no"
     ]
   },
-  "bob": {
-    "bohus": [
-      "bohus.no"
-    ],
-    "intersport": [
-      "intersport.no"
+  "vebl": {
+    "flipzone": [
+      "flipzone.no",
+      "sportzone.no"
     ]
   },
   "usbl": {
@@ -2339,11 +2337,6 @@
     ],
     "parkvia": [
       "parkvia.com"
-    ]
-  },
-  "vestbo": {
-    "kampanje.kongeparken.no": [
-      "kongeparken.no"
     ]
   },
   "bbl": {},

@@ -11094,6 +11094,7 @@ function getCodeSourceProvider(codeOffer: CashbackOffer): string | undefined {
   const parsed = parseUrl(codeOffer.sourceUrl) ?? parseUrl(codeOffer.activationUrl);
   const hostname = parsed?.hostname.replace(/^www\./, "").toLowerCase() ?? "";
 
+  if (hostname === "vebl.no" || hostname.endsWith(".vebl.no")) return "vebl";
   if (hostname === "bob.no" || hostname.endsWith(".bob.no")) return "bob";
   if (hostname === "dnb.no" || hostname.endsWith(".dnb.no")) return "dnb";
   if (hostname === "tfbank.no" || hostname.endsWith(".tfbank.no")) return "tfbank";
@@ -12291,6 +12292,10 @@ function renderNotice(
     .provider-bob {
       background: #ffffff;
       color: #5b2486;
+    }
+    .provider-vebl {
+      background: #333c00;
+      color: #ffffff;
     }
     .provider-usbl {
       background: #34413e;
@@ -16319,7 +16324,7 @@ function positionTooltipRightOfPanel(
   tooltip.style.top = `${top}px`;
 }
 function formatOfferTitlePrefix(offer: CashbackOffer): string {
-  if (offer.provider === "obos" || offer.provider === "bob" || offer.provider === "usbl") {
+  if (offer.provider === "obos" || offer.provider === "bob" || offer.provider === "vebl" || offer.provider === "usbl") {
     return formatCompactRewardLabel(offer) ?? formatRewardLabel(offer.reward, offer.provider);
   }
   return "Cashback";

@@ -52,7 +52,7 @@ import { crawlNorskfamilie } from "./providers/norskfamilie.js";
 import { crawlTrustdeals } from "./providers/trustdeals.js";
 import { crawlLogbuy } from "./providers/logbuy.js";
 import { crawlObos } from "./providers/obos.js";
-import { crawlBob } from "./providers/bob.js";
+import { crawlVebl, isVeblOffer, VEBL_LIST_URL } from "./providers/vebl.js";
 import { crawlUsbl } from "./providers/usbl.js";
 import { crawlBate } from "./providers/bate.js";
 import { crawlTobb } from "./providers/tobb.js";
@@ -88,7 +88,6 @@ import { fetchLhl } from "./providers/lhl.js";
 import { fetchSkiforeningen } from "./providers/skiforeningen.js";
 import { fetchAgrol } from "./providers/agrol.js";
 import { fetchKondis } from "./providers/kondis.js";
-import { fetchVestbo } from "./providers/vestbo.js";
 import { fetchBbl } from "./providers/bbl.js";
 import { fetchElbil } from "./providers/elbilforeningen.js";
 import { fetchYs } from "./providers/ys.js";
@@ -120,7 +119,6 @@ type CliConfig = {
   sasApiUrl: string;
   tfBankApiUrl: string;
   santanderApiUrl: string;
-  vestboApiUrl: string;
   bblPageUrl: string;
   elbilApiUrl: string;
   ysApiUrl: string;
@@ -136,7 +134,6 @@ type CliConfig = {
   skipSas: boolean;
   skipTfBank: boolean;
   skipSantander: boolean;
-  skipVestbo: boolean;
   skipBbl: boolean;
   skipElbil: boolean;
   skipYs: boolean;
@@ -153,7 +150,7 @@ type CliConfig = {
   skipTrustdeals: boolean;
   skipLogbuy: boolean;
   skipObos: boolean;
-  skipBob: boolean;
+  skipVebl: boolean;
   skipUsbl: boolean;
   skipBate: boolean;
   skipTobb: boolean;
@@ -224,7 +221,7 @@ type CliConfig = {
   trustdealsStartUrl: string;
   logbuyStartUrl: string;
   obosStartUrl: string;
-  bobStartUrl: string;
+  veblStartUrl: string;
   usblStartUrl: string;
   bateStartUrl: string;
   tobbStartUrl: string;
@@ -335,7 +332,6 @@ async function main(): Promise<void> {
     rememberOffers,
     tfBankOffers,
     santanderOffers,
-    vestboOffers,
     bblOffers,
     elbilOffers,
     ysOffers,
@@ -347,7 +343,7 @@ async function main(): Promise<void> {
     dnbSupertilbudOffers,
     norskfamilieOffers,
     obosOffers,
-    bobOffers,
+    veblOffers,
     sparebank1Offers,
     spareborsenOffers,
     dreamsOffers,
@@ -402,17 +398,6 @@ async function main(): Promise<void> {
         generatedAt, logger, apiUrl: config.santanderApiUrl,
         provider: "santander", label: "Santander",
         siteBaseUrl: "https://santander.dealpass.no",
-        overrides: providerOverrides,
-      }),
-    }),
-    config.skipVestbo ? Promise.resolve([]) : collectOffers({
-      fallbackWhenEmpty: true,
-      label: "Vestbo",
-      maxPreviousOfferAgeDays: STALE_PROVIDER_FALLBACK_MAX_AGE_DAYS,
-      provider: "vestbo",
-      reusePreviousOnFailure: true,
-      run: () => fetchVestbo({
-        generatedAt, logger, apiUrl: config.vestboApiUrl,
         overrides: providerOverrides,
       }),
     }),
@@ -524,11 +509,15 @@ async function main(): Promise<void> {
         overrides: providerOverrides, startUrl: config.obosStartUrl,
       }),
     }),
-    config.skipBob ? Promise.resolve([]) : collectOffers({
-      label: "BOB",
-      provider: "bob",
-      run: () => crawlBob({
-        generatedAt, logger, overrides: providerOverrides, startUrl: config.bobStartUrl,
+    // BOB and Vestbo merged into Vebl; bob.no and vestbo.no redirect there.
+    config.skipVebl ? Promise.resolve([]) : collectOffers({
+      fallbackWhenEmpty: true,
+      label: "Vebl",
+      previousOfferFilter: isVeblOffer,
+      previousOfferProviders: ["vebl", "rabattkode"],
+      provider: "vebl",
+      run: () => crawlVebl({
+        generatedAt, logger, overrides: providerOverrides, startUrl: config.veblStartUrl,
       }),
     }),
     config.skipSparebank1 ? Promise.resolve([]) : collectOffers({
@@ -644,7 +633,6 @@ async function main(): Promise<void> {
     ...rememberOffers,
     ...tfBankOffers,
     ...santanderOffers,
-    ...vestboOffers,
     ...bblOffers,
     ...elbilOffers,
     ...ysOffers,
@@ -655,7 +643,7 @@ async function main(): Promise<void> {
     ...dnbSupertilbudOffers,
     ...norskfamilieOffers,
     ...obosOffers,
-    ...bobOffers,
+    ...veblOffers,
     ...sparebank1Offers,
     ...spareborsenOffers,
     ...coopOffers,
@@ -736,7 +724,7 @@ async function main(): Promise<void> {
       provider: "rabattkode", reusePreviousOnFailure: true,
       maxPreviousOfferAgeDays: STALE_PROVIDER_FALLBACK_MAX_AGE_DAYS,
       // The "rabattkode" key is shared with CupoNation, TrustDeals, Kickback,
-      // Rabatta, FinnKupongkoder and BOB codes; only reuse Rabattkode's own.
+      // Rabatta, FinnKupongkoder and Vebl (formerly BOB) codes; only reuse Rabattkode's own.
       previousOfferFilter: (offer) => !isOtherCodeSourceOffer(offer),
       run: () => crawlRabattkode({ generatedAt, logger }),
     }),
@@ -1069,8 +1057,8 @@ async function main(): Promise<void> {
   // Phase 4: Spenn needs the widest domain lookup (from Phase 1 + Phase 3)
   const awinOffers = await awinOffersPromise;
   const fullDomainLookup = buildDomainLookup([
-    ...klarnaOffers, ...rememberOffers, ...tfBankOffers, ...santanderOffers, ...vestboOffers, ...bblOffers, ...elbilOffers, ...ysOffers, ...lofavorOffers, ...norwegianOffers, ...dnbOffers, ...dnbSatsOffers,
-    ...dnbSupertilbudOffers, ...norskfamilieOffers, ...obosOffers, ...bobOffers,
+    ...klarnaOffers, ...rememberOffers, ...tfBankOffers, ...santanderOffers, ...bblOffers, ...elbilOffers, ...ysOffers, ...lofavorOffers, ...norwegianOffers, ...dnbOffers, ...dnbSatsOffers,
+    ...dnbSupertilbudOffers, ...norskfamilieOffers, ...obosOffers, ...veblOffers,
     ...sparebank1Offers, ...spareborsenOffers, ...coopOffers, ...manualOffers,
     ...partnerAdsOffers,
     ...tradeTrackerOffers,
@@ -1135,7 +1123,7 @@ async function main(): Promise<void> {
     ...instabankOffers,
     ...gratisbursdagOffers,
     ...promotionOffers,
-    ...manualOffers, ...klarnaOffers, ...rememberOffers, ...trumfOffers, ...sasOffers, ...tfBankOffers, ...santanderOffers, ...vestboOffers, ...bblOffers, ...elbilOffers, ...ysOffers, ...lofavorOffers, ...norwegianOffers, ...dnbOffers, ...dnbSatsOffers, ...dnbSupertilbudOffers, ...curveOffers, ...rabattkodeOffers, ...rabattaOffers, ...cuponationOffers, ...trustdealsOffers, ...kickbackOffers, ...finnkupongkoderOffers, ...norskfamilieOffers, ...logbuyOffers, ...obosOffers, ...bobOffers, ...usblOffers, ...bateOffers, ...tobbOffers, ...nafOffers, ...teknaOffers, ...nitoOffers, ...sparebank1Offers, ...studentkortetOffers, ...nettbonusOffers, ...spennOffers, ...spareborsenOffers, ...rabbleOffers, ...dreamsOffers, ...utdanningibergenOffers, ...unidaysOffers, ...unioOffers, ...coopOffers, ...partnerAdsOffers, ...tradeTrackerOffers, ...awinOffers, ...addrevenueOffers, ...orionOffers, ...daisyconOffers, ...tradedoublerOffers, ...studentTorgetOffers, ...elkjopOffers, ...akademikerneOffers, ...huseierneOffers, ...huseierforbundetOffers, ...amcarOffers, ...horselsforbundetOffers, ...knbfOffers, ...njffOffers, ...pensjonistforbundetOffers, ...knaOffers, ...syklistforeningenOffers, ...revmatikerforbundetOffers, ...redningsselskapetOffers, ...lhlOffers, ...skiforeningenOffers, ...agrolOffers, ...kondisOffers,
+    ...manualOffers, ...klarnaOffers, ...rememberOffers, ...trumfOffers, ...sasOffers, ...tfBankOffers, ...santanderOffers, ...bblOffers, ...elbilOffers, ...ysOffers, ...lofavorOffers, ...norwegianOffers, ...dnbOffers, ...dnbSatsOffers, ...dnbSupertilbudOffers, ...curveOffers, ...rabattkodeOffers, ...rabattaOffers, ...cuponationOffers, ...trustdealsOffers, ...kickbackOffers, ...finnkupongkoderOffers, ...norskfamilieOffers, ...logbuyOffers, ...obosOffers, ...veblOffers, ...usblOffers, ...bateOffers, ...tobbOffers, ...nafOffers, ...teknaOffers, ...nitoOffers, ...sparebank1Offers, ...studentkortetOffers, ...nettbonusOffers, ...spennOffers, ...spareborsenOffers, ...rabbleOffers, ...dreamsOffers, ...utdanningibergenOffers, ...unidaysOffers, ...unioOffers, ...coopOffers, ...partnerAdsOffers, ...tradeTrackerOffers, ...awinOffers, ...addrevenueOffers, ...orionOffers, ...daisyconOffers, ...tradedoublerOffers, ...studentTorgetOffers, ...elkjopOffers, ...akademikerneOffers, ...huseierneOffers, ...huseierforbundetOffers, ...amcarOffers, ...horselsforbundetOffers, ...knbfOffers, ...njffOffers, ...pensjonistforbundetOffers, ...knaOffers, ...syklistforeningenOffers, ...revmatikerforbundetOffers, ...redningsselskapetOffers, ...lhlOffers, ...skiforeningenOffers, ...agrolOffers, ...kondisOffers,
   ];
   const knownCoupertDomains = new Set(
     offersBeforeCoupert
@@ -1281,9 +1269,6 @@ function readCliConfig(args: string[]): CliConfig {
     santanderApiUrl:
       readArgumentValue(args, "--santander-api-url") ??
       "https://santander.dealpass.no/ajax/deals",
-    vestboApiUrl:
-      readArgumentValue(args, "--vestbo-api-url") ??
-      "https://vestbo.no/wp-json/wp/v2/pages/9544",
     bblPageUrl:
       readArgumentValue(args, "--bbl-page-url") ??
       "https://fordelerformedlemmer.no/kbbl",
@@ -1317,7 +1302,6 @@ function readCliConfig(args: string[]): CliConfig {
     skipSas: args.includes("--skip-sas"),
     skipTfBank: args.includes("--skip-tfbank"),
     skipSantander: args.includes("--skip-santander"),
-    skipVestbo: args.includes("--skip-vestbo"),
     skipBbl: args.includes("--skip-bbl"),
     skipElbil: args.includes("--skip-elbil"),
     skipYs: args.includes("--skip-ys"),
@@ -1334,7 +1318,7 @@ function readCliConfig(args: string[]): CliConfig {
     skipTrustdeals: args.includes("--skip-trustdeals"),
     skipLogbuy: args.includes("--skip-logbuy"),
     skipObos: args.includes("--skip-obos"),
-    skipBob: args.includes("--skip-bob"),
+    skipVebl: args.includes("--skip-vebl"),
     skipUsbl: args.includes("--skip-usbl"),
     skipBate: args.includes("--skip-bate"),
     skipTobb: args.includes("--skip-tobb"),
@@ -1421,9 +1405,9 @@ function readCliConfig(args: string[]): CliConfig {
     obosStartUrl:
       readArgumentValue(args, "--obos-start-url") ??
       "https://www.obos.no/medlem/medlemsfordeler",
-    bobStartUrl:
-      readArgumentValue(args, "--bob-start-url") ??
-      "https://bob.no/medlem-og-beboer/medlemsfordeler/",
+    veblStartUrl:
+      readArgumentValue(args, "--vebl-start-url") ??
+      VEBL_LIST_URL,
     usblStartUrl:
       readArgumentValue(args, "--usbl-start-url") ??
       "https://www.usbl.no/medlemskap/medlemsfordeler",
@@ -1571,7 +1555,7 @@ function formatError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-const OTHER_CODE_SOURCE_HOSTS = ["trustdeals.no", "cuponation.no", "kickback.no", "bob.no", "rabatta.app", "finnkupongkoder.no"];
+const OTHER_CODE_SOURCE_HOSTS = ["trustdeals.no", "cuponation.no", "kickback.no", "vebl.no", "bob.no", "rabatta.app", "finnkupongkoder.no"];
 
 function isOtherCodeSourceOffer(offer: CashbackOffer): boolean {
   return OTHER_CODE_SOURCE_HOSTS.some((source) => hasSourceHost(offer, source));

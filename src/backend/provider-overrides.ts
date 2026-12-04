@@ -7,7 +7,7 @@ type OverrideDomains = Record<string, string[]>;
 // are required in data/provider-overrides.json. Any other provider id can be
 // present and is looked up dynamically (possibly undefined).
 const REQUIRED_OVERRIDE_PROVIDERS = [
-  "trumf", "klarna", "remember", "sas", "tfbank", "obos", "bob", "usbl",
+  "trumf", "klarna", "remember", "sas", "tfbank", "obos", "usbl",
   "bate", "tobb", "logbuy", "naf", "tekna", "nito",
 ] as const;
 

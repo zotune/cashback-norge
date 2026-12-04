@@ -203,6 +203,7 @@ a.code-reward { color: inherit; text-decoration: none; }
 .badge-logbuy { background: #d81939; color: #fff; }
 .badge-obos { background: #003087; color: #fff; }
 .badge-bob { background: #fff;  color: #5b2486; }
+.badge-vebl { background: #333c00; color: #fff; }
 .badge-usbl { background: #34413e; color: #fff; }
 .badge-bate { background: #fff;  color: #ef1c24; }
 .badge-tobb { background: #00466b; color: #fff; }
@@ -1819,6 +1820,7 @@ function getCodeSourceProvider(o) {
   } catch {
     return "";
   }
+  if (hostname === "vebl.no" || hostname.endsWith(".vebl.no")) return "vebl";
   if (hostname === "bob.no" || hostname.endsWith(".bob.no")) return "bob";
   if (hostname === "dnb.no" || hostname.endsWith(".dnb.no")) return "dnb";
   if (hostname === "tfbank.no" || hostname.endsWith(".tfbank.no")) return "tfbank";

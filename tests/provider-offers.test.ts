@@ -8,6 +8,7 @@ import {
   collectProviderOffers,
   type CollectProviderOffersOptions,
 } from "../src/backend/provider-offers.js";
+import { isVeblOffer } from "../src/backend/providers/vebl.js";
 
 const NOW = "2026-10-04T11:31:20.000Z";
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -169,4 +170,31 @@ test("a fallback drops individual offers older than the limit, keeping the fresh
   const { options, warnings } = fixture(t, [fresh, old]);
   assert.deepEqual(await collectProviderOffers(options), [fresh]);
   assert.match(warnings[0]!, /keeping 1 offers/);
+});
+
+test("Vebl fallback keeps its membership offers and fresh codes from the shared code provider", async (t) => {
+  const membership = offer(1, "vebl");
+  const veblCode = {
+    ...offer(2, "rabattkode"),
+    sourceUrl: "https://www.vebl.no/medlemsfordeler/bergenkino",
+  };
+  const oldVeblCode = { ...veblCode, updatedAt: offer(15).updatedAt };
+  const otherCode = { ...veblCode, sourceUrl: "https://trustdeals.no/store/bergenkino" };
+  const { options, warnings } = fixture(t);
+
+  const result = await collectProviderOffers({
+    ...options,
+    label: "Vebl",
+    provider: "vebl",
+    previousOfferProviders: ["vebl", "rabattkode"],
+    previousOfferFilter: isVeblOffer,
+    previousOffersByProvider: new Map([
+      ["vebl", [membership]],
+      ["rabattkode", [veblCode, oldVeblCode, otherCode]],
+    ]),
+    run: () => { throw new Error("HTTP 503"); },
+  });
+
+  assert.deepEqual(result, [membership, veblCode]);
+  assert.match(warnings[0]!, /Vebl:.*keeping 2 offers/);
 });

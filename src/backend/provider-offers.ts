@@ -7,6 +7,7 @@ export type CollectProviderOffersOptions = {
   logger: Logger;
   maxPreviousOfferAgeDays?: number;
   previousOfferFilter?: (offer: CashbackOffer) => boolean;
+  previousOfferProviders?: readonly CashbackProvider[];
   previousOffersByProvider: ReadonlyMap<CashbackProvider, CashbackOffer[]>;
   provider?: CashbackProvider;
   reusePreviousOnFailure?: boolean;
@@ -71,8 +72,10 @@ function getReusablePreviousOffers(
     return [];
   };
 
-  const providerOffers =
-    options.previousOffersByProvider.get(options.provider) ?? [];
+  const previousProviders = options.previousOfferProviders ?? [options.provider];
+  const providerOffers = previousProviders.flatMap(
+    (provider) => options.previousOffersByProvider.get(provider) ?? [],
+  );
   const offerFilter = options.previousOfferFilter;
   const candidateOffers = offerFilter === undefined
     ? providerOffers
