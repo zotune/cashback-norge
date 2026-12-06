@@ -1,12 +1,21 @@
 // Shared by the lightweight installation pages. Touch panning stays native.
-window.mountInstallGuide = ({ guide, steps, storageKey }) => {
+const INSTALL_GUIDE_LABELS = {
+  steps: 'Installasjonssteg', previous: 'Forrige steg', next: 'Neste steg', done: 'Ferdig, tilbake til butikkene',
+  step: (n, total) => total ? `Steg ${n} av ${total}` : `Steg ${n}`, loop: 'Animasjonen gjentas hvert 9. sekund',
+};
+// Returns a cleanup function so a page can render the guide again, e.g. in another language.
+window.mountInstallGuide = ({ guide, steps, storageKey, labels: customLabels = {} }) => {
+  const labels = { ...INSTALL_GUIDE_LABELS, ...customLabels };
+  const plain = (html) => { const el = document.createElement('div'); el.innerHTML = html; return el.textContent.trim(); };
+  const lifetime = new AbortController();
+  const { signal } = lifetime;
   const back = document.querySelector('.guide-back');
   back.href = '../' + location.search;
   const prefix = guide.id;
   const status = '<div class="demo-status"><span>9:41</span><span>▰ ▰ ●</span></div>';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  guide.innerHTML = `<div class="guide-slides" tabindex="0" aria-label="Installasjonssteg">${steps.map((step, i) => `<section class="guide-slide" id="${prefix}-step-${i}" aria-labelledby="${prefix}-title-${i}"><div class="guide-demo" aria-hidden="true"><div class="demo-phone ${step.dark ? 'demo-stay' : ''} ${step.phoneClass || ''}">${status}${step.demo}</div><div class="guide-progress" title="Animasjonen gjentas hvert 9. sekund"><span></span></div></div><div class="guide-text"><h2 id="${prefix}-title-${i}">${step.title}</h2><p class="guide-instruction">${step.instruction}</p>${step.extra || ''}${step.note ? `<p class="guide-note">${step.note}</p>` : ''}</div></section>`).join('')}</div>
-    <div class="guide-nav"><button class="cbn-button guide-prev" type="button" aria-label="Forrige steg" title="Forrige steg">←</button><nav class="guide-dots" aria-label="Installasjonssteg">${steps.map((step, i) => `<button class="cbn-button cbn-button--quiet guide-dot" type="button" data-step="${i}" aria-label="Steg ${i + 1}: ${step.title}" aria-controls="${prefix}-step-${i}"><span></span></button>`).join('')}</nav><button class="cbn-button cbn-button--primary guide-next" type="button"></button></div><p class="guide-sr" aria-live="polite"></p>`;
+  guide.innerHTML = `<div class="guide-slides" tabindex="0" aria-label="${labels.steps}">${steps.map((step, i) => `<section class="guide-slide" id="${prefix}-step-${i}" aria-labelledby="${prefix}-title-${i}"><div class="guide-demo" aria-hidden="true"><div class="demo-phone ${step.dark ? 'demo-stay' : ''} ${step.phoneClass || ''}">${status}${step.demo}</div><div class="guide-progress" title="${labels.loop}"><span></span></div></div><div class="guide-text"><h2 id="${prefix}-title-${i}">${step.title}</h2><div class="guide-instruction">${step.instruction}</div>${step.extra || ''}${step.note ? `<p class="guide-note">${step.note}</p>` : ''}</div></section>`).join('')}</div>
+    <div class="guide-nav"><button class="cbn-button guide-prev" type="button" aria-label="${labels.previous}" title="${labels.previous}">←</button><nav class="guide-dots" aria-label="${labels.steps}">${steps.map((step, i) => `<button class="cbn-button cbn-button--quiet guide-dot" type="button" data-step="${i}" aria-label="${labels.step(i + 1)}: ${plain(step.title)}" aria-controls="${prefix}-step-${i}"><span></span></button>`).join('')}</nav><button class="cbn-button cbn-button--primary guide-next" type="button"></button></div><p class="guide-sr" aria-live="polite"></p>`;
   const slides = [...guide.querySelectorAll('.guide-slide')];
   const dots = [...guide.querySelectorAll('.guide-dot')];
   const viewport = guide.querySelector('.guide-slides');
@@ -55,12 +64,12 @@ window.mountInstallGuide = ({ guide, steps, storageKey }) => {
       });
       previous.disabled = current === 0;
       next.textContent = current === steps.length - 1 ? '✓' : '→';
-      next.setAttribute('aria-label', current === steps.length - 1 ? 'Ferdig, tilbake til butikkene' : 'Neste steg');
+      next.setAttribute('aria-label', current === steps.length - 1 ? labels.done : labels.next);
       next.title = next.getAttribute('aria-label');
       try { localStorage.setItem(storageKey, String(current)); } catch { /* Optional. */ }
     }
     fitSlide();
-    if (announce) announcement.textContent = `Steg ${current + 1} av ${steps.length}: ${steps[current].title}`;
+    if (announce) announcement.textContent = `${labels.step(current + 1, steps.length)}: ${plain(steps[current].title)}`;
   };
   const settle = () => {
     if (touchActive || mouseDrag) return;
@@ -91,17 +100,17 @@ window.mountInstallGuide = ({ guide, steps, storageKey }) => {
     else scheduleSettle();
   };
   // Never change height or inert states while a finger or momentum is moving the slides.
-  viewport.addEventListener('scroll', () => { moving = true; scheduleSettle(); }, { passive: true });
-  viewport.addEventListener('scrollend', settle);
-  viewport.addEventListener('wheel', () => { requestedStep = null; }, { passive: true });
+  viewport.addEventListener('scroll', () => { moving = true; scheduleSettle(); }, { passive: true, signal });
+  viewport.addEventListener('scrollend', settle, { signal });
+  viewport.addEventListener('wheel', () => { requestedStep = null; }, { passive: true, signal });
   viewport.addEventListener('touchstart', () => {
     touchActive = moving = true;
     requestedStep = null;
     clearTimeout(settleTimer);
-  }, { passive: true });
+  }, { passive: true, signal });
   const finishTouch = () => { touchActive = false; scheduleSettle(); };
-  viewport.addEventListener('touchend', finishTouch, { passive: true });
-  viewport.addEventListener('touchcancel', finishTouch, { passive: true });
+  viewport.addEventListener('touchend', finishTouch, { passive: true, signal });
+  viewport.addEventListener('touchcancel', finishTouch, { passive: true, signal });
   const resizeObserver = new ResizeObserver(() => {
     const resizedWidth = viewport.clientWidth;
     if (resizedWidth > 0 && resizedWidth !== width) {
@@ -112,25 +121,25 @@ window.mountInstallGuide = ({ guide, steps, storageKey }) => {
   });
   resizeObserver.observe(viewport);
   slides.forEach((slide) => resizeObserver.observe(slide));
-  dots.forEach((button, i) => button.addEventListener('click', () => goTo(i)));
-  previous.addEventListener('click', () => goTo((requestedStep ?? current) - 1));
+  dots.forEach((button, i) => button.addEventListener('click', () => goTo(i), { signal }));
+  previous.addEventListener('click', () => goTo((requestedStep ?? current) - 1), { signal });
   next.addEventListener('click', () => {
     const step = requestedStep ?? current;
     if (step < steps.length - 1) goTo(step + 1);
     else location.assign(back.href);
-  });
+  }, { signal });
   guide.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
       goTo((requestedStep ?? current) + (event.key === 'ArrowRight' ? 1 : -1));
     }
-  });
+  }, { signal });
   // Desktop mouse dragging; native touch gestures are never captured or cancelled.
   viewport.addEventListener('pointerdown', (event) => {
     requestedStep = null;
     if (event.pointerType !== 'mouse' || !event.isPrimary || event.button !== 0 || event.target.closest('a, button, code')) return;
     mouseDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, start: nearestStep(), left: viewport.scrollLeft, dx: 0, dragging: false };
-  }, { passive: true });
+  }, { passive: true, signal });
   viewport.addEventListener('pointermove', (event) => {
     if (!mouseDrag || event.pointerId !== mouseDrag.id) return;
     const dx = event.clientX - mouseDrag.x;
@@ -148,7 +157,7 @@ window.mountInstallGuide = ({ guide, steps, storageKey }) => {
       dragFrame = 0;
       if (mouseDrag) viewport.scrollLeft = mouseDrag.left - mouseDrag.dx;
     });
-  });
+  }, { signal });
   const finishDrag = (event, cancelled = false) => {
     if (!mouseDrag || event.pointerId !== mouseDrag.id) return;
     const gesture = mouseDrag;
@@ -164,11 +173,11 @@ window.mountInstallGuide = ({ guide, steps, storageKey }) => {
     const advance = !cancelled && (distance > Math.max(44, width * .18) || quickSwipe);
     goTo(advance ? gesture.start + (dx < 0 ? 1 : -1) : gesture.start);
   };
-  viewport.addEventListener('pointerup', (event) => finishDrag(event), { passive: true });
-  viewport.addEventListener('pointercancel', (event) => finishDrag(event, true), { passive: true });
-  viewport.addEventListener('lostpointercapture', (event) => finishDrag(event, true), { passive: true });
+  viewport.addEventListener('pointerup', (event) => finishDrag(event), { passive: true, signal });
+  viewport.addEventListener('pointercancel', (event) => finishDrag(event, true), { passive: true, signal });
+  viewport.addEventListener('lostpointercapture', (event) => finishDrag(event, true), { passive: true, signal });
   const syncVisibility = () => guide.classList.toggle('is-background', document.hidden);
-  document.addEventListener('visibilitychange', syncVisibility);
+  document.addEventListener('visibilitychange', syncVisibility, { signal });
   syncVisibility();
   window.addEventListener('pagehide', () => {
     clearTimeout(settleTimer);
@@ -179,13 +188,20 @@ window.mountInstallGuide = ({ guide, steps, storageKey }) => {
     touchActive = moving = false;
     viewport.classList.remove('is-dragging');
     resizeObserver.disconnect();
-  });
+  }, { signal });
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
       resizeObserver.observe(viewport);
       slides.forEach((slide) => resizeObserver.observe(slide));
       goTo(current, false);
     }
-  });
+  }, { signal });
   goTo(current, false);
+  return () => {
+    lifetime.abort();
+    clearTimeout(settleTimer);
+    cancelAnimationFrame(alignFrame);
+    cancelAnimationFrame(dragFrame);
+    resizeObserver.disconnect();
+  };
 };

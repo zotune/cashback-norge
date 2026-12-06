@@ -22,6 +22,23 @@ body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
 .guide-link { display: flex; align-items: center; gap: 8px;   padding: 10px; margin-top: 10px; }
 .guide-link code { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; flex: 1; min-width: 0; user-select: all; cursor: text; }
 .guide-copy {     font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; min-height: 44px; padding: 7px 10px; }
+/* Short numbered actions with menu paths as chips: Settings › Apps › Safari. */
+.guide-list { list-style: none; counter-reset: guide-step; display: grid; gap: 12px; }
+.guide-list li { counter-increment: guide-step; position: relative; padding-left: 34px; min-height: 24px; color: var(--cbn-text, #172026); line-height: 1.5; }
+.guide-list li::before { content: counter(guide-step); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--cbn-plate, #e6efe9); color: var(--cbn-text, #172026); }
+.guide-path { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 0; vertical-align: top; }
+.guide-path b { font-weight: 650; overflow-wrap: anywhere; padding: 1px 8px; border-radius: 7px; background: var(--cbn-plate, #e6efe9); }
+.guide-path i { font-style: normal; font-weight: 700; color: var(--cbn-accent, #22794f); padding: 0 5px; }
+.guide-alt { display: block; margin-top: 6px; }
+.guide-alt small { display: block; font-size: 12px; color: var(--cbn-muted, #5d6b71); margin-bottom: 2px; }
+.guide-instruction a.guide-cta { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-bottom: 14px; font-size: 16px; font-weight: 650; text-decoration: none; color: var(--cbn-button-fg); }
+.guide-fallback { margin-top: 14px; }
+.guide-fallback summary { display: flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--cbn-muted, #5d6b71); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.guide-fallback .guide-list { margin: 4px 0 2px; font-size: 15px; }
+.guide-lang { display: inline-flex; gap: 2px; margin-left: auto; padding: 2px; border-radius: 10px; background: var(--cbn-plate, #e6efe9); }
+.guide-lang button { font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 6px 10px; border-radius: 8px; background: none; color: var(--cbn-muted, #5d6b71); cursor: pointer; }
+.guide-lang button[aria-pressed="true"] { background: var(--cbn-surface, #fff); color: var(--cbn-text, #172026); }
+.guide-lang button:focus-visible { outline: 2px solid #22794f; outline-offset: 2px; }
 .guide-demo { --guide-loop: 9s; position: relative; background: var(--cbn-soft, #eef4f0); border-radius: 14px; padding: 18px 8px; overflow: hidden; }
 .guide-progress { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--cbn-plate); }
 .guide-progress span { display: block; height: 100%; background: var(--cbn-accent); transform-origin: left; animation: guide-progress var(--guide-loop) linear infinite; }
@@ -90,6 +107,7 @@ body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
 .demo-phase .demo-sheet { top: 14px; bottom: -40px; left: -12px; right: -12px; }
 .demo-stay .demo-phase .demo-sheet { bottom: 0; }
 .demo-add-header { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 650; }
+.demo-confirm { color: #d754ed; font-size: 20px; padding: 0 4px; position: relative; }
 .demo-plus { font-size: 25px; position: relative; padding: 0 4px; font-weight: 400; }
 .demo-add-sheet { top: 63px; background: #1b1b1b; }
 .demo-add-sheet strong { display: block; margin: 3px 0 11px; }

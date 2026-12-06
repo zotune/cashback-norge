@@ -12,16 +12,15 @@ Viser cashback-tilbud automatisk når du handler på nett i Norge.
 ## iPhone / iPad
 
 1. Installer **[Stay for Safari](https://apps.apple.com/no/app/stay-for-safari/id1591620171)** fra App Store
-2. Åpne **Safari** på en nettside → trykk på **sidemenyen** ved adressefeltet (**aA** på eldre iOS) → **Administrer utvidelser / Manage Extensions** → skru på **Stay** → **Ferdig / Done**
-3. Åpne **Stay-appen** → **Settings** nederst til høyre → skru på **Silent Userscript Update** under **General**
-4. I **Stay-appen** → **Userscripts** nederst til venstre → **+** øverst til høyre → **Link** → lim inn lenken og trykk **Continue**:
+2. Åpne [guiden](https://cashbacknorge.no/iphone/) på iPhonen og trykk **Legg til i Stay** → bekreft i Stay. I Stay: **Settings** → slå på **Silent Userscript Update**.
+   Åpnet ikke Stay? **Userscripts** → **+** → **Link** → lim inn lenken og trykk **Continue**:
    ```
    https://cashbacknorge.no/cashback-varsler.user.js
    ```
-5. Åpne **Safari** igjen → sidemenyen → **Stay** → **Tillat alltid… / Always Allow…** → **Tillat alltid på alle nettsteder / Always Allow on Every Website**. Gå videre hvis dette allerede er gjort i Stay sin egen guide.
-6. Besøk en butikk fra oversikten i **Safari** — Cashback Norge dukker opp nederst til venstre på skjermen.
+3. **Innstillinger** → **Apper** → **Safari** → **Utvidelser** → **Stay** (iOS 17 og eldre: **Innstillinger** → **Safari** → **Utvidelser** → **Stay**) → slå på **Tillat utvidelse** → **Andre nettsteder** → **Tillat**
+4. Besøk en butikk fra oversikten i **Safari** — Cashback Norge dukker opp nederst til venstre på skjermen.
 
-Se den [visuelle guiden med animasjoner](https://cashbacknorge.no/iphone/). Menynavnene i Stay er på engelsk; Safari følger språket på enheten.
+Se den [visuelle guiden med animasjoner](https://cashbacknorge.no/iphone/). Guiden finnes på norsk og engelsk. Menynavnene i Stay er på engelsk; Innstillinger følger språket på enheten.
 
 ## Android (Firefox)
 
