@@ -4,7 +4,7 @@ import { createAutomaticComparison } from "./automatic-comparison";
 import { createStoredTrustpilotClient } from "./trustpilot-client";
 import { findPrisjaktShopRating } from "../shared/prisjakt-shop-rating";
 import { isFreshTrustpilotResult, readTrustpilotPage, trustpilotPageDomain, trustpilotDomain, type TrustpilotResult, type TrustpilotRequest } from "../shared/trustpilot";
-import type { StoreReviewsResponse } from "../shared/extension-messages";
+import type { PriceMatchProgress, StoreReviewsResponse } from "../shared/extension-messages";
 import { getMobileSupplier, loadMobileSuppliers, MOBILE_SUPPLIER_CACHE_KEY } from "../shared/mobile-suppliers";
 import { isMobilePriceDetails, mobileTierLabel, type MobilePriceDetails } from "../shared/mobile-price-match";
 import { EB_PER_TRUMF_KR, FREE_CARDS, getProviderPageUrl, PREMIUM_CARDS, PROVIDER_COLORS, PROVIDER_NAMES, PROVIDER_WELCOME_BONUSES, isMobileBrowser, requiresSpennExtension, REVOLUT_SUBSCRIPTIONS, SPENN_APP_URL, SPENN_EXTENSION_ELEMENT, SPENN_EXTENSION_TERMS, SPENN_MOBILE_TERMS } from "../shared/provider-data";
@@ -369,6 +369,7 @@ type GetPriceMatchForProductMessage = {
   packageUnit?: ProductPackageUnit;
   volumeMl?: number;
   alcoholPercent?: number;
+  requestId?: string;
 };
 type GetPlayStationRegionPricesMessage = {
   type: "get-playstation-region-prices";
@@ -897,6 +898,11 @@ function startContentScript(): void {
   chrome.runtime.onMessage.addListener((message) => {
     if (isNoticeBlockedHost(CURRENT_HOST)) {
       clearNotice();
+      return;
+    }
+
+    if (isPriceMatchProgressMessage(message)) {
+      priceMatchProgressHandlers.get(message.requestId)?.(message);
       return;
     }
 
@@ -1478,6 +1484,16 @@ function hasBlockedHostname(blockedHosts: ReadonlySet<string>, hostname: string)
 }
 
 let renderGeneration = 0;
+// Produktprismatch venter på den tregeste kilden. Panelet vises før det og sier at søket pågår,
+// og «none» skiller et ferdig søk uten treff fra et som ikke er ferdig.
+let productPriceMatchStatus: "idle" | "searching" | "none" = "idle";
+// Like the flight rows: which sources are still searching, and whether ratings are still loading.
+let productPriceMatchProgress: Pick<PriceMatchProgress, "pendingSources" | "reviewsPending"> | undefined;
+const priceMatchProgressHandlers = new Map<string, (progress: PriceMatchProgress) => void>();
+// The product whose search finished last. A new search for it (URL or page updates) keeps the shown
+// rows until the new result is in, instead of going back to the loading rows.
+let lastProductPriceMatchKey: string | undefined;
+const PRODUCT_PRICE_MATCH_SOURCES = new Set(["prisjakt", "godpris", "klarna", "prisradar", "isthereanydeal", "taxfree", "sesum", "enhver", "kassal", "pokepris", "etilbudsavis"]);
 let trustpilotResult: TrustpilotResult | undefined;
 let storeReviewsStarted = false;
 let rerenderStoreReviews: (() => void) | undefined;
@@ -1602,10 +1618,34 @@ function isAutomaticComparisonSupported(): boolean { return electricityCompariso
 
 async function renderCurrentContext(): Promise<void> {
   const generation = ++renderGeneration;
+  const productKey = productPriceMatchKey();
+  const searchesProducts = productKey !== undefined;
+  const refreshesShownProduct = searchesProducts && productKey === lastProductPriceMatchKey && document.getElementById(HOST_ID) !== null;
+  const showsProductProgress = searchesProducts && !refreshesShownProduct;
+  if (!refreshesShownProduct) productPriceMatchStatus = searchesProducts ? "searching" : "idle";
   const offersPromise = getCurrentOffers().catch(() => []);
   void offersPromise.then(startStoreReviews);
   const regionPricesPromise = getRegionPricesForCurrentPage().catch(() => undefined);
   let priceMatchesSettled = false;
+  if (!refreshesShownProduct) productPriceMatchProgress = undefined;
+  if (showsProductProgress) {
+    // Cashback og koder kommer fra den lokale indeksen og skal ikke vente på prismatch-kildene.
+    void offersPromise.then((offers) => {
+      if (generation !== renderGeneration || priceMatchesSettled) return;
+      renderNoticeWithStoredState(offers);
+    });
+  }
+  // Hver kilde fyller inn sin rad når den svarer, slik som for fly.
+  // Regionpriser er sjeldne og kan være trege; delresultater venter ikke på dem.
+  let knownRegionPrices: PlayStationRegionPriceResult | undefined;
+  void regionPricesPromise.then((regionPrices) => { knownRegionPrices = regionPrices; });
+  const renderProductProgress = (progress: PriceMatchProgress): void => {
+    void offersPromise.then((offers) => {
+      if (generation !== renderGeneration || priceMatchesSettled) return;
+      productPriceMatchProgress = { pendingSources: progress.pendingSources, reviewsPending: progress.reviewsPending };
+      renderNoticeWithStoredState(offers, progress.offers, knownRegionPrices);
+    });
+  };
   const renderPartialPriceMatches = (partialMatches: PriceMatchOffer[]): void => {
     void Promise.all([offersPromise, regionPricesPromise]).then(([offers, regionPrices]) => {
       if (generation !== renderGeneration || priceMatchesSettled || partialMatches.length === 0) return;
@@ -1614,17 +1654,30 @@ async function renderCurrentContext(): Promise<void> {
   };
   const [offers, priceMatches, regionPrices] = await Promise.all([
     offersPromise,
-    getPriceMatchesForCurrentPage(renderPartialPriceMatches).catch(() => []),
+    getPriceMatchesForCurrentPage(renderPartialPriceMatches, showsProductProgress ? renderProductProgress : undefined).catch(() => []),
     regionPricesPromise,
   ]);
   priceMatchesSettled = true;
   if (generation !== renderGeneration) return;
+  productPriceMatchStatus = searchesProducts && priceMatches.length === 0 ? "none" : "idle";
+  productPriceMatchProgress = undefined;
+  lastProductPriceMatchKey = productKey;
   if (offers.length > 0 || priceMatches.length > 0 || (regionPrices?.prices.length ?? 0) > 0 || isAutomaticComparisonSupported() || visibleTrustpilotResult() !== undefined || prisjaktShopRating !== undefined) {
     renderNoticeWithStoredState(offers, priceMatches, regionPrices);
     scheduleFlightPriceMatchMaturation(generation, offers, priceMatches, regionPrices);
     return;
   }
   clearNotice();
+}
+
+// Samme vei som getPriceMatchesForCurrentPage: fly og hotell har egne rader og egen fremdrift.
+// Undefined når siden ikke får et produktsøk; ellers en nøkkel for produktet som søkes.
+function productPriceMatchKey(): string | undefined {
+  const parsedUrl = parseUrl(window.location.href);
+  if (parsedUrl === undefined || extractFlightSearchMeta(parsedUrl) !== undefined || extractHotelSearchMeta(parsedUrl) !== undefined) return undefined;
+  const meta = extractProductPageMeta();
+  if (meta === undefined) return undefined;
+  return [meta.searchTerm, meta.productLanguage, meta.price, meta.currency, meta.packageAmount, meta.packageUnit, meta.volumeMl, meta.alcoholPercent, meta.codes?.join(",")].join("|");
 }
 
 async function getCurrentOffers(): Promise<CashbackOffer[]> {
@@ -1699,7 +1752,10 @@ async function readBundledOffersForCurrentUrl(): Promise<CashbackOffer[]> {
   }
 }
 
-async function getPriceMatchesForCurrentPage(onFlightProgress?: (offers: PriceMatchOffer[]) => void): Promise<PriceMatchOffer[]> {
+async function getPriceMatchesForCurrentPage(
+  onFlightProgress?: (offers: PriceMatchOffer[]) => void,
+  onProductProgress?: (progress: PriceMatchProgress) => void,
+): Promise<PriceMatchOffer[]> {
   await Promise.all([electricityComparison.prepare(), mobileComparison.prepare()]);
   if (electricityComparison.isSupported()) return electricityComparison.getOffers();
   if (mobileComparison.isSupported()) return mobileComparison.getOffers();
@@ -1711,19 +1767,41 @@ async function getPriceMatchesForCurrentPage(onFlightProgress?: (offers: PriceMa
 
   const productMeta = extractProductPageMeta();
   if (productMeta === undefined) return [];
+  const reportProgress = onProductProgress === undefined
+    ? undefined
+    : (progress: PriceMatchProgress): void => onProductProgress({ ...progress, offers: withGoogleShoppingOffer(progress.offers, productMeta.searchTerm) });
+  const requestId = reportProgress === undefined ? undefined : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
   const message: GetPriceMatchForProductMessage = {
     type: "get-price-match-for-product",
     ...productMeta,
+    ...(requestId !== undefined ? { requestId } : {}),
   };
   if (isUserscriptRuntime()) {
-    return withGoogleShoppingOffer(await findPriceMatches(message, userscriptJsonRequest, userscriptTextRequest), productMeta.searchTerm);
+    return withGoogleShoppingOffer(
+      await findPriceMatches(message, userscriptJsonRequest, userscriptTextRequest, reportProgress === undefined ? {} : { onProgress: reportProgress }),
+      productMeta.searchTerm,
+    );
   }
 
-  const response = await sendRuntimeMessage<PriceMatchForProductResponse>(message);
-  if (response !== undefined && isPriceMatchForProductResponse(response) && response.ok) {
-    return withGoogleShoppingOffer(response.offers ?? (response.offer !== undefined ? [response.offer] : []), productMeta.searchTerm);
+  if (requestId !== undefined && reportProgress !== undefined) priceMatchProgressHandlers.set(requestId, reportProgress);
+  try {
+    const response = await sendRuntimeMessage<PriceMatchForProductResponse>(message);
+    if (response !== undefined && isPriceMatchForProductResponse(response) && response.ok) {
+      return withGoogleShoppingOffer(response.offers ?? (response.offer !== undefined ? [response.offer] : []), productMeta.searchTerm);
+    }
+    return [];
+  } finally {
+    if (requestId !== undefined) priceMatchProgressHandlers.delete(requestId);
   }
-  return [];
+}
+
+function isPriceMatchProgressMessage(value: unknown): value is PriceMatchProgress & { type: "price-match-progress"; requestId: string } {
+  return isRecord(value) &&
+    value.type === "price-match-progress" &&
+    typeof value.requestId === "string" &&
+    Array.isArray(value.offers) && value.offers.every(isPriceMatchOffer) &&
+    Array.isArray(value.pendingSources) && value.pendingSources.every((source) => typeof source === "string" && PRODUCT_PRICE_MATCH_SOURCES.has(source)) &&
+    typeof value.reviewsPending === "boolean";
 }
 
 // Ren deeplink nederst i panelet — vi henter aldri priser fra Google. Vises kun
@@ -13118,6 +13196,59 @@ function renderNotice(
         background-image: none;
       }
     }
+    .price-match-section .price-match-pending {
+      cursor: default;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price-match-pending-label {
+      color: var(--cbn-muted);
+      font-size: 12px;
+    }
+    .reviews-loading-title {
+      align-items: center;
+      cursor: default;
+      display: inline-flex;
+    }
+    .price-match-section .price-match-searching {
+      color: var(--cbn-muted);
+      cursor: default;
+      font-size: 12px;
+    }
+    .side-tab-spinner,
+    .price-match-spinner {
+      animation: cbn-search-spin 0.8s linear infinite;
+      border: 2px solid color-mix(in srgb, var(--cbn-accent, #22794f) 25%, transparent);
+      border-radius: 50%;
+      border-top-color: var(--cbn-accent, #22794f);
+      box-sizing: border-box;
+      display: inline-block;
+      flex: 0 0 auto;
+      height: 11px;
+      width: 11px;
+    }
+    .price-match-spinner {
+      margin-left: 6px;
+      vertical-align: -1px;
+    }
+    @keyframes cbn-search-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @keyframes cbn-search-pulse {
+      50% {
+        opacity: 0.35;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .side-tab-spinner,
+      .price-match-spinner {
+        animation: cbn-search-pulse 1.8s ease-in-out infinite;
+      }
+    }
     .codes-list {
       display: flex;
       flex-direction: column;
@@ -13371,13 +13502,18 @@ function renderNotice(
   const cryptoSub = cryptoSubEntry?.[1];
   const codeOffers = offers.filter((o) => o.provider === "rabattkode" || (o.discountCode !== undefined && o.discountCode.length > 0));
   const offer = mainOffers[0];
-  if (offer === undefined && codeOffers.length === 0 && priceMatch === undefined && bestRegionPrice === undefined && !isAutomaticComparisonSupported()) {
+  const searchingPriceMatch = productPriceMatchStatus === "searching" && !isAutomaticComparisonSupported();
+  const noPriceMatchFound = productPriceMatchStatus === "none" && priceMatch === undefined && !isAutomaticComparisonSupported();
+  if (offer === undefined && codeOffers.length === 0 && priceMatch === undefined && bestRegionPrice === undefined && !isAutomaticComparisonSupported() && !searchingPriceMatch) {
     return;
   }
   const primaryOffer = offer ?? codeOffers[0];
-  if (primaryOffer === undefined && priceMatch === undefined && bestRegionPrice === undefined && !isAutomaticComparisonSupported()) {
+  if (primaryOffer === undefined && priceMatch === undefined && bestRegionPrice === undefined && !isAutomaticComparisonSupported() && !searchingPriceMatch) {
     return;
   }
+  // Uten annet innhold vises søket bare som en liten fane, så vanlige produktsider ikke dekkes til
+  // av et panel som kanskje ikke finner noe. Dette lagres ikke som brukerens valg.
+  const onlySearching = searchingPriceMatch && priceMatch === undefined && primaryOffer === undefined && bestRegionPrice === undefined;
   const tooltipControls = createTooltipController(shadowRoot);
   const notice = document.createElement("section");
   notice.className = "notice";
@@ -13445,6 +13581,17 @@ function renderNotice(
     chipSpan.className = "cbn-chip side-tab-chip provider-region";
     chipSpan.textContent = `${bestRegionPrice.flag} Region`;
     sideTabText.append(rewardSpan, chipSpan);
+  } else if (searchingPriceMatch) {
+    const rewardSpan = document.createElement("span");
+    rewardSpan.className = "side-tab-reward";
+    rewardSpan.textContent = "Prismatch";
+    sideTabText.append(rewardSpan);
+  }
+  if (searchingPriceMatch) {
+    // Også lukket skal fanen vise at prisene fortsatt sjekkes.
+    sideTabText.append(buildSearchSpinner("side-tab-spinner"));
+    sideTab.classList.add("side-tab--searching");
+    sideTab.title = "Sjekker priser i andre butikker…";
   }
   sideTab.append(sideTabMascot, sideTabArrow, sideTabText);
   sideTab.addEventListener("click", () => {
@@ -14296,7 +14443,8 @@ function renderNotice(
 
   const priceMatchSection = document.createElement("div");
   priceMatchSection.className = "price-match-section";
-  if (priceMatches.length > 0 || isAutomaticComparisonSupported()) {
+  const showPriceMatchSection = priceMatches.length > 0 || isAutomaticComparisonSupported() || searchingPriceMatch || noPriceMatchFound;
+  if (showPriceMatchSection) {
     if (initialPriceMatchCollapsed) {
       priceMatchSection.classList.add("collapsed");
     }
@@ -14310,6 +14458,12 @@ function renderNotice(
     const priceMatchToggleText = document.createElement("span");
     priceMatchToggleText.textContent = "Prismatch";
     priceMatchToggle.append(priceMatchToggleArrow, priceMatchToggleText);
+    // Synlig også når seksjonen er lukket. Når bare vurderingene gjenstår, flyttes spinneren dit.
+    if (searchingPriceMatch && productPriceMatchProgress?.reviewsPending !== true) {
+      priceMatchToggle.append(buildSearchSpinner("price-match-spinner"));
+      priceMatchSection.classList.add("price-match-section--searching");
+      priceMatchSection.setAttribute("aria-busy", "true");
+    }
     priceMatchToggle.addEventListener("click", () => {
       const isCollapsed = priceMatchSection.classList.toggle("collapsed");
       chrome.storage.local.set({ [PRICE_MATCH_COLLAPSED_KEY]: isCollapsed });
@@ -14336,12 +14490,32 @@ function renderNotice(
       status.textContent = (electricityComparison.isSupported() ? electricityComparison : mobileComparison).getError() || "Ingen sammenlignbare avtaler akkurat nå.";
       priceMatchSection.append(status);
     }
+    if (searchingPriceMatch) {
+      const pendingSources = productPriceMatchProgress?.pendingSources;
+      if (pendingSources !== undefined && pendingSources.length > 0) {
+        priceMatchSection.append(...pendingSources.map(buildPendingPriceMatchRow));
+      } else if (priceMatches.length === 0) {
+        // Before the first report (or between the last source and the result).
+        const searching = document.createElement("div");
+        searching.className = "cbn-row price-match-card price-match-card--updating price-match-searching";
+        searching.setAttribute("role", "status");
+        searching.textContent = "Sjekker priser i andre butikker…";
+        syncPriceMatchProgressAnimation(searching);
+        priceMatchSection.append(searching);
+      }
+    } else if (noPriceMatchFound) {
+      const status = document.createElement("p");
+      status.className = "electricity-error";
+      status.setAttribute("role", "status");
+      status.textContent = "Fant ingen lavere pris på samme vare.";
+      priceMatchSection.append(status);
+    }
   }
 
   body.append(header);
   if (mainOffers.length > 0) body.append(offerList);
   if (regionPrices !== undefined && regionPrices.prices.length > 0) body.append(regionPricesSection);
-  if (priceMatches.length > 0 || isAutomaticComparisonSupported()) body.append(priceMatchSection);
+  if (showPriceMatchSection) body.append(priceMatchSection);
   addCurrentPageUserRating(priceMatches);
   const hasStoreRating = priceMatches.some((priceMatch) => priceMatch.reviews?.store !== undefined);
   const storeReviews = visibleTrustpilotResult();
@@ -14355,7 +14529,14 @@ function renderNotice(
   ];
   const reviewSummary = summarizeProductReviews(reviewSources.map((offer) => offer.reviews)) ??
     (hasStoreRating || storeReviews !== undefined || prisjaktShopRating !== undefined ? { critics: [], users: [], userCount: 0 } : undefined);
-  if (reviewSummary !== undefined) body.append(buildReviewsSection(reviewSummary, priceMatches[0], reviewSources, storeReviews));
+  const reviewsLoading = searchingPriceMatch && productPriceMatchProgress?.reviewsPending === true;
+  if (reviewSummary !== undefined) {
+    const reviewsSection = buildReviewsSection(reviewSummary, priceMatches[0], reviewSources, storeReviews);
+    if (reviewsLoading) reviewsSection.querySelector(".price-match-toggle")?.append(buildSearchSpinner("price-match-spinner"));
+    body.append(reviewsSection);
+  } else if (reviewsLoading) {
+    body.append(buildLoadingReviewsSection());
+  }
   body.append(chipsSection);
   if (offers.length > 0) body.append(codesSection);
 
@@ -14585,7 +14766,7 @@ function renderNotice(
     }
   });
   // Apply initial collapsed state before inserting into DOM (no transition flash)
-  if (initialCollapsed) {
+  if (initialCollapsed || onlySearching) {
     notice.classList.add("collapsed", "no-transition");
     sideTabArrow.textContent = "\u203A";
     sideTab.setAttribute("aria-label", "Expand cashback offers");
@@ -14637,7 +14818,7 @@ function renderNotice(
     bindPanelTooltipHover(wrapper, tooltip, shadowRoot);
   }
   // Re-enable transitions after layout settles (double rAF ensures reflow is done)
-  if (initialCollapsed) {
+  if (initialCollapsed || onlySearching) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       notice.classList.remove("no-transition");
     }));
@@ -15725,6 +15906,50 @@ function buildPriceMatchHistoryNote(priceMatch: PriceMatchOffer): HTMLElement | 
     element.append(label);
   }
   return element;
+}
+
+function buildSearchSpinner(className: string): HTMLElement {
+  const spinner = document.createElement("span");
+  spinner.className = className;
+  spinner.setAttribute("aria-hidden", "true");
+  return spinner;
+}
+
+// A source that has not answered yet: its own row with its chip, like the flight sources.
+function buildPendingPriceMatchRow(source: string): HTMLElement {
+  const sourceOnly = { source } as PriceMatchOffer; // name and color depend only on the source
+  const row = document.createElement("div");
+  row.className = "cbn-row price-match-card price-match-card--updating price-match-pending";
+  row.setAttribute("role", "status");
+  const label = document.createElement("span");
+  label.className = "price-match-pending-label";
+  label.textContent = "Søker…";
+  const chip = document.createElement("span");
+  chip.className = `cbn-chip provider-badge provider-${getPriceMatchProviderClass(sourceOnly)}`;
+  chip.textContent = getPriceMatchSourceName(sourceOnly);
+  row.title = `Venter på svar fra ${chip.textContent}`;
+  row.append(label, chip);
+  syncPriceMatchProgressAnimation(row);
+  return row;
+}
+
+function buildLoadingReviewsSection(): HTMLElement {
+  const section = document.createElement("div");
+  section.className = "price-match-section reviews-section reviews-section--loading";
+  const header = document.createElement("div");
+  header.className = "price-match-header";
+  const title = document.createElement("span");
+  title.className = "price-match-toggle reviews-loading-title";
+  title.textContent = "Vurderinger";
+  title.append(buildSearchSpinner("price-match-spinner"));
+  header.append(title);
+  const row = document.createElement("div");
+  row.className = "cbn-row price-match-card price-match-card--updating price-match-searching";
+  row.setAttribute("role", "status");
+  row.textContent = "Henter vurderinger og prishistorikk…";
+  syncPriceMatchProgressAnimation(row);
+  section.append(header, row);
+  return section;
 }
 
 function buildPriceMatchCard(priceMatch: PriceMatchOffer, isBest = false): HTMLAnchorElement {

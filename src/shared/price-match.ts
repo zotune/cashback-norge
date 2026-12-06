@@ -2,6 +2,7 @@ import { findMobilePriceMatches } from "./mobile-price-match.js";
 import type {
   GetPriceMatchForProductMessage,
   PriceMatchOffer,
+  PriceMatchProgress,
 } from "./extension-messages.js";
 import { findAllKeyShopPriceMatch } from "./allkeyshop-price-match.js";
 import { findElectricityPriceMatches, isElectricityPriceMatchUrl } from "./electricity-price-match.js";
@@ -63,6 +64,8 @@ const MIN_ALLOWED_PRODUCT_TITLE_MATCH_SCORE = 0.45;
 
 export type PriceMatchRuntimeOptions = {
   ggDeals?: GgDealsPriceMatchOptions;
+  /** Partial results for product pages while sources answer; never called after the result resolves. */
+  onProgress?: (progress: PriceMatchProgress) => void;
 };
 
 export async function findPriceMatches(
@@ -96,83 +99,64 @@ export async function findPriceMatches(
   }
 
   const verifiedAvailability: VerifiedPriceMatchAvailability[] = [];
+  const progress = createPriceMatchProgress(options.onProgress, (round) => assemblePriceMatchOffers(
+    message, round, withoutProductVariantConflict(round.klarna, buildProductMatchAnchor(message)) ?? round.klarna, {}, verifiedAvailability,
+  ).allowedOffers);
   const [prisjaktOffer, godprisOffer, klarnaOffer, prisradarOffer, isthereanydealOffer, taxfreeOffer, sesumOffer, enhverOffer, kassalOffer, pokeprisOffer, etilbudsavisOffer] = await Promise.all([
-    ignorePriceMatchFailure(findPrisjaktPriceMatch(message, requestJson)),
-    ignorePriceMatchFailure(findGodprisPriceMatch(message, requestJson, requestText)),
-    ignorePriceMatchFailure(findKlarnaPriceMatch(message, requestJson)),
-    ignorePriceMatchFailure(findPrisradarPriceMatch(message, requestJson, requestText)),
-    ignorePriceMatchFailure(findIsthereanydealPriceMatch(message, requestJson, requestText)),
-    ignorePriceMatchFailure(findTaxfreePriceMatch(message, requestJson)),
-    ignorePriceMatchFailure(findSesumPriceMatch(message, requestText)),
-    ignorePriceMatchFailure(findEnhverPriceMatch(message, requestJson, requestText)),
-    ignorePriceMatchFailure(findKassalPriceMatch(message, requestText)),
-    ignorePriceMatchFailure(findPokeprisPriceMatch(message, requestText, { requestJson, useCatalog: true, onVerifiedAvailability: (fact) => verifiedAvailability.push(fact) })),
-    ignorePriceMatchFailure(findEtilbudsavisPriceMatch(message, requestJson)),
+    progress.track("prisjakt", ignorePriceMatchFailure(findPrisjaktPriceMatch(message, requestJson))),
+    progress.track("godpris", ignorePriceMatchFailure(findGodprisPriceMatch(message, requestJson, requestText))),
+    progress.track("klarna", ignorePriceMatchFailure(findKlarnaPriceMatch(message, requestJson))),
+    progress.track("prisradar", ignorePriceMatchFailure(findPrisradarPriceMatch(message, requestJson, requestText))),
+    progress.track("isthereanydeal", ignorePriceMatchFailure(findIsthereanydealPriceMatch(message, requestJson, requestText))),
+    progress.track("taxfree", ignorePriceMatchFailure(findTaxfreePriceMatch(message, requestJson))),
+    progress.track("sesum", ignorePriceMatchFailure(findSesumPriceMatch(message, requestText))),
+    progress.track("enhver", ignorePriceMatchFailure(findEnhverPriceMatch(message, requestJson, requestText))),
+    progress.track("kassal", ignorePriceMatchFailure(findKassalPriceMatch(message, requestText))),
+    progress.track("pokepris", ignorePriceMatchFailure(findPokeprisPriceMatch(message, requestText, { requestJson, useCatalog: true, onVerifiedAvailability: (fact) => verifiedAvailability.push(fact) }))),
+    progress.track("etilbudsavis", ignorePriceMatchFailure(findEtilbudsavisPriceMatch(message, requestJson))),
   ]);
+  const firstRound: FirstRoundPriceMatches = {
+    prisjakt: prisjaktOffer, godpris: godprisOffer, klarna: klarnaOffer, prisradar: prisradarOffer, isthereanydeal: isthereanydealOffer,
+    taxfree: taxfreeOffer, sesum: sesumOffer, enhver: enhverOffer, kassal: kassalOffer, pokepris: pokeprisOffer, etilbudsavis: etilbudsavisOffer,
+  };
 
   // The page's own title can miss the product in Klarna's search («Samsung 85" U7005F UHD 4K
   // smart-TV» lists other models); Prisjakt's verified name for it («… - TU85U7005F») finds it.
-  const firstVariantAnchor = buildProductMatchAnchor(message);
-  const validPrisjaktOffer = withoutProductVariantConflict(prisjaktOffer, firstVariantAnchor);
-  const klarnaAnchorOffer = withoutProductVariantConflict(klarnaOffer, firstVariantAnchor) ??
+  const variantAnchor = buildProductMatchAnchor(message);
+  const validPrisjaktOffer = withoutProductVariantConflict(prisjaktOffer, variantAnchor);
+  const validKlarnaOffer = withoutProductVariantConflict(klarnaOffer, variantAnchor);
+  if (validKlarnaOffer === undefined && validPrisjaktOffer !== undefined) progress.retry("klarna");
+  const klarnaAnchorOffer = validKlarnaOffer ??
     (validPrisjaktOffer !== undefined
       ? await ignorePriceMatchFailure(findKlarnaPriceMatch(message, requestJson, { anchorSearchTerms: [validPrisjaktOffer.productName] }))
       : klarnaOffer);
-  const anchorOffers = [prisjaktOffer, klarnaAnchorOffer]
-    .filter((offer): offer is PriceMatchOffer => offer !== undefined)
-    .map((offer) => excludeVerifiedPreorders(offer, verifiedAvailability))
-    .filter((offer): offer is PriceMatchOffer => offer !== undefined);
-  const anchorOffersMatchCurrentPage = isPriceMatchAllowedForCurrentPage(anchorOffers, message);
-  const canUsePrisradarOffer =
-    anchorOffersMatchCurrentPage ||
-    isKnownPriceMatchSourceProductUrl(message.url) ||
-    isKnownPriceMatchSourceProductUrl(message.productUrl);
-  const variantAnchor = buildProductMatchAnchor(message);
-  const validGodprisOffer = withoutProductVariantConflict(godprisOffer, variantAnchor);
-  const validPrisradarOffer = withoutProductVariantConflict(prisradarOffer, variantAnchor);
+  progress.settle("klarna", klarnaAnchorOffer);
+  const { anchorOffers, anchorOffersMatchCurrentPage } = assemblePriceMatchOffers(message, firstRound, klarnaAnchorOffer, {}, verifiedAvailability);
+  const retryPrisradar = withoutProductVariantConflict(prisradarOffer, variantAnchor) === undefined && anchorOffersMatchCurrentPage;
+  const retryGodpris = withoutProductVariantConflict(godprisOffer, variantAnchor) === undefined && anchorOffersMatchCurrentPage;
+  if (retryPrisradar) progress.retry("prisradar");
+  if (retryGodpris) progress.retry("godpris");
   const [relaxedPrisradarOffer, relaxedGodprisOffer] = await Promise.all([
-    validPrisradarOffer === undefined && anchorOffersMatchCurrentPage
+    retryPrisradar
       ? ignorePriceMatchFailure(findPrisradarPriceMatch(message, requestJson, requestText, {
         allowLooseTextSearch: true,
         anchorSearchTerms: anchorOffers.map((offer) => offer.productName),
       }))
       : undefined,
-    validGodprisOffer === undefined && anchorOffersMatchCurrentPage
+    retryGodpris
       ? ignorePriceMatchFailure(findGodprisPriceMatch(message, requestJson, requestText, {
         anchorSearchTerms: anchorOffers.map((offer) => offer.productName),
       }))
       : undefined,
   ]);
-  const offers = [
-    ...anchorOffers,
-    validGodprisOffer ?? relaxedGodprisOffer,
-    canUsePrisradarOffer ? validPrisradarOffer ?? relaxedPrisradarOffer : undefined,
-    isthereanydealOffer,
-    taxfreeOffer,
-    sesumOffer,
-    enhverOffer,
-    kassalOffer,
-    pokeprisOffer,
-    etilbudsavisOffer,
-  ]
-    .filter((offer): offer is PriceMatchOffer => offer !== undefined)
-    .map((offer) => excludeVerifiedPreorders(offer, verifiedAvailability))
-    .filter((offer): offer is PriceMatchOffer => offer !== undefined);
-  const productAnchorTerms = uniqueStrings([
-    message.searchTerm,
-    ...anchorOffers.map((offer) => offer.productName),
-  ]);
-  const allowedOffers = offers
-    .filter((offer) => isSupplementalPriceMatchOfferAligned(offer, productAnchorTerms))
-    .filter((offer) => hasContextualVolumeMatching(offer) || !hasProductVariantConflict(variantAnchor, offer.productName))
-    .filter((offer) => isPriceMatchOfferPricePlausible(offer, message))
-    .filter((offer) => isPriceMatchOfferAllowedForCurrentPage(offer, message))
-    // A device page never matches an accessory for it ("silikonetui for AirPods Pro 3"), nor the reverse.
-    .filter((offer) => !isAccessoryMismatch(offer.productName, message.searchTerm));
-
-  if (!isPriceMatchAllowedForCurrentPage(allowedOffers, message)) {
+  const { allowedOffers } = assemblePriceMatchOffers(
+    message, firstRound, klarnaAnchorOffer, { prisradar: relaxedPrisradarOffer, godpris: relaxedGodprisOffer }, verifiedAvailability,
+  );
+  if (allowedOffers.length === 0) {
+    progress.stop();
     return [];
   }
+  progress.reviews(sortPriceMatchOffers(allowedOffers));
 
   const rated = await withPriceHistory(await withUserRatings(allowedOffers, message, requestText, requestJson), requestText, requestJson);
   // Shops' own buyer ratings ride on the first offer; content shows them under «Kjøpere av varen».
@@ -200,7 +184,126 @@ export async function findPriceMatches(
   if (power !== undefined && !rated.some((offer) => offer.reviews?.users?.some((user) => user.source === power.source))) {
     rated[0] = { ...rated[0]!, reviews: { ...rated[0]!.reviews, users: [...(rated[0]!.reviews?.users ?? []), power] } };
   }
+  progress.stop();
   return sortPriceMatchOffers(rated);
+}
+
+type FirstRoundPriceMatchSource = "prisjakt" | "godpris" | "klarna" | "prisradar" | "isthereanydeal" | "taxfree" | "sesum" | "enhver" | "kassal" | "pokepris" | "etilbudsavis";
+type FirstRoundPriceMatches = Partial<Record<FirstRoundPriceMatchSource, PriceMatchOffer | undefined>>;
+
+// One set of matching rules for the final result and for partial results while sources answer.
+function assemblePriceMatchOffers(
+  message: GetPriceMatchForProductMessage,
+  round: FirstRoundPriceMatches,
+  klarnaAnchorOffer: PriceMatchOffer | undefined,
+  relaxed: { prisradar?: PriceMatchOffer | undefined; godpris?: PriceMatchOffer | undefined },
+  verifiedAvailability: VerifiedPriceMatchAvailability[],
+): { anchorOffers: PriceMatchOffer[]; anchorOffersMatchCurrentPage: boolean; allowedOffers: PriceMatchOffer[] } {
+  const withoutPreorders = (offers: Array<PriceMatchOffer | undefined>): PriceMatchOffer[] => offers
+    .filter((offer): offer is PriceMatchOffer => offer !== undefined)
+    .map((offer) => excludeVerifiedPreorders(offer, verifiedAvailability))
+    .filter((offer): offer is PriceMatchOffer => offer !== undefined);
+  const anchorOffers = withoutPreorders([round.prisjakt, klarnaAnchorOffer]);
+  const anchorOffersMatchCurrentPage = isPriceMatchAllowedForCurrentPage(anchorOffers, message);
+  const canUsePrisradarOffer =
+    anchorOffersMatchCurrentPage ||
+    isKnownPriceMatchSourceProductUrl(message.url) ||
+    isKnownPriceMatchSourceProductUrl(message.productUrl);
+  const variantAnchor = buildProductMatchAnchor(message);
+  const validGodprisOffer = withoutProductVariantConflict(round.godpris, variantAnchor);
+  const validPrisradarOffer = withoutProductVariantConflict(round.prisradar, variantAnchor);
+  const offers = withoutPreorders([
+    ...anchorOffers,
+    validGodprisOffer ?? relaxed.godpris,
+    canUsePrisradarOffer ? validPrisradarOffer ?? relaxed.prisradar : undefined,
+    round.isthereanydeal,
+    round.taxfree,
+    round.sesum,
+    round.enhver,
+    round.kassal,
+    round.pokepris,
+    round.etilbudsavis,
+  ]);
+  const productAnchorTerms = uniqueStrings([
+    message.searchTerm,
+    ...anchorOffers.map((offer) => offer.productName),
+  ]);
+  const allowedOffers = offers
+    .filter((offer) => isSupplementalPriceMatchOfferAligned(offer, productAnchorTerms))
+    .filter((offer) => hasContextualVolumeMatching(offer) || !hasProductVariantConflict(variantAnchor, offer.productName))
+    .filter((offer) => isPriceMatchOfferPricePlausible(offer, message))
+    .filter((offer) => isPriceMatchOfferAllowedForCurrentPage(offer, message))
+    // A device page never matches an accessory for it ("silikonetui for AirPods Pro 3"), nor the reverse.
+    .filter((offer) => !isAccessoryMismatch(offer.productName, message.searchTerm));
+  return {
+    anchorOffers,
+    anchorOffersMatchCurrentPage,
+    allowedOffers: isPriceMatchAllowedForCurrentPage(allowedOffers, message) ? allowedOffers : [],
+  };
+}
+
+// Sources that do not apply to the page answer at once; the first report waits a moment so
+// they never show as pending. Later changes are coalesced into one report.
+export const PRICE_MATCH_PROGRESS_DELAY_MS = 150;
+
+function createPriceMatchProgress(
+  onProgress: ((progress: PriceMatchProgress) => void) | undefined,
+  provisionalOffers: (round: FirstRoundPriceMatches) => PriceMatchOffer[],
+) {
+  const round: FirstRoundPriceMatches = {};
+  const pending = new Set<FirstRoundPriceMatchSource>();
+  const startedAt = Date.now();
+  let reviewedOffers: PriceMatchOffer[] | undefined;
+  let stopped = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const report = (): void => {
+    if (onProgress === undefined || stopped || timer !== undefined) return;
+    timer = setTimeout(() => {
+      timer = undefined;
+      if (stopped) return;
+      try {
+        onProgress({
+          offers: reviewedOffers ?? sortPriceMatchOffers(provisionalOffers(round)),
+          pendingSources: [...pending],
+          reviewsPending: reviewedOffers !== undefined,
+        });
+      } catch {
+        // A client's progress callback must not break the search.
+      }
+    }, Math.max(0, PRICE_MATCH_PROGRESS_DELAY_MS - (Date.now() - startedAt)));
+  };
+  return {
+    track<T extends PriceMatchOffer | undefined>(source: FirstRoundPriceMatchSource, search: Promise<T>): Promise<T> {
+      pending.add(source);
+      return search.then((offer) => {
+        pending.delete(source);
+        round[source] = offer;
+        report();
+        return offer;
+      });
+    },
+    /** A second, anchored search for a source whose first answer did not match. */
+    retry(source: FirstRoundPriceMatchSource): void {
+      pending.add(source);
+      report();
+    },
+    settle(source: FirstRoundPriceMatchSource, offer: PriceMatchOffer | undefined): void {
+      pending.delete(source);
+      round[source] = offer;
+      report();
+    },
+    /** Prices are final; ratings and price history are still loading. */
+    reviews(offers: PriceMatchOffer[]): void {
+      pending.clear();
+      reviewedOffers = offers;
+      report();
+    },
+    stop(): void {
+      stopped = true;
+      if (timer !== undefined) clearTimeout(timer);
+      timer = undefined;
+    },
+  };
 }
 
 // Reviews are not in the APIs the price match uses. Prisjakt: the ProductGroup JSON-LD on the

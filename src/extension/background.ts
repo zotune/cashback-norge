@@ -35,6 +35,8 @@ import {
   type OffersForUrlResponse,
   type PlayStationRegionPricesResponse,
   type PriceMatchForProductResponse,
+  type PriceMatchProgress,
+  type PriceMatchProgressMessage,
   isHttpRequestMessage,
   isGetPlayStationRegionPricesMessage,
   isGetOffersForUrlMessage,
@@ -158,7 +160,7 @@ async function handleRuntimeMessage(
   }
 
   if (isGetPriceMatchForProductMessage(message)) {
-    const response = await findPriceMatchForProduct(message);
+    const response = await findPriceMatchForProduct(message, sender);
     sendResponse(response);
     return;
   }
@@ -198,6 +200,7 @@ async function findOffersForUrl(
 
 async function findPriceMatchForProduct(
   message: GetPriceMatchForProductMessage,
+  sender: chrome.runtime.MessageSender,
 ): Promise<PriceMatchForProductResponse> {
   try {
     if (message.electricity !== undefined) await loadElectricitySuppliers(undefined, {
@@ -208,7 +211,16 @@ async function findPriceMatchForProduct(
       read: async () => (await chrome.storage.local.get(MOBILE_SUPPLIER_CACHE_KEY))[MOBILE_SUPPLIER_CACHE_KEY],
       write: async (catalog) => { await chrome.storage.local.set({ [MOBILE_SUPPLIER_CACHE_KEY]: catalog }); },
     });
-    const offers = await findPriceMatches(message);
+    const tabId = sender.tab?.id;
+    const { requestId } = message;
+    // Partial results go back to the frame that asked, as the sources answer.
+    const onProgress = requestId === undefined || tabId === undefined
+      ? undefined
+      : (progress: PriceMatchProgress): void => {
+        const update: PriceMatchProgressMessage = { type: "price-match-progress", requestId, ...progress };
+        void chrome.tabs.sendMessage(tabId, update, sender.frameId === undefined ? undefined : { frameId: sender.frameId }).catch(() => {});
+      };
+    const offers = await findPriceMatches(message, undefined, undefined, onProgress === undefined ? {} : { onProgress });
     return { ok: true, ...(offers[0] !== undefined ? { offer: offers[0], offers } : {}) };
   } catch (error) {
     return { ok: false, reason: error instanceof Error ? error.message : "Prissammenligningen feilet" };

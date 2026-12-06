@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         cashbacknorge.no
 // @namespace    https://cashbacknorge.no/
-// @version      1796392712
+// @version      1796559042
 // @description  Vis cashback-tilbud automatisk på norske nettbutikker
 // @author       zotune
 // @icon         https://cashbacknorge.no/favicon.png?v=quokka-1
@@ -2367,7 +2367,7 @@ query OfferList($productId: Int!) {
   }
   const version$1 = 1;
   const source$1 = "https://www.tek.no/mobilabonnement/api";
-  const generatedAt$1 = "2026-12-03T05:55:24.736Z";
+  const generatedAt$1 = "2026-12-05T14:55:20.870Z";
   const suppliers$1 = [{ "id": 5, "name": "Chilimobil", "hostname": "chilimobil.no", "path": "/", "supplierUrl": "https://chilimobil.no/", "evidence": "tek-destination" }, { "id": 6, "name": "Fjordkraft Mobil", "hostname": "fjordkraft.no", "path": "/mobil", "supplierUrl": "https://fjordkraft.no/mobil/", "evidence": "tek-destination" }, { "id": 1, "name": "Happybytes", "hostname": "happybytes.no", "path": "/", "supplierUrl": "https://happybytes.no/", "evidence": "tek-destination" }, { "id": 7, "name": "Ice", "hostname": "ice.no", "path": "/", "supplierUrl": "https://ice.no/", "evidence": "tek-destination" }, { "id": 9, "name": "MyCall", "hostname": "mycall.no", "path": "/", "evidence": "verified-site", "supplierUrl": "https://mycall.no/" }, { "id": 10, "name": "OneCall", "hostname": "onecall.no", "path": "/", "supplierUrl": "https://onecall.no/", "evidence": "tek-destination" }, { "id": 24, "name": "PlussMobil", "hostname": "plussmobil.no", "path": "/", "supplierUrl": "https://plussmobil.no/", "evidence": "tek-destination" }, { "id": 12, "name": "Saga Mobil", "hostname": "sagamobil.no", "path": "/", "supplierUrl": "https://sagamobil.no/", "evidence": "tek-destination" }, { "id": 14, "name": "Talkmore", "hostname": "talkmore.no", "path": "/", "supplierUrl": "https://talkmore.no/", "evidence": "tek-destination" }, { "id": 4, "name": "Telia", "hostname": "telia.no", "path": "/", "supplierUrl": "https://telia.no/", "evidence": "tek-destination" }, { "id": 27, "name": "Verimo", "hostname": "verimo.no", "path": "/", "supplierUrl": "https://verimo.no/", "evidence": "tek-destination" }, { "id": 26, "name": "Trøndermobil", "hostname": "xn--trndermobil-hgb.no", "path": "/", "supplierUrl": "https://xn--trndermobil-hgb.no/", "evidence": "tek-destination" }, { "id": 11, "name": "Xplora", "hostname": "xplora.com", "path": "/", "evidence": "verified-site", "supplierUrl": "https://xplora.com/" }, { "id": 11, "name": "Xplora", "hostname": "xplora.no", "path": "/", "evidence": "verified-site", "supplierUrl": "https://xplora.no/" }];
   const bundled$1 = {
     version: version$1,
@@ -4467,7 +4467,7 @@ query OfferList($productId: Int!) {
     }
   }
   const version = 1;
-  const generatedAt = "2026-12-04T10:07:55.431Z";
+  const generatedAt = "2026-12-06T11:19:48.688Z";
   const source = "https://strom-api.forbrukerradet.no/products/grid/5?yearlyKwhConsumption=14400&norgespris=true&consumptionCode=35";
   const suppliers = [{ "id": 10060, "name": "Agva Kraft", "hostname": "agva.no", "supplierUrl": "https://www.agva.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10134, "name": "Austevoll Kraftlag SA", "hostname": "akkraft.no", "supplierUrl": "https://akkraft.no/prisliste-aktive-avtaler/", "evidence": "reported-pricelist" }, { "id": 10099, "name": "Bærum Energiomsetning AS", "hostname": "baerumenergi.no", "supplierUrl": "https://baerumenergi.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10042, "name": "Bodø Energi Kraftsalg AS", "hostname": "bodoenergi.no", "supplierUrl": "https://bodoenergi.no/ac/prislister/", "evidence": "reported-pricelist" }, { "id": 10148, "name": "Cheap Energy Norge AS", "hostname": "cheapenergy.no", "supplierUrl": "https://cheapenergy.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10070, "name": "Dalane Energisalg AS", "hostname": "dalane-energi.no", "supplierUrl": "https://dalane-energi.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10064, "name": "Dragefossen AS", "hostname": "dragefossen.no", "supplierUrl": "https://dragefossen.no/strom/stromavtaler/prisliste-dr/", "evidence": "reported-pricelist" }, { "id": 10089, "name": "Drangedal Kraft AS", "hostname": "drangedalkraft.no", "supplierUrl": "https://www.drangedalkraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10015, "name": "Eidefoss Strøm AS", "hostname": "eidefoss.no", "supplierUrl": "https://www.eidefoss.no/prisliste/category1226.html", "evidence": "reported-pricelist" }, { "id": 10100, "name": "Eiker Strøm AS", "hostname": "eikerenergi.no", "supplierUrl": "https://eikerenergi.no/wp-content/uploads/2026/06/Prisliste-Strom-17.06.26.pdf", "evidence": "reported-pricelist" }, { "id": 10143, "name": "Eletra Energy AS", "hostname": "eletra-energy.com", "supplierUrl": "https://www.eletra-energy.com/no/stroemavtaler/prisoversikt/", "evidence": "reported-pricelist" }, { "id": 10149, "name": "Energihuset Marked AS", "hostname": "energihuset.net", "supplierUrl": "https://energihuset.net/", "evidence": "reported-pricelist" }, { "id": 10058, "name": "Fitjar Kraftlag SA", "hostname": "fitjar-kraftlag.no", "supplierUrl": "https://www.fitjar-kraftlag.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10049, "name": "Fjordkraft AS", "hostname": "fjordkraft.no", "supplierUrl": "https://www.fjordkraft.no/strom/stromavtale/prisliste/", "evidence": "reported-pricelist" }, { "id": 10136, "name": "Folkekraft", "hostname": "folkekraft.no", "supplierUrl": "https://folkekraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10030, "name": "Fortum", "hostname": "fortum.com", "supplierUrl": "https://www.fortum.com/no/strom/stromavtale/prisliste", "evidence": "reported-pricelist" }, { "id": 10036, "name": "FosenKraft Energi", "hostname": "fosenenergi.no", "supplierUrl": "https://fosenenergi.no/prisoversikt/", "evidence": "reported-pricelist" }, { "id": 10044, "name": "Gudbrandsdal Energi AS", "hostname": "ge.no", "supplierUrl": "https://www.ge.no/kraftavtaler/priser-pa-aktive-kraftavtaler", "evidence": "reported-pricelist" }, { "id": 10151, "name": "GrasrotEnergi AS", "hostname": "grasrotenergi.no", "supplierUrl": "https://www.grasrotenergi.no/", "evidence": "reported-pricelist" }, { "id": 10120, "name": "Hardanger Energi AS", "hostname": "hardangerenergi.no", "supplierUrl": "https://hardangerenergi.no/privat/straumavtalar", "evidence": "verified-offer-page" }, { "id": 10025, "name": "Helgeland Kraft Strøm AS", "hostname": "helgelandkraft.no", "supplierUrl": "https://www.helgelandkraft.no/strom/privat/stromavtaler/prisliste/", "evidence": "reported-pricelist" }, { "id": 10047, "name": "Haugaland Kraft Energi AS", "hostname": "hkraft.no", "supplierUrl": "https://hkraft.no/strom/prisliste-stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10017, "name": "Hurum Kraft AS", "hostname": "hurumkraft.no", "supplierUrl": "https://hurumkraft.no/vare-aktive-stromavtaler/", "evidence": "verified-offer-page" }, { "id": 10147, "name": "Husleiestrøm AS", "hostname": "husleiestrom.no", "supplierUrl": "https://www.husleiestrom.no/", "evidence": "reported-pricelist" }, { "id": 10063, "name": "Ishavskraft AS", "hostname": "ishavskraft.no", "supplierUrl": "https://www.ishavskraft.no/alle-avtaler", "evidence": "reported-pricelist" }, { "id": 10005, "name": "Istad Kraft AS", "hostname": "istadkraft.no", "supplierUrl": "https://www.istadkraft.no/prisliste-istad-kraft-privat", "evidence": "reported-pricelist" }, { "id": 10146, "name": "Jærkraft AS", "hostname": "jaerkraft.no", "supplierUrl": "https://jaerkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10096, "name": "Kilden Kraft AS", "hostname": "kildenkraft.no", "supplierUrl": "https://kildenkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10117, "name": "Klarkraft AS", "hostname": "klarkraft.no", "supplierUrl": "https://klarkraft.no/nyheter/alle-str%C3%B8mavtaler", "evidence": "reported-pricelist" }, { "id": 10072, "name": "Kraftriket AS", "hostname": "kraftriket.no", "supplierUrl": "https://www.kraftriket.no/privat/stromavtaler/prisliste/", "evidence": "reported-pricelist" }, { "id": 10016, "name": "Kvam Kraftverk AS", "hostname": "kvam-kraftverk.no", "supplierUrl": "https://www.kvam-kraftverk.no/prisliste-aktive-avtalar", "evidence": "reported-pricelist" }, { "id": 10066, "name": "Luster Energi AS", "hostname": "lusterenergi.no", "supplierUrl": "https://www.lusterenergi.no/kunde", "evidence": "reported-pricelist" }, { "id": 10013, "name": "Lyse Energi AS", "hostname": "lyse.no", "supplierUrl": "https://www.lyse.no/kundeservice/artikler/10968664267665-utg%C3%A5tte-avtaler", "evidence": "reported-pricelist" }, { "id": 10075, "name": "Midt Energi AS", "hostname": "midtenergi.no", "supplierUrl": "https://midtenergi.no/prisliste-stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10133, "name": "Motkraft AS", "hostname": "motkraft.no", "supplierUrl": "https://www.motkraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10043, "name": "NEAS AS", "hostname": "neas.mr.no", "supplierUrl": "https://www.neas.mr.no/stroem/historiske-priser/", "evidence": "reported-pricelist" }, { "id": 10124, "name": "Notodden Energi AS", "hostname": "notodden-energi.no", "supplierUrl": "https://notodden-energi.no/strom/prisliste-stromavtaler", "evidence": "reported-pricelist" }, { "id": 10076, "name": "NTE Marked AS", "hostname": "nte.no", "supplierUrl": "https://nte.no/strom/prisliste/", "evidence": "reported-pricelist" }, { "id": 10123, "name": "Polar Kraft AS", "hostname": "polarkraft.no", "supplierUrl": "https://polarkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10037, "name": "Rauma Energi AS", "hostname": "rauma-energi.no", "supplierUrl": "https://www.rauma-energi.no/strom-privat", "evidence": "reported-pricelist" }, { "id": 10093, "name": "REN Røros Strøm AS", "hostname": "renroros.no", "supplierUrl": "https://renroros.no/bestill-strom/prisliste-strom/", "evidence": "reported-pricelist" }, { "id": 10129, "name": "RK Energi og Fiber As", "hostname": "rissakraftlag.no", "supplierUrl": "https://www.rissakraftlag.no/stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10130, "name": "Saga Energi AS", "hostname": "sagaenergi.no", "supplierUrl": "https://sagaenergi.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10080, "name": "SkandiaEnergi", "hostname": "skandiaenergi.no", "supplierUrl": "https://skandiaenergi.no/prisoversiktalle-avtaler", "evidence": "reported-pricelist" }, { "id": 10112, "name": "Smart Energi", "hostname": "smartenergi.com", "supplierUrl": "https://www.smartenergi.com/stromavtaler-prisliste/", "evidence": "reported-pricelist" }, { "id": 10087, "name": "Sodvin AS", "hostname": "sodvin.no", "supplierUrl": "https://www.sodvin.no/hubfs/Prisliste%20str%C3%B8m_01.03.26-1.pdf", "evidence": "reported-pricelist" }, { "id": 10052, "name": "Strøyma AS", "hostname": "stroyma.no", "supplierUrl": "https://www.stroyma.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10008, "name": "Sunndal Energi AS", "hostname": "sunndalenergi.no", "supplierUrl": "https://www.sunndalenergi.no/stroem/prisliste/", "evidence": "reported-pricelist" }, { "id": 10040, "name": "Svorka AS", "hostname": "svorka.no", "supplierUrl": "https://svorka.no/artikler/prisliste-stroem/", "evidence": "reported-pricelist" }, { "id": 10141, "name": "Telemark Kraft AS", "hostname": "telemarkkraft.no", "supplierUrl": "https://telemarkkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10095, "name": "Tibber", "hostname": "tibber.com", "supplierUrl": "https://tibber.com/no/smart-stromavtale", "evidence": "reported-pricelist" }, { "id": 10069, "name": "TrøndelagKraft AS", "hostname": "trondelagkraft.no", "supplierUrl": "https://www.trondelagkraft.no/strom/stromavtaler/prisliste/", "evidence": "reported-pricelist" }, { "id": 10039, "name": "Ustekveikja Energi AS", "hostname": "ustekveikja.no", "supplierUrl": "https://ustekveikja.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10046, "name": "Varanger KraftMarked AS", "hostname": "varanger-kraftmarked.no", "supplierUrl": "https://www.varanger-kraftmarked.no/stromavtaler/prisliste", "evidence": "reported-pricelist" }, { "id": 10150, "name": "VENI Metering AS", "hostname": "venimetering.no", "supplierUrl": "https://www.venimetering.no/leietakere/", "evidence": "reported-pricelist" }, { "id": 10118, "name": "VEV Romerike AS", "hostname": "vevromerike.no", "supplierUrl": "https://www.vevromerike.no/s/stromavtaleprivatkunder", "evidence": "reported-pricelist" }, { "id": 10115, "name": "Vibb AS", "hostname": "vibb.no", "supplierUrl": "https://vibb.no/strom/", "evidence": "reported-pricelist" }, { "id": 10137, "name": "Viddakraft AS", "hostname": "viddakraft.no", "supplierUrl": "https://www.viddakraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10140, "name": "VOKKS Kraft AS", "hostname": "vokkskraft.no", "supplierUrl": "https://www.vokkskraft.no/prisliste-2", "evidence": "reported-pricelist" }, { "id": 10128, "name": "Voss Energi Kraft AS", "hostname": "vossenergi.no", "supplierUrl": "https://www.vossenergi.no/straumavtalar", "evidence": "reported-pricelist" }, { "id": 10127, "name": "Vest-Telemark Kraftlag AS", "hostname": "vtk.no", "supplierUrl": "https://www.vtk.no/getfile.php/134256-1768372292/vtk.no/Dokument/Kraftsalg/Prisliste%20hjemmeside%2020260113.pdf", "evidence": "reported-pricelist" }, { "id": 10131, "name": "Wattn AS", "hostname": "wattn.no", "supplierUrl": "https://wattn.no/privat/strom/prisliste", "evidence": "reported-pricelist" }];
   const bundled = {
@@ -8660,57 +8660,70 @@ query SearchSuggestions($query: String!, $category: Int) {
       return sortPriceMatchOffers([isthereanydealOffer2, ggDealsOffer, allKeyShopOffer].filter((offer) => offer !== void 0));
     }
     const verifiedAvailability = [];
+    const progress = createPriceMatchProgress(options.onProgress, (round) => assemblePriceMatchOffers(
+      message,
+      round,
+      withoutProductVariantConflict(round.klarna, buildProductMatchAnchor(message)) ?? round.klarna,
+      {},
+      verifiedAvailability
+    ).allowedOffers);
     const [prisjaktOffer, godprisOffer, klarnaOffer, prisradarOffer, isthereanydealOffer, taxfreeOffer, sesumOffer, enhverOffer, kassalOffer, pokeprisOffer, etilbudsavisOffer] = await Promise.all([
-      ignorePriceMatchFailure(findPrisjaktPriceMatch(message, requestJson)),
-      ignorePriceMatchFailure(findGodprisPriceMatch(message, requestJson, requestText)),
-      ignorePriceMatchFailure(findKlarnaPriceMatch(message, requestJson)),
-      ignorePriceMatchFailure(findPrisradarPriceMatch(message, requestJson, requestText)),
-      ignorePriceMatchFailure(findIsthereanydealPriceMatch(message, requestJson, requestText)),
-      ignorePriceMatchFailure(findTaxfreePriceMatch(message, requestJson)),
-      ignorePriceMatchFailure(findSesumPriceMatch(message, requestText)),
-      ignorePriceMatchFailure(findEnhverPriceMatch(message, requestJson, requestText)),
-      ignorePriceMatchFailure(findKassalPriceMatch(message, requestText)),
-      ignorePriceMatchFailure(findPokeprisPriceMatch(message, requestText, { requestJson, useCatalog: true, onVerifiedAvailability: (fact) => verifiedAvailability.push(fact) })),
-      ignorePriceMatchFailure(findEtilbudsavisPriceMatch(message, requestJson))
+      progress.track("prisjakt", ignorePriceMatchFailure(findPrisjaktPriceMatch(message, requestJson))),
+      progress.track("godpris", ignorePriceMatchFailure(findGodprisPriceMatch(message, requestJson, requestText))),
+      progress.track("klarna", ignorePriceMatchFailure(findKlarnaPriceMatch(message, requestJson))),
+      progress.track("prisradar", ignorePriceMatchFailure(findPrisradarPriceMatch(message, requestJson, requestText))),
+      progress.track("isthereanydeal", ignorePriceMatchFailure(findIsthereanydealPriceMatch(message, requestJson, requestText))),
+      progress.track("taxfree", ignorePriceMatchFailure(findTaxfreePriceMatch(message, requestJson))),
+      progress.track("sesum", ignorePriceMatchFailure(findSesumPriceMatch(message, requestText))),
+      progress.track("enhver", ignorePriceMatchFailure(findEnhverPriceMatch(message, requestJson, requestText))),
+      progress.track("kassal", ignorePriceMatchFailure(findKassalPriceMatch(message, requestText))),
+      progress.track("pokepris", ignorePriceMatchFailure(findPokeprisPriceMatch(message, requestText, { requestJson, useCatalog: true, onVerifiedAvailability: (fact) => verifiedAvailability.push(fact) }))),
+      progress.track("etilbudsavis", ignorePriceMatchFailure(findEtilbudsavisPriceMatch(message, requestJson)))
     ]);
-    const firstVariantAnchor = buildProductMatchAnchor(message);
-    const validPrisjaktOffer = withoutProductVariantConflict(prisjaktOffer, firstVariantAnchor);
-    const klarnaAnchorOffer = withoutProductVariantConflict(klarnaOffer, firstVariantAnchor) ?? (validPrisjaktOffer !== void 0 ? await ignorePriceMatchFailure(findKlarnaPriceMatch(message, requestJson, { anchorSearchTerms: [validPrisjaktOffer.productName] })) : klarnaOffer);
-    const anchorOffers = [prisjaktOffer, klarnaAnchorOffer].filter((offer) => offer !== void 0).map((offer) => excludeVerifiedPreorders(offer, verifiedAvailability)).filter((offer) => offer !== void 0);
-    const anchorOffersMatchCurrentPage = isPriceMatchAllowedForCurrentPage(anchorOffers, message);
-    const canUsePrisradarOffer = anchorOffersMatchCurrentPage || isKnownPriceMatchSourceProductUrl(message.url) || isKnownPriceMatchSourceProductUrl(message.productUrl);
+    const firstRound = {
+      prisjakt: prisjaktOffer,
+      godpris: godprisOffer,
+      prisradar: prisradarOffer,
+      isthereanydeal: isthereanydealOffer,
+      taxfree: taxfreeOffer,
+      sesum: sesumOffer,
+      enhver: enhverOffer,
+      kassal: kassalOffer,
+      pokepris: pokeprisOffer,
+      etilbudsavis: etilbudsavisOffer
+    };
     const variantAnchor = buildProductMatchAnchor(message);
-    const validGodprisOffer = withoutProductVariantConflict(godprisOffer, variantAnchor);
-    const validPrisradarOffer = withoutProductVariantConflict(prisradarOffer, variantAnchor);
+    const validPrisjaktOffer = withoutProductVariantConflict(prisjaktOffer, variantAnchor);
+    const validKlarnaOffer = withoutProductVariantConflict(klarnaOffer, variantAnchor);
+    if (validKlarnaOffer === void 0 && validPrisjaktOffer !== void 0) progress.retry("klarna");
+    const klarnaAnchorOffer = validKlarnaOffer ?? (validPrisjaktOffer !== void 0 ? await ignorePriceMatchFailure(findKlarnaPriceMatch(message, requestJson, { anchorSearchTerms: [validPrisjaktOffer.productName] })) : klarnaOffer);
+    progress.settle("klarna", klarnaAnchorOffer);
+    const { anchorOffers, anchorOffersMatchCurrentPage } = assemblePriceMatchOffers(message, firstRound, klarnaAnchorOffer, {}, verifiedAvailability);
+    const retryPrisradar = withoutProductVariantConflict(prisradarOffer, variantAnchor) === void 0 && anchorOffersMatchCurrentPage;
+    const retryGodpris = withoutProductVariantConflict(godprisOffer, variantAnchor) === void 0 && anchorOffersMatchCurrentPage;
+    if (retryPrisradar) progress.retry("prisradar");
+    if (retryGodpris) progress.retry("godpris");
     const [relaxedPrisradarOffer, relaxedGodprisOffer] = await Promise.all([
-      validPrisradarOffer === void 0 && anchorOffersMatchCurrentPage ? ignorePriceMatchFailure(findPrisradarPriceMatch(message, requestJson, requestText, {
+      retryPrisradar ? ignorePriceMatchFailure(findPrisradarPriceMatch(message, requestJson, requestText, {
         allowLooseTextSearch: true,
         anchorSearchTerms: anchorOffers.map((offer) => offer.productName)
       })) : void 0,
-      validGodprisOffer === void 0 && anchorOffersMatchCurrentPage ? ignorePriceMatchFailure(findGodprisPriceMatch(message, requestJson, requestText, {
+      retryGodpris ? ignorePriceMatchFailure(findGodprisPriceMatch(message, requestJson, requestText, {
         anchorSearchTerms: anchorOffers.map((offer) => offer.productName)
       })) : void 0
     ]);
-    const offers = [
-      ...anchorOffers,
-      validGodprisOffer ?? relaxedGodprisOffer,
-      canUsePrisradarOffer ? validPrisradarOffer ?? relaxedPrisradarOffer : void 0,
-      isthereanydealOffer,
-      taxfreeOffer,
-      sesumOffer,
-      enhverOffer,
-      kassalOffer,
-      pokeprisOffer,
-      etilbudsavisOffer
-    ].filter((offer) => offer !== void 0).map((offer) => excludeVerifiedPreorders(offer, verifiedAvailability)).filter((offer) => offer !== void 0);
-    const productAnchorTerms = uniqueStrings$1([
-      message.searchTerm,
-      ...anchorOffers.map((offer) => offer.productName)
-    ]);
-    const allowedOffers = offers.filter((offer) => isSupplementalPriceMatchOfferAligned(offer, productAnchorTerms)).filter((offer) => hasContextualVolumeMatching(offer) || !hasProductVariantConflict(variantAnchor, offer.productName)).filter((offer) => isPriceMatchOfferPricePlausible(offer, message)).filter((offer) => isPriceMatchOfferAllowedForCurrentPage(offer, message)).filter((offer) => !isAccessoryMismatch(offer.productName, message.searchTerm));
-    if (!isPriceMatchAllowedForCurrentPage(allowedOffers, message)) {
+    const { allowedOffers } = assemblePriceMatchOffers(
+      message,
+      firstRound,
+      klarnaAnchorOffer,
+      { prisradar: relaxedPrisradarOffer, godpris: relaxedGodprisOffer },
+      verifiedAvailability
+    );
+    if (allowedOffers.length === 0) {
+      progress.stop();
       return [];
     }
+    progress.reviews(sortPriceMatchOffers(allowedOffers));
     const rated = await withPriceHistory(await withUserRatings(allowedOffers, message, requestText, requestJson), requestText, requestJson);
     const [power, tek, gtinStores] = rated.length === 0 ? [void 0, void 0, []] : await Promise.all([
       findPowerUserRating(message, requestJson ?? fetchReviewJson).catch(() => void 0),
@@ -8733,7 +8746,95 @@ query SearchSuggestions($query: String!, $category: Int) {
     if (power !== void 0 && !rated.some((offer) => offer.reviews?.users?.some((user) => user.source === power.source))) {
       rated[0] = { ...rated[0], reviews: { ...rated[0].reviews, users: [...rated[0].reviews?.users ?? [], power] } };
     }
+    progress.stop();
     return sortPriceMatchOffers(rated);
+  }
+  function assemblePriceMatchOffers(message, round, klarnaAnchorOffer, relaxed, verifiedAvailability) {
+    const withoutPreorders = (offers2) => offers2.filter((offer) => offer !== void 0).map((offer) => excludeVerifiedPreorders(offer, verifiedAvailability)).filter((offer) => offer !== void 0);
+    const anchorOffers = withoutPreorders([round.prisjakt, klarnaAnchorOffer]);
+    const anchorOffersMatchCurrentPage = isPriceMatchAllowedForCurrentPage(anchorOffers, message);
+    const canUsePrisradarOffer = anchorOffersMatchCurrentPage || isKnownPriceMatchSourceProductUrl(message.url) || isKnownPriceMatchSourceProductUrl(message.productUrl);
+    const variantAnchor = buildProductMatchAnchor(message);
+    const validGodprisOffer = withoutProductVariantConflict(round.godpris, variantAnchor);
+    const validPrisradarOffer = withoutProductVariantConflict(round.prisradar, variantAnchor);
+    const offers = withoutPreorders([
+      ...anchorOffers,
+      validGodprisOffer ?? relaxed.godpris,
+      canUsePrisradarOffer ? validPrisradarOffer ?? relaxed.prisradar : void 0,
+      round.isthereanydeal,
+      round.taxfree,
+      round.sesum,
+      round.enhver,
+      round.kassal,
+      round.pokepris,
+      round.etilbudsavis
+    ]);
+    const productAnchorTerms = uniqueStrings$1([
+      message.searchTerm,
+      ...anchorOffers.map((offer) => offer.productName)
+    ]);
+    const allowedOffers = offers.filter((offer) => isSupplementalPriceMatchOfferAligned(offer, productAnchorTerms)).filter((offer) => hasContextualVolumeMatching(offer) || !hasProductVariantConflict(variantAnchor, offer.productName)).filter((offer) => isPriceMatchOfferPricePlausible(offer, message)).filter((offer) => isPriceMatchOfferAllowedForCurrentPage(offer, message)).filter((offer) => !isAccessoryMismatch(offer.productName, message.searchTerm));
+    return {
+      anchorOffers,
+      anchorOffersMatchCurrentPage,
+      allowedOffers: isPriceMatchAllowedForCurrentPage(allowedOffers, message) ? allowedOffers : []
+    };
+  }
+  const PRICE_MATCH_PROGRESS_DELAY_MS = 150;
+  function createPriceMatchProgress(onProgress, provisionalOffers) {
+    const round = {};
+    const pending = /* @__PURE__ */ new Set();
+    const startedAt = Date.now();
+    let reviewedOffers;
+    let stopped = false;
+    let timer;
+    const report = () => {
+      if (onProgress === void 0 || stopped || timer !== void 0) return;
+      timer = setTimeout(() => {
+        timer = void 0;
+        if (stopped) return;
+        try {
+          onProgress({
+            offers: reviewedOffers ?? sortPriceMatchOffers(provisionalOffers(round)),
+            pendingSources: [...pending],
+            reviewsPending: reviewedOffers !== void 0
+          });
+        } catch {
+        }
+      }, Math.max(0, PRICE_MATCH_PROGRESS_DELAY_MS - (Date.now() - startedAt)));
+    };
+    return {
+      track(source2, search) {
+        pending.add(source2);
+        return search.then((offer) => {
+          pending.delete(source2);
+          round[source2] = offer;
+          report();
+          return offer;
+        });
+      },
+      /** A second, anchored search for a source whose first answer did not match. */
+      retry(source2) {
+        pending.add(source2);
+        report();
+      },
+      settle(source2, offer) {
+        pending.delete(source2);
+        round[source2] = offer;
+        report();
+      },
+      /** Prices are final; ratings and price history are still loading. */
+      reviews(offers) {
+        pending.clear();
+        reviewedOffers = offers;
+        report();
+      },
+      stop() {
+        stopped = true;
+        if (timer !== void 0) clearTimeout(timer);
+        timer = void 0;
+      }
+    };
   }
   const PRISJAKT_PRODUCT_PAGE = /^https:\/\/www\.prisjakt\.no\/product\.php\?p=\d+(?:&|$)/;
   const KLARNA_PRODUCT_ID = /^https:\/\/www\.klarna\.com\/no\/shopping\/pl\/(?:cl\d+\/)?(\d+)\//;
@@ -12907,6 +13008,10 @@ ${darkProviderCss}
         clearNotice();
         return;
       }
+      if (isPriceMatchProgressMessage(message)) {
+        priceMatchProgressHandlers.get(message.requestId)?.(message);
+        return;
+      }
       if (isRecord(message) && message.type === "store-reviews-updated" && isFreshTrustpilotResult(message.result, CURRENT_HOST)) {
         updateTrustpilotResult(message.result);
         return;
@@ -13366,6 +13471,11 @@ ${darkProviderCss}
     return [...blockedHosts].some((blockedHost) => hostname === blockedHost || hostname.endsWith(`.${blockedHost}`));
   }
   let renderGeneration = 0;
+  let productPriceMatchStatus = "idle";
+  let productPriceMatchProgress;
+  const priceMatchProgressHandlers = /* @__PURE__ */ new Map();
+  let lastProductPriceMatchKey;
+  const PRODUCT_PRICE_MATCH_SOURCES = /* @__PURE__ */ new Set(["prisjakt", "godpris", "klarna", "prisradar", "isthereanydeal", "taxfree", "sesum", "enhver", "kassal", "pokepris", "etilbudsavis"]);
   let trustpilotResult;
   let storeReviewsStarted = false;
   let rerenderStoreReviews;
@@ -13485,10 +13595,33 @@ ${darkProviderCss}
   }
   async function renderCurrentContext() {
     const generation = ++renderGeneration;
+    const productKey = productPriceMatchKey();
+    const searchesProducts = productKey !== void 0;
+    const refreshesShownProduct = searchesProducts && productKey === lastProductPriceMatchKey && document.getElementById(HOST_ID) !== null;
+    const showsProductProgress = searchesProducts && !refreshesShownProduct;
+    if (!refreshesShownProduct) productPriceMatchStatus = searchesProducts ? "searching" : "idle";
     const offersPromise = getCurrentOffers().catch(() => []);
     void offersPromise.then(startStoreReviews);
     const regionPricesPromise = getRegionPricesForCurrentPage().catch(() => void 0);
     let priceMatchesSettled = false;
+    if (!refreshesShownProduct) productPriceMatchProgress = void 0;
+    if (showsProductProgress) {
+      void offersPromise.then((offers2) => {
+        if (generation !== renderGeneration || priceMatchesSettled) return;
+        renderNoticeWithStoredState(offers2);
+      });
+    }
+    let knownRegionPrices;
+    void regionPricesPromise.then((regionPrices2) => {
+      knownRegionPrices = regionPrices2;
+    });
+    const renderProductProgress = (progress) => {
+      void offersPromise.then((offers2) => {
+        if (generation !== renderGeneration || priceMatchesSettled) return;
+        productPriceMatchProgress = { pendingSources: progress.pendingSources, reviewsPending: progress.reviewsPending };
+        renderNoticeWithStoredState(offers2, progress.offers, knownRegionPrices);
+      });
+    };
     const renderPartialPriceMatches = (partialMatches) => {
       void Promise.all([offersPromise, regionPricesPromise]).then(([offers2, regionPrices2]) => {
         if (generation !== renderGeneration || priceMatchesSettled || partialMatches.length === 0) return;
@@ -13497,17 +13630,27 @@ ${darkProviderCss}
     };
     const [offers, priceMatches, regionPrices] = await Promise.all([
       offersPromise,
-      getPriceMatchesForCurrentPage(renderPartialPriceMatches).catch(() => []),
+      getPriceMatchesForCurrentPage(renderPartialPriceMatches, showsProductProgress ? renderProductProgress : void 0).catch(() => []),
       regionPricesPromise
     ]);
     priceMatchesSettled = true;
     if (generation !== renderGeneration) return;
+    productPriceMatchStatus = searchesProducts && priceMatches.length === 0 ? "none" : "idle";
+    productPriceMatchProgress = void 0;
+    lastProductPriceMatchKey = productKey;
     if (offers.length > 0 || priceMatches.length > 0 || (regionPrices?.prices.length ?? 0) > 0 || isAutomaticComparisonSupported() || visibleTrustpilotResult() !== void 0 || prisjaktShopRating !== void 0) {
       renderNoticeWithStoredState(offers, priceMatches, regionPrices);
       scheduleFlightPriceMatchMaturation(generation, offers, priceMatches, regionPrices);
       return;
     }
     clearNotice();
+  }
+  function productPriceMatchKey() {
+    const parsedUrl = parseUrl(window.location.href);
+    if (parsedUrl === void 0 || extractFlightSearchMeta(parsedUrl) !== void 0 || extractHotelSearchMeta(parsedUrl) !== void 0) return void 0;
+    const meta = extractProductPageMeta();
+    if (meta === void 0) return void 0;
+    return [meta.searchTerm, meta.productLanguage, meta.price, meta.currency, meta.packageAmount, meta.packageUnit, meta.volumeMl, meta.alcoholPercent, meta.codes?.join(",")].join("|");
   }
   async function getCurrentOffers() {
     const message = {
@@ -13567,7 +13710,7 @@ ${darkProviderCss}
       return [];
     }
   }
-  async function getPriceMatchesForCurrentPage(onFlightProgress) {
+  async function getPriceMatchesForCurrentPage(onFlightProgress, onProductProgress) {
     await Promise.all([electricityComparison.prepare(), mobileComparison.prepare()]);
     if (electricityComparison.isSupported()) return electricityComparison.getOffers();
     if (mobileComparison.isSupported()) return mobileComparison.getOffers();
@@ -13577,18 +13720,32 @@ ${darkProviderCss}
     if (hotelOffers.length > 0) return hotelOffers;
     const productMeta = extractProductPageMeta();
     if (productMeta === void 0) return [];
+    const reportProgress = onProductProgress === void 0 ? void 0 : (progress) => onProductProgress({ ...progress, offers: withGoogleShoppingOffer(progress.offers, productMeta.searchTerm) });
+    const requestId = reportProgress === void 0 ? void 0 : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
     const message = {
       type: "get-price-match-for-product",
-      ...productMeta
+      ...productMeta,
+      ...requestId !== void 0 ? { requestId } : {}
     };
     if (isUserscriptRuntime()) {
-      return withGoogleShoppingOffer(await findPriceMatches(message, userscriptJsonRequest, userscriptTextRequest), productMeta.searchTerm);
+      return withGoogleShoppingOffer(
+        await findPriceMatches(message, userscriptJsonRequest, userscriptTextRequest, reportProgress === void 0 ? {} : { onProgress: reportProgress }),
+        productMeta.searchTerm
+      );
     }
-    const response = await sendRuntimeMessage(message);
-    if (response !== void 0 && isPriceMatchForProductResponse(response) && response.ok) {
-      return withGoogleShoppingOffer(response.offers ?? (response.offer !== void 0 ? [response.offer] : []), productMeta.searchTerm);
+    if (requestId !== void 0 && reportProgress !== void 0) priceMatchProgressHandlers.set(requestId, reportProgress);
+    try {
+      const response = await sendRuntimeMessage(message);
+      if (response !== void 0 && isPriceMatchForProductResponse(response) && response.ok) {
+        return withGoogleShoppingOffer(response.offers ?? (response.offer !== void 0 ? [response.offer] : []), productMeta.searchTerm);
+      }
+      return [];
+    } finally {
+      if (requestId !== void 0) priceMatchProgressHandlers.delete(requestId);
     }
-    return [];
+  }
+  function isPriceMatchProgressMessage(value) {
+    return isRecord(value) && value.type === "price-match-progress" && typeof value.requestId === "string" && Array.isArray(value.offers) && value.offers.every(isPriceMatchOffer) && Array.isArray(value.pendingSources) && value.pendingSources.every((source2) => typeof source2 === "string" && PRODUCT_PRICE_MATCH_SOURCES.has(source2)) && typeof value.reviewsPending === "boolean";
   }
   function withGoogleShoppingOffer(offers, searchTerm) {
     if (offers.length === 0) return offers;
@@ -22074,6 +22231,59 @@ ${darkProviderCss}
         background-image: none;
       }
     }
+    .price-match-section .price-match-pending {
+      cursor: default;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price-match-pending-label {
+      color: var(--cbn-muted);
+      font-size: 12px;
+    }
+    .reviews-loading-title {
+      align-items: center;
+      cursor: default;
+      display: inline-flex;
+    }
+    .price-match-section .price-match-searching {
+      color: var(--cbn-muted);
+      cursor: default;
+      font-size: 12px;
+    }
+    .side-tab-spinner,
+    .price-match-spinner {
+      animation: cbn-search-spin 0.8s linear infinite;
+      border: 2px solid color-mix(in srgb, var(--cbn-accent, #22794f) 25%, transparent);
+      border-radius: 50%;
+      border-top-color: var(--cbn-accent, #22794f);
+      box-sizing: border-box;
+      display: inline-block;
+      flex: 0 0 auto;
+      height: 11px;
+      width: 11px;
+    }
+    .price-match-spinner {
+      margin-left: 6px;
+      vertical-align: -1px;
+    }
+    @keyframes cbn-search-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @keyframes cbn-search-pulse {
+      50% {
+        opacity: 0.35;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .side-tab-spinner,
+      .price-match-spinner {
+        animation: cbn-search-pulse 1.8s ease-in-out infinite;
+      }
+    }
     .codes-list {
       display: flex;
       flex-direction: column;
@@ -22327,13 +22537,16 @@ ${darkProviderCss}
     const cryptoSub = cryptoSubEntry?.[1];
     const codeOffers = offers.filter((o) => o.provider === "rabattkode" || o.discountCode !== void 0 && o.discountCode.length > 0);
     const offer = mainOffers[0];
-    if (offer === void 0 && codeOffers.length === 0 && priceMatch === void 0 && bestRegionPrice === void 0 && !isAutomaticComparisonSupported()) {
+    const searchingPriceMatch = productPriceMatchStatus === "searching" && !isAutomaticComparisonSupported();
+    const noPriceMatchFound = productPriceMatchStatus === "none" && priceMatch === void 0 && !isAutomaticComparisonSupported();
+    if (offer === void 0 && codeOffers.length === 0 && priceMatch === void 0 && bestRegionPrice === void 0 && !isAutomaticComparisonSupported() && !searchingPriceMatch) {
       return;
     }
     const primaryOffer = offer ?? codeOffers[0];
-    if (primaryOffer === void 0 && priceMatch === void 0 && bestRegionPrice === void 0 && !isAutomaticComparisonSupported()) {
+    if (primaryOffer === void 0 && priceMatch === void 0 && bestRegionPrice === void 0 && !isAutomaticComparisonSupported() && !searchingPriceMatch) {
       return;
     }
+    const onlySearching = searchingPriceMatch && priceMatch === void 0 && primaryOffer === void 0 && bestRegionPrice === void 0;
     const tooltipControls = createTooltipController(shadowRoot);
     const notice = document.createElement("section");
     notice.className = "notice";
@@ -22397,6 +22610,16 @@ ${darkProviderCss}
       chipSpan.className = "cbn-chip side-tab-chip provider-region";
       chipSpan.textContent = `${bestRegionPrice.flag} Region`;
       sideTabText.append(rewardSpan, chipSpan);
+    } else if (searchingPriceMatch) {
+      const rewardSpan = document.createElement("span");
+      rewardSpan.className = "side-tab-reward";
+      rewardSpan.textContent = "Prismatch";
+      sideTabText.append(rewardSpan);
+    }
+    if (searchingPriceMatch) {
+      sideTabText.append(buildSearchSpinner("side-tab-spinner"));
+      sideTab.classList.add("side-tab--searching");
+      sideTab.title = "Sjekker priser i andre butikker…";
     }
     sideTab.append(sideTabMascot, sideTabArrow, sideTabText);
     sideTab.addEventListener("click", () => {
@@ -23257,7 +23480,8 @@ Platin: 3 mnd gratis ${cryptoSub}`, shadowRoot, tooltipControls);
     }
     const priceMatchSection = document.createElement("div");
     priceMatchSection.className = "price-match-section";
-    if (priceMatches.length > 0 || isAutomaticComparisonSupported()) {
+    const showPriceMatchSection = priceMatches.length > 0 || isAutomaticComparisonSupported() || searchingPriceMatch || noPriceMatchFound;
+    if (showPriceMatchSection) {
       if (initialPriceMatchCollapsed) {
         priceMatchSection.classList.add("collapsed");
       }
@@ -23270,6 +23494,11 @@ Platin: 3 mnd gratis ${cryptoSub}`, shadowRoot, tooltipControls);
       const priceMatchToggleText = document.createElement("span");
       priceMatchToggleText.textContent = "Prismatch";
       priceMatchToggle.append(priceMatchToggleArrow, priceMatchToggleText);
+      if (searchingPriceMatch && productPriceMatchProgress?.reviewsPending !== true) {
+        priceMatchToggle.append(buildSearchSpinner("price-match-spinner"));
+        priceMatchSection.classList.add("price-match-section--searching");
+        priceMatchSection.setAttribute("aria-busy", "true");
+      }
       priceMatchToggle.addEventListener("click", () => {
         const isCollapsed = priceMatchSection.classList.toggle("collapsed");
         chrome.storage.local.set({ [PRICE_MATCH_COLLAPSED_KEY]: isCollapsed });
@@ -23293,11 +23522,30 @@ Platin: 3 mnd gratis ${cryptoSub}`, shadowRoot, tooltipControls);
         status.textContent = (electricityComparison.isSupported() ? electricityComparison : mobileComparison).getError() || "Ingen sammenlignbare avtaler akkurat nå.";
         priceMatchSection.append(status);
       }
+      if (searchingPriceMatch) {
+        const pendingSources = productPriceMatchProgress?.pendingSources;
+        if (pendingSources !== void 0 && pendingSources.length > 0) {
+          priceMatchSection.append(...pendingSources.map(buildPendingPriceMatchRow));
+        } else if (priceMatches.length === 0) {
+          const searching = document.createElement("div");
+          searching.className = "cbn-row price-match-card price-match-card--updating price-match-searching";
+          searching.setAttribute("role", "status");
+          searching.textContent = "Sjekker priser i andre butikker…";
+          syncPriceMatchProgressAnimation(searching);
+          priceMatchSection.append(searching);
+        }
+      } else if (noPriceMatchFound) {
+        const status = document.createElement("p");
+        status.className = "electricity-error";
+        status.setAttribute("role", "status");
+        status.textContent = "Fant ingen lavere pris på samme vare.";
+        priceMatchSection.append(status);
+      }
     }
     body.append(header);
     if (mainOffers.length > 0) body.append(offerList);
     if (regionPrices !== void 0 && regionPrices.prices.length > 0) body.append(regionPricesSection);
-    if (priceMatches.length > 0 || isAutomaticComparisonSupported()) body.append(priceMatchSection);
+    if (showPriceMatchSection) body.append(priceMatchSection);
     addCurrentPageUserRating(priceMatches);
     const hasStoreRating = priceMatches.some((priceMatch2) => priceMatch2.reviews?.store !== void 0);
     const storeReviews = visibleTrustpilotResult();
@@ -23316,7 +23564,14 @@ Platin: 3 mnd gratis ${cryptoSub}`, shadowRoot, tooltipControls);
       }] : []
     ];
     const reviewSummary = summarizeProductReviews(reviewSources.map((offer2) => offer2.reviews)) ?? (hasStoreRating || storeReviews !== void 0 || prisjaktShopRating !== void 0 ? { critics: [], users: [], userCount: 0 } : void 0);
-    if (reviewSummary !== void 0) body.append(buildReviewsSection(reviewSummary, priceMatches[0], reviewSources, storeReviews));
+    const reviewsLoading = searchingPriceMatch && productPriceMatchProgress?.reviewsPending === true;
+    if (reviewSummary !== void 0) {
+      const reviewsSection = buildReviewsSection(reviewSummary, priceMatches[0], reviewSources, storeReviews);
+      if (reviewsLoading) reviewsSection.querySelector(".price-match-toggle")?.append(buildSearchSpinner("price-match-spinner"));
+      body.append(reviewsSection);
+    } else if (reviewsLoading) {
+      body.append(buildLoadingReviewsSection());
+    }
     body.append(chipsSection);
     if (offers.length > 0) body.append(codesSection);
     let userHasVoted = false;
@@ -23507,7 +23762,7 @@ Platin: 3 mnd gratis ${cryptoSub}`, shadowRoot, tooltipControls);
         void panel.offsetHeight;
       }
     });
-    if (initialCollapsed) {
+    if (initialCollapsed || onlySearching) {
       notice.classList.add("collapsed", "no-transition");
       sideTabArrow.textContent = "›";
       sideTab.setAttribute("aria-label", "Expand cashback offers");
@@ -23560,7 +23815,7 @@ Platin: 3 mnd gratis ${cryptoSub}`, shadowRoot, tooltipControls);
       tooltipControls.add(wrapper.querySelector(".offer-link"), tooltip, `Vis vilkår for ${formatProviderName(currentOffer.provider)}`);
       bindPanelTooltipHover(wrapper, tooltip, shadowRoot);
     }
-    if (initialCollapsed) {
+    if (initialCollapsed || onlySearching) {
       requestAnimationFrame(() => requestAnimationFrame(() => {
         notice.classList.remove("no-transition");
       }));
@@ -24450,6 +24705,46 @@ Platin: 3 mnd gratis ${cryptoSub}`, shadowRoot, tooltipControls);
       element.append(label);
     }
     return element;
+  }
+  function buildSearchSpinner(className) {
+    const spinner = document.createElement("span");
+    spinner.className = className;
+    spinner.setAttribute("aria-hidden", "true");
+    return spinner;
+  }
+  function buildPendingPriceMatchRow(source2) {
+    const sourceOnly = { source: source2 };
+    const row = document.createElement("div");
+    row.className = "cbn-row price-match-card price-match-card--updating price-match-pending";
+    row.setAttribute("role", "status");
+    const label = document.createElement("span");
+    label.className = "price-match-pending-label";
+    label.textContent = "Søker…";
+    const chip = document.createElement("span");
+    chip.className = `cbn-chip provider-badge provider-${getPriceMatchProviderClass(sourceOnly)}`;
+    chip.textContent = getPriceMatchSourceName(sourceOnly);
+    row.title = `Venter på svar fra ${chip.textContent}`;
+    row.append(label, chip);
+    syncPriceMatchProgressAnimation(row);
+    return row;
+  }
+  function buildLoadingReviewsSection() {
+    const section = document.createElement("div");
+    section.className = "price-match-section reviews-section reviews-section--loading";
+    const header = document.createElement("div");
+    header.className = "price-match-header";
+    const title = document.createElement("span");
+    title.className = "price-match-toggle reviews-loading-title";
+    title.textContent = "Vurderinger";
+    title.append(buildSearchSpinner("price-match-spinner"));
+    header.append(title);
+    const row = document.createElement("div");
+    row.className = "cbn-row price-match-card price-match-card--updating price-match-searching";
+    row.setAttribute("role", "status");
+    row.textContent = "Henter vurderinger og prishistorikk…";
+    syncPriceMatchProgressAnimation(row);
+    section.append(header, row);
+    return section;
   }
   function buildPriceMatchCard(priceMatch, isBest = false) {
     const priceMatchCard = document.createElement("a");

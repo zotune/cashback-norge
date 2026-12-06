@@ -65,6 +65,26 @@ export type GetPriceMatchForProductMessage = {
   packageUnit?: ProductPackageUnit;
   volumeMl?: number;
   alcoholPercent?: number;
+  /** Set by clients that listen for price-match-progress messages for this request. */
+  requestId?: string;
+};
+
+export type PriceMatchSource = NonNullable<PriceMatchOffer["source"]>;
+
+/**
+ * Partial result while sources are still answering. `offers` passed the same matching rules as
+ * the final result for the sources that have answered; rows can still change or disappear.
+ */
+export type PriceMatchProgress = {
+  offers: PriceMatchOffer[];
+  pendingSources: PriceMatchSource[];
+  /** Prices are done; ratings and price history for the matched products are still loading. */
+  reviewsPending: boolean;
+};
+
+export type PriceMatchProgressMessage = PriceMatchProgress & {
+  type: "price-match-progress";
+  requestId: string;
 };
 
 export type GetPlayStationRegionPricesMessage = {
@@ -241,6 +261,7 @@ export function isGetPriceMatchForProductMessage(
     (value.packageUnit === undefined || isProductPackageUnit(value.packageUnit)) &&
     (value.volumeMl === undefined || typeof value.volumeMl === "number") &&
     (value.alcoholPercent === undefined || typeof value.alcoholPercent === "number") &&
+    (value.requestId === undefined || (typeof value.requestId === "string" && value.requestId.length <= 64)) &&
     (value.electricity === undefined || isElectricitySearch(value.electricity))
   );
 }

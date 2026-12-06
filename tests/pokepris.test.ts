@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { findPokeprisPriceMatch, isPokeprisProductUrl } from "../src/shared/pokepris-price-match.js";
-import { findPriceMatches } from "../src/shared/price-match.js";
+import { findPriceMatches, PRICE_MATCH_PROGRESS_DELAY_MS } from "../src/shared/price-match.js";
 import { hasProductVariantConflict, isValidGtin, readProductCodesFromUrl } from "../src/shared/product-match.js";
 import { isKlarnaProductForOfferUrls, findKlarnaPriceMatch } from "../src/shared/klarna-price-match.js";
 import { findPrisjaktPriceMatch } from "../src/shared/prisjakt-price-match.js";
 import { excludeVerifiedPreorders, type VerifiedPriceMatchAvailability } from "../src/shared/price-match-availability.js";
-import type { PriceMatchOffer } from "../src/shared/extension-messages.js";
+import type { PriceMatchOffer, PriceMatchProgress } from "../src/shared/extension-messages.js";
 import { findTypedLdJson, parseLdJson, readLdJsonScripts, readNextFlightValues, readProductOfferLanguage, selectProductLdJson } from "../src/shared/product-data.js";
 import { formatPrice, readPriceAmount } from "../src/shared/price.js";
 import { type GetPriceMatchForProductMessage, isGetPriceMatchForProductMessage } from "../src/shared/extension-messages.js";
@@ -85,6 +85,41 @@ test("direct Pokepris product pages use one request and also work through the fu
   assert.equal(requests.length, 1);
   const matches = await findPriceMatches({ ...message, url: productUrl }, async () => undefined, async (url) => url === productUrl ? page() : undefined);
   assert.equal(matches.find((item) => item.source === "pokepris")?.productUrl, productUrl);
+});
+
+test("progress names only sources still searching, shows answered offers, and stops at the result", async () => {
+  const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+  const reports: PriceMatchProgress[] = [];
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  assert.ok(isGetPriceMatchForProductMessage({ ...message, requestId: "abc-123" }));
+  assert.equal(isGetPriceMatchForProductMessage({ ...message, requestId: 42 }), false);
+  const search = findPriceMatches(
+    { ...message, url: productUrl, requestId: "abc-123" },
+    // Other sources answer quickly with nothing; their review lookups take a moment.
+    async () => { await sleep(20); return undefined; },
+    async (url) => {
+      if (url !== productUrl) return undefined;
+      await gate;
+      return page();
+    },
+    { onProgress: (progress) => reports.push(progress) },
+  );
+  await sleep(PRICE_MATCH_PROGRESS_DELAY_MS + 100);
+  // Sources that did not apply answered before the first report and never show as searching.
+  assert.deepEqual(reports.at(-1), { offers: [], pendingSources: ["pokepris"], reviewsPending: false });
+  release();
+  const matches = await search;
+  const answered = reports.find((report) => report.offers.some((item) => item.source === "pokepris"));
+  assert.ok(answered, "the Pokepris row is reported before the final result");
+  assert.equal(answered.pendingSources.includes("pokepris"), false);
+  // Anchored second searches show as searching until they answer; then only ratings remain.
+  assert.ok(reports.some((report) => report.reviewsPending && report.pendingSources.length === 0 &&
+    report.offers.some((item) => item.source === "pokepris")));
+  assert.equal(matches.find((item) => item.source === "pokepris")?.amount, answered.offers.find((item) => item.source === "pokepris")?.amount);
+  const reportsAtResult = reports.length;
+  await sleep(PRICE_MATCH_PROGRESS_DELAY_MS + 50);
+  assert.equal(reports.length, reportsAtResult, "no progress after the result resolves");
 });
 
 test("does not send unrelated products to Pokepris or accept wrong set, form or language", async () => {
