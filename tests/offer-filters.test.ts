@@ -18,6 +18,18 @@ test("electricity benefits are found across union and cashback providers", () =>
   }
 });
 
+test("suppliers in Forbrukerrådet's catalogue count as electricity without a hard-coded entry", () => {
+  const suppliers = new Set(["cheapenergy.no", "wattn.no"]);
+  const cheapEnergy = offer({ provider: "nettbonus", merchantName: "Cheap Energy", domains: ["cheapenergy.no"], sourceUrl: "https://nettbonus.no/details/1249/cheap_energy", activationUrl: "https://nettbonus.no/details/1249/cheap_energy" });
+  assert.equal(matchesOfferQuickFilter(cheapEnergy, "strom", suppliers), true);
+  assert.equal(matchesOfferQuickFilter(cheapEnergy, "mobil", suppliers), false);
+  assert.equal(matchesOfferQuickFilter(offer({ merchantName: "Wattn", domains: ["www.wattn.no"] }), "strom", suppliers), true);
+  assert.equal(matchesOfferQuickFilter(cheapEnergy, "strom", new Set()), false);
+  // A product named in the offer still decides over the supplier's domain.
+  assert.equal(matchesOfferQuickFilter(offer({ merchantName: "Cheap Energy mobil", domains: ["cheapenergy.no"] }), "strom", suppliers), false);
+  assert.equal(matchesOfferQuickFilter(offer({ merchantName: "Lookalike", domains: ["cheapenergy.no.example.com"] }), "strom", suppliers), false);
+});
+
 test("a mobile offer stays separate from electricity at the same merchant", () => {
   const mobile = offer({ merchantName: "TrøndelagKraft mobil", domains: ["trondelagkraft.no"] });
   const electricity = offer({ merchantName: "TrøndelagKraft", domains: ["minside.trondelagkraft.no"] });

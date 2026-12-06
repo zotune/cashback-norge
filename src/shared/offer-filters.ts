@@ -1,6 +1,14 @@
 import type { CashbackOffer } from "./cashback.js";
 import { PROVIDER_WELCOME_BONUSES } from "./provider-data.js";
 import { isFreeTotalReward } from "./reward-calculation.js";
+import { getElectricitySupplierCatalog } from "./electricity-suppliers.js";
+
+// Every household electricity supplier in Forbrukerrådet's price list (the catalogue the
+// extension's electricity comparison uses), so a supplier is found without a hard-coded entry.
+// Age does not matter here: a company in the list sells electricity even if the list is old.
+function electricitySupplierHostnames(): ReadonlySet<string> {
+  return new Set((getElectricitySupplierCatalog()?.suppliers ?? []).map((supplier) => supplier.hostname.toLowerCase().replace(/^www./, "")));
+}
 
 export const QUICK_FILTERS = [
   { id: "strom", label: "Strøm" },
@@ -69,7 +77,11 @@ function explicitTopics(text: string, isMerchantName = false): Topic[] {
   return topics;
 }
 
-export function matchesOfferQuickFilter(offer: CashbackOffer, filter: QuickFilterId | ""): boolean {
+export function matchesOfferQuickFilter(
+  offer: CashbackOffer,
+  filter: QuickFilterId | "",
+  electricityHostnames: ReadonlySet<string> = electricitySupplierHostnames(),
+): boolean {
   if (filter === "") return true;
   if (filter === "gratis") return offer.promotion ? offer.promotion.priceNok === 0 : isFreeTotalReward(offer.reward);
   if (filter === "rabattkode") return typeof offer.discountCode === "string" && offer.discountCode.trim() !== "";
@@ -97,16 +109,18 @@ export function matchesOfferQuickFilter(offer: CashbackOffer, filter: QuickFilte
   if (MERCHANT_TOPICS.some(([pattern, topic]) => topic === filter && pattern.test(name))) return true;
 
   for (const domain of offer.domains) {
-    const normalized = domain.toLowerCase();
+    const normalized = domain.toLowerCase().replace(/^www./, "");
     const base = Object.keys(DOMAIN_TOPICS).find(known => normalized === known || normalized.endsWith(`.${known}`));
     if (base && DOMAIN_TOPICS[base]?.includes(filter)) return true;
+    if (filter === "strom" && [...electricityHostnames].some(known => normalized === known || normalized.endsWith(`.${known}`))) return true;
   }
   return false;
 }
 
 export function matchesOfferQuickFilters(offer: CashbackOffer, filters: Iterable<QuickFilterId>): boolean {
   const selected = [...filters];
-  if (selected.some(filter => QUALIFIERS.has(filter) && !matchesOfferQuickFilter(offer, filter))) return false;
+  const electricityHostnames = electricitySupplierHostnames();
+  if (selected.some(filter => QUALIFIERS.has(filter) && !matchesOfferQuickFilter(offer, filter, electricityHostnames))) return false;
   const topics = selected.filter(filter => !QUALIFIERS.has(filter));
-  return topics.length === 0 || topics.some(topic => matchesOfferQuickFilter(offer, topic));
+  return topics.length === 0 || topics.some(topic => matchesOfferQuickFilter(offer, topic, electricityHostnames));
 }
