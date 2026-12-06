@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readPrisjaktDealDetails, readPrisjaktAllTimeHistory } from "../src/shared/prisjakt-deal-details.js";
+import { minPlausibleDealLow } from "../src/shared/deal-price-history.js";
 import { createDealMerchantLookup } from "../src/shared/deal-merchants.js";
 import type { CashbackOffer } from "../src/shared/cashback.js";
 import { getDealLowPrice, type PrisjaktDeal } from "../src/shared/prisjakt-deals.js";
@@ -108,6 +109,18 @@ test("all-time minimum uses the ALL response, including prices outside 90 days, 
   assert.equal(result.historyStartedAt, "2026-01-01T00:00:00.000Z");
   assert.equal(readPrisjaktAllTimeHistory({ priceHistory: history.initialData.priceHistory }, [], now).lowestPriceEver, undefined);
   assert.throws(() => readPrisjaktAllTimeHistory({}, [], now), /missing priceHistory/);
+});
+
+test("one implausible registered price is skipped instead of dropping the whole all-time history", () => {
+  // Dr. Althea 345 Relief Cream: one shop registered 19 kr; the real low is 149 kr, current 159 kr.
+  const value = { priceHistory: { ...history.initialData.priceHistory, historyItems: [
+    event("2026-01-01T00:00:00Z", 24000), event("2026-04-11T22:00:00Z", 1900), event("2026-06-01T00:00:00Z", 14900),
+    ...history.initialData.priceHistory.historyItems.map((item) => ({ ...item, price: 15900 })),
+  ] } };
+  assert.equal(readPrisjaktAllTimeHistory(value, [], now).lowestPriceEver, 19);
+  assert.equal(readPrisjaktAllTimeHistory(value, [], now, { minPrice: minPlausibleDealLow(159) }).lowestPriceEver, 149);
+  // Every point implausible: no history rather than a made-up one.
+  assert.equal(readPrisjaktAllTimeHistory(value, [], now, { minPrice: 10000 }).lowestPriceEver, undefined);
 });
 
 

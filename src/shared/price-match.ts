@@ -40,7 +40,7 @@ import { findPowerUserRating } from "./power-reviews.js";
 import { findTekReview, refreshTekCritic } from "./tek-reviews.js";
 import { findGtinStoreRatings } from "./store-reviews.js";
 import { isAccessoryMismatch } from "./product-reviews.js";
-import { findPriceMatchHistory, plausiblePriceHistory, type DealPriceHistory } from "./deal-price-history.js";
+import { findPriceMatchHistory, minPlausibleDealLow, plausiblePriceHistory, type DealPriceHistory } from "./deal-price-history.js";
 import { PRISJAKT_PRICE_HISTORY_URL, prisjaktPriceHistoryBody, readPrisjaktAllTimeHistory, readPrisjaktHistoryVariantIds } from "./prisjakt-deal-details.js";
 import { klarnaReviewsUrl, readJsonLdUserRating, readPrisjaktShopRatings, readKlarnaProReviews, readKlarnaUserReviews } from "./product-reviews.js";
 import {
@@ -357,7 +357,7 @@ async function findPrisjaktPriceHistory(html: string, offer: PriceMatchOffer, re
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     body: prisjaktPriceHistoryBody(productId, variantIds),
   });
-  const history = readPrisjaktAllTimeHistory(response, variantIds, new Date().toISOString());
+  const history = readPrisjaktAllTimeHistory(response, variantIds, new Date().toISOString(), { minPrice: minPlausibleDealLow(offer.amount) });
   if (history.lowestPriceEver === undefined) return undefined;
   return plausiblePriceHistory(offer.amount, {
     lowestPriceEver: history.lowestPriceEver, historyRange: "all", historyScope: "product",

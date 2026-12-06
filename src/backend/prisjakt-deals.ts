@@ -7,6 +7,7 @@
 // format error and the previously published catalogue is reused (at most 14 days old).
 import { Configuration, HttpCrawler, type HttpCrawlingContext, MemoryStorage, Request } from "crawlee";
 import { readPrisjaktDeals, getDealLowPrice, type PrisjaktDeal } from "../shared/prisjakt-deals.js";
+import { minPlausibleDealLow } from "../shared/deal-price-history.js";
 import type { Logger } from "./logger.js";
 import { readPrisjaktDealDetails, readPrisjaktAllTimeHistory } from "../shared/prisjakt-deal-details.js";
 import { cacheOfferImages, imageKey } from "./offer-images.js";
@@ -92,7 +93,7 @@ export async function enrichPrisjaktDeals(catalog: PrisjaktDealsCatalog, input: 
     if (request.userData.kind === "history") {
       let json: unknown;
       try { json = JSON.parse(body); } catch { throw new NoRetryError("Prisjakt history: invalid JSON"); }
-      Object.assign(deals[index]!, readPrisjaktAllTimeHistory(json, deals[index]!.historyVariantIds!, fetchedAt));
+      Object.assign(deals[index]!, readPrisjaktAllTimeHistory(json, deals[index]!.historyVariantIds!, fetchedAt, { minPrice: minPlausibleDealLow(deals[index]!.price) }));
       const low = getDealLowPrice(deals[index]!.price, deals[index]!.lowestPriceEver);
       if (low) deals[index]!.lowestPriceEver = low.lowestPrice;
       return;

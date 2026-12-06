@@ -76,7 +76,8 @@ export function readPrisjaktDealDetails(html: string, deal: PrisjaktDeal, now: s
  * The caller binds the response to the queued product and variant IDs. A
  * three-month chart is deliberately never passed here as an all-time result.
  */
-export function readPrisjaktAllTimeHistory(value: unknown, variantIds: number[], now: string): Partial<PrisjaktDeal> {
+/** `minPrice` skips implausible single points (see minPlausibleDealLow) instead of the whole history. */
+export function readPrisjaktAllTimeHistory(value: unknown, variantIds: number[], now: string, options: { minPrice?: number } = {}): Partial<PrisjaktDeal> {
   if (!isRecord(value) || !isRecord(value.priceHistory) || !Array.isArray(value.priceHistory.historyItems)) throw new Error("Prisjakt history: missing priceHistory.historyItems");
   const history = value.priceHistory;
   const oldest = typeof history.oldestHistoryItem === "string" ? Date.parse(history.oldestHistoryItem) : NaN;
@@ -86,7 +87,8 @@ export function readPrisjaktAllTimeHistory(value: unknown, variantIds: number[],
   const events = (history.historyItems as unknown[]).filter(isRecord).filter((item) => typeof item.date === "string" && Date.parse(item.date) <= nowMs + 5 * 60000);
   const first = Math.min(...events.map((item) => Date.parse(String(item.date))).filter(Number.isFinite));
   if (!Number.isFinite(first) || first > oldest + 86400000) return {};
-  const prices = events.filter((item) => item.active === true && item.isMembershipPrice === false && item.isPaidMembership === false && typeof item.price === "number" && Number.isFinite(item.price) && item.price > 0).map((item) => (item.price as number) / 100);
+  const prices = events.filter((item) => item.active === true && item.isMembershipPrice === false && item.isPaidMembership === false && typeof item.price === "number" && Number.isFinite(item.price) && item.price > 0).map((item) => (item.price as number) / 100)
+    .filter((price) => options.minPrice === undefined || price >= options.minPrice);
   if (!prices.length) return {};
   return { lowestPriceEver: Math.min(...prices), historyStartedAt: new Date(oldest).toISOString(), historyUpdatedAt: new Date(updated).toISOString(), historyScope: variantIds.length ? "variant" : "product", historyRange: "all" };
 }

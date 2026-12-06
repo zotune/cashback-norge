@@ -107,6 +107,12 @@ export function plausiblePriceHistory(amount: number, history: DealPriceHistory)
   return isPlausibleDealLow(amount, history.lowestPriceEver) ? { ...history, lowestPriceEver: Math.min(amount, history.lowestPriceEver) } : undefined;
 }
 
+/** Lowest price a history point can have and still describe this product at `amount`; lower
+ * points are registration errors (a shop listing a 159 kr cream at 19 kr) and are skipped. */
+export function minPlausibleDealLow(amount: number): number {
+  return amount * MIN_PLAUSIBLE_LOW_RATIO;
+}
+
 export function isPlausibleDealLow(amount: number, lowestPriceEver: number): boolean {
   return Math.min(amount, lowestPriceEver) >= amount * MIN_PLAUSIBLE_LOW_RATIO;
 }

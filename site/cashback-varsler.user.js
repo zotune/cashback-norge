@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         cashbacknorge.no
 // @namespace    https://cashbacknorge.no/
-// @version      1796559042
+// @version      1796559352
 // @description  Vis cashback-tilbud automatisk på norske nettbutikker
 // @author       zotune
 // @icon         https://cashbacknorge.no/favicon.png?v=quokka-1
@@ -7823,6 +7823,9 @@ query SearchSuggestions($query: String!, $category: Int) {
   function plausiblePriceHistory(amount, history2) {
     return isPlausibleDealLow(amount, history2.lowestPriceEver) ? { ...history2, lowestPriceEver: Math.min(amount, history2.lowestPriceEver) } : void 0;
   }
+  function minPlausibleDealLow(amount) {
+    return amount * MIN_PLAUSIBLE_LOW_RATIO;
+  }
   function isPlausibleDealLow(amount, lowestPriceEver) {
     return Math.min(amount, lowestPriceEver) >= amount * MIN_PLAUSIBLE_LOW_RATIO;
   }
@@ -7842,7 +7845,7 @@ query SearchSuggestions($query: String!, $category: Int) {
     ].filter(Boolean).join(" ");
     return atLow ? { atLow, value: "Lavpris", title } : { atLow, value: above > 0 ? `+${percent}` : percent, label: `lavpris ${lowText}`, title };
   }
-  function readPrisjaktAllTimeHistory(value, variantIds, now) {
+  function readPrisjaktAllTimeHistory(value, variantIds, now, options = {}) {
     if (!isRecord$7(value) || !isRecord$7(value.priceHistory) || !Array.isArray(value.priceHistory.historyItems)) throw new Error("Prisjakt history: missing priceHistory.historyItems");
     const history2 = value.priceHistory;
     const oldest = typeof history2.oldestHistoryItem === "string" ? Date.parse(history2.oldestHistoryItem) : NaN;
@@ -7852,7 +7855,7 @@ query SearchSuggestions($query: String!, $category: Int) {
     const events = history2.historyItems.filter(isRecord$7).filter((item) => typeof item.date === "string" && Date.parse(item.date) <= nowMs + 5 * 6e4);
     const first = Math.min(...events.map((item) => Date.parse(String(item.date))).filter(Number.isFinite));
     if (!Number.isFinite(first) || first > oldest + 864e5) return {};
-    const prices = events.filter((item) => item.active === true && item.isMembershipPrice === false && item.isPaidMembership === false && typeof item.price === "number" && Number.isFinite(item.price) && item.price > 0).map((item) => item.price / 100);
+    const prices = events.filter((item) => item.active === true && item.isMembershipPrice === false && item.isPaidMembership === false && typeof item.price === "number" && Number.isFinite(item.price) && item.price > 0).map((item) => item.price / 100).filter((price) => options.minPrice === void 0 || price >= options.minPrice);
     if (!prices.length) return {};
     return { lowestPriceEver: Math.min(...prices), historyStartedAt: new Date(oldest).toISOString(), historyUpdatedAt: new Date(updated).toISOString(), historyScope: variantIds.length ? "variant" : "product", historyRange: "all" };
   }
@@ -8878,7 +8881,7 @@ query SearchSuggestions($query: String!, $category: Int) {
       headers: { Accept: "application/json", "Content-Type": "application/json" },
       body: prisjaktPriceHistoryBody(productId, variantIds)
     });
-    const history2 = readPrisjaktAllTimeHistory(response, variantIds, (/* @__PURE__ */ new Date()).toISOString());
+    const history2 = readPrisjaktAllTimeHistory(response, variantIds, (/* @__PURE__ */ new Date()).toISOString(), { minPrice: minPlausibleDealLow(offer.amount) });
     if (history2.lowestPriceEver === void 0) return void 0;
     return plausiblePriceHistory(offer.amount, {
       lowestPriceEver: history2.lowestPriceEver,
