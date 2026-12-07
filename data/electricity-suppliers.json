@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T14:54:10.438Z",
+  "generatedAt": "2026-12-07T17:54:45.493Z",
   "source": "https://strom-api.forbrukerradet.no/products/grid/5?yearlyKwhConsumption=14400&norgespris=true&consumptionCode=35",
   "suppliers": [
     {
@@ -28,7 +28,7 @@
       "id": 10042,
       "name": "Bodø Energi Kraftsalg AS",
       "hostname": "bodoenergi.no",
-      "supplierUrl": "https://bodoenergi.no/ac/prislister/",
+      "supplierUrl": "https://bodoenergi.no/prisliste",
       "evidence": "reported-pricelist"
     },
     {
@@ -158,13 +158,6 @@
       "evidence": "reported-pricelist"
     },
     {
-      "id": 10017,
-      "name": "Hurum Kraft AS",
-      "hostname": "hurumkraft.no",
-      "supplierUrl": "https://hurumkraft.no/vare-aktive-stromavtaler/",
-      "evidence": "verified-offer-page"
-    },
-    {
       "id": 10147,
       "name": "Husleiestrøm AS",
       "hostname": "husleiestrom.no",
@@ -251,8 +244,8 @@
     {
       "id": 10043,
       "name": "NEAS AS",
-      "hostname": "neas.mr.no",
-      "supplierUrl": "https://www.neas.mr.no/stroem/historiske-priser/",
+      "hostname": "neas.no",
+      "supplierUrl": "https://neas.no/strom/prisliste-stromavtaler/",
       "evidence": "reported-pricelist"
     },
     {
