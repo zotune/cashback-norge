@@ -46,14 +46,14 @@ def parse(line):
 async def synth(text, voice, rate, pitch, mp3_path):
     # The speech service sometimes closes the connection before any audio
     # (edge_tts.exceptions.ConnectionClosedBeforeAudio / NoAudioReceived).
-    for attempt in range(6):
+    for attempt in range(10):
         try:
             return await synth_once(text, voice, rate, pitch, mp3_path)
         except edge_tts.exceptions.EdgeTTSException as error:
-            if attempt == 5:
+            if attempt == 9:
                 raise
             print(f"speech service: {type(error).__name__}, retrying", file=sys.stderr)
-            await asyncio.sleep(1.5 * (attempt + 1))
+            await asyncio.sleep(min(10, 2 * (attempt + 1)))
 
 
 async def synth_once(text, voice, rate, pitch, mp3_path):
@@ -148,7 +148,7 @@ def align(tokens, words, seg_dur):
 async def main(video_dir):
     video_dir = ROOT / video_dir
     name = video_dir.name
-    spec = json.loads((video_dir / "script.json").read_text())
+    spec = json.loads((video_dir / "script.json").read_text(encoding="utf-8"))
     voice = spec.get("voice", "nb-NO-PernilleNeural")
     rate = spec.get("rate", "+8%")
     pitch = spec.get("pitch", "+0Hz")
@@ -202,7 +202,7 @@ async def main(video_dir):
     voice_dur = duration(out / "voice.wav")
     tail = spec.get("tail", 1.6)
     timeline = {"duration": voice_dur + tail, "voiceDuration": voice_dur, "segments": segments}
-    (out / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=1))
+    (out / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"voice {voice_dur:.2f}s → total {timeline['duration']:.2f}s")
 
 

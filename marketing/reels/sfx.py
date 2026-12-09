@@ -152,7 +152,7 @@ def write(path, x):
 
 
 def main(spec_path, sfx_out, music_out):
-    spec = json.loads(open(spec_path).read())
+    spec = json.loads(open(spec_path, encoding="utf-8").read())
     dur = spec["duration"]
     track = np.zeros(int(dur * SR) + 2 * SR)
     cache = {}
