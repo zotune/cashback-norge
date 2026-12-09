@@ -1,0 +1,26 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+10%",
+  "gap": 0.15,
+  "tail": 1.6,
+  "sources": {
+    "checked": "2026-12-09",
+    "bonus": "https://nettbonus.no/details/1228/Talkmore_mobil",
+    "trumf": "https://www.trumf.no/fordeler/talkmore",
+    "trumfTalkmore": "https://talkmore.no/privat/abonnement/partner/trumf",
+    "site": "https://cashbacknorge.no/?q=Talkmore",
+    "terms": "NettBonus: Bytt til Talkmore 1000 kr, kampanjeperiode 23.11–14.12 (Talkmore kan stanse eller endre kampanjen). Utbetales til bankkonto; klar for utbetaling 3 måneder etter byttet. Kun ved overføring av nummer fra annen operatør, ikke Talkmore-kunde siste 3 mnd, ikke U13, én gang per person, nummeret må overføres innen 31.12.2026. Ingen velkomstgave via NettBonus hvis nummeret har fått en annen velkomstgave siste 12 mnd, for eksempel Trumf velkomstgave. Trumf/Talkmore: 500 kr i Trumf-bonus som velkomstgave og 4 % av mobilregningen i Trumf-bonus hver måned.",
+    "math": "Regneeksempel, ikke en Talkmore-pris: 4 % av 500 kr = 20 kr/mnd. Forskjellen 1000 − 500 = 500 kr tilsvarer 25 måneder."
+  },
+  "segments": [
+    { "id": "hook", "line": "{1000 kr|Tusen kroner} for å bytte til *Talkmore?*" },
+    { "id": "bonus", "line": "Via NettBonus får du *{1000 kr|tusen kroner}* når du flytter nummeret ditt til Talkmore." },
+    { "id": "deadline", "line": "Men kampanjen gjelder bare til *{14. desember.|fjortende desember.}*" },
+    { "id": "trumf", "line": "Trumf gir *{500 kr|fem hundre kroner}* og fire prosent av mobilregningen." },
+    { "id": "terms", "line": "Du får ikke *begge.* Har nummeret fått Trumf-gaven det siste året, gir ikke NettBonus noe." },
+    { "id": "math", "line": "Selv med en regning på {500 kr|fem hundre kroner} er fire prosent bare *{20 kr|tjue kroner}* i måneden. Det tar over to år å ta igjen forskjellen." },
+    { "id": "site", "line": "Søk opp *Talkmore* på {cashbacknorge.no,|cashback Norge punktum no,} så ser du begge." },
+    { "id": "activate", "line": "Trykk på *NettBonus,* logg inn og gå til Talkmore derfra før du bestiller." },
+    { "id": "cta", "line": "Start på {cashbacknorge.no.|cashback Norge punktum no.}" }
+  ]
+}

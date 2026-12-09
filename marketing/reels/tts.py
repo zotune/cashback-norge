@@ -44,6 +44,19 @@ def parse(line):
 
 
 async def synth(text, voice, rate, pitch, mp3_path):
+    # The speech service sometimes closes the connection before any audio
+    # (edge_tts.exceptions.ConnectionClosedBeforeAudio / NoAudioReceived).
+    for attempt in range(6):
+        try:
+            return await synth_once(text, voice, rate, pitch, mp3_path)
+        except edge_tts.exceptions.EdgeTTSException as error:
+            if attempt == 5:
+                raise
+            print(f"speech service: {type(error).__name__}, retrying", file=sys.stderr)
+            await asyncio.sleep(1.5 * (attempt + 1))
+
+
+async def synth_once(text, voice, rate, pitch, mp3_path):
     comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     words = []
     with open(mp3_path, "wb") as f:

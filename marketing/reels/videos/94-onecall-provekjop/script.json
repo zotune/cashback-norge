@@ -1,0 +1,22 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+10%",
+  "gap": 0.15,
+  "tail": 1.6,
+  "sources": {
+    "checked": "2026-12-04",
+    "plan": "https://onecall.no/mobilabonnement/provekjop",
+    "bonus": "https://nettbonus.no/details/1188/onecall",
+    "site": "https://cashbacknorge.no/?provider=nettbonus&q=OneCall",
+    "terms": "OneCall oppgir 100 GB og 1 kr per måned i to måneder, én gang per kunde. Bestill innen 31.12.2026. NettBonus oppgir 300 kr ved bytte. PrøveKjøp er ikke omtalt i bonusvilkårene."
+  },
+  "segments": [
+    { "id": "hook", "line": "{100 GB|Hundre gigabyte} for *{1 kr|én krone}* i måneden?" },
+    { "id": "plan", "line": "Hos OneCall varer prøveprisen i to måneder. Det blir *{2 kr|to kroner}* i abonnementsavgift til sammen." },
+    { "id": "bonus", "line": "NettBonus oppgir *{300 kr|tre hundre kroner}* når du bytter til OneCall." },
+    { "id": "terms", "line": "Gjelder det også *PrøveKjøp?* Det sier ikke bonusvilkårene." },
+    { "id": "site", "line": "Søk opp *OneCall* på {cashbacknorge.no|cashback Norge punktum no} og trykk på NettBonus." },
+    { "id": "activate", "line": "Logg inn hos NettBonus, finn OneCall og sjekk om prøvekjøpet gir bonus før du bestiller via lenken deres." },
+    { "id": "cta", "line": "Start på {cashbacknorge.no.|cashback Norge punktum no.}" }
+  ]
+}

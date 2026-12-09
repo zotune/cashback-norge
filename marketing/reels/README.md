@@ -1,6 +1,6 @@
 # Reels for cashbacknorge.no
 
-93 vertikale videoer (1080×1920, 30 fps, ca. 15–33 s) med norsk voiceover, karaoke-tekst og **ekte skjermbilder** fra cashbacknorge.no, userscriptet/utvidelsen og offentlige tilbudssider. Video 1–15 er hentet 6.–7. okt. 2026, video 16–20 19. okt. 2026, video 21–25 21. okt. 2026, video 26–30 23. okt. 2026, video 31–36 24. okt. 2026, video 37–39 25. okt. 2026 video 40–44 31. okt. 2026 video 45–54 2. nov. 2026 video 55–58 4. nov. 2026 video 59–62 8. nov. 2026 video 63–67 10. nov. 2026 video 68–88 13. nov. 2026 og video 89–93 14. nov. 2026.
+95 vertikale videoer (1080×1920, 30 fps, ca. 15–33 s) med norsk voiceover, karaoke-tekst og **ekte skjermbilder** fra cashbacknorge.no, userscriptet/utvidelsen og offentlige tilbudssider. Video 1–15 er hentet 6.–7. okt. 2026, video 16–20 19. okt. 2026, video 21–25 21. okt. 2026, video 26–30 23. okt. 2026, video 31–36 24. okt. 2026, video 37–39 25. okt. 2026 video 40–44 31. okt. 2026 video 45–54 2. nov. 2026 video 55–58 4. nov. 2026 video 59–62 8. nov. 2026 video 63–67 10. nov. 2026 video 68–88 13. nov. 2026, video 89–93 14. nov. 2026 video 94 4. des. 2026 og video 95 9. des. 2026.
 
 | Fil | Tema | Krok (første sekund) |
 |---|---|---|
@@ -103,6 +103,8 @@
 | `out/91-njff-medlem.mp4` | NJFF: Fishbuddy 25 %, Helle 20 %, Janus-ull 20 %, Thorbjørnrud Hotell 15 % | «Jakt eller fiske? NJFF-rabatter» |
 | `out/92-stormberg.mp4` | Søk «Stormberg»: Unio 30 %, YS 25 %, bursdagskode 15 %, Trumf 6,2 % – ti alternativer på ett kort | «Stormberg-jakke? 6 eller 30 %?» |
 | `out/93-gaming-black-week.mp4` | Tilbud, Data og gaming: Odyssey OLED G8 6 490 kr og Superlight 2C 799 kr på laveste pris; «se på lavprisen, ikke bare prosenten» | «Gaming i Black Week? Laveste pris?» |
+| `out/94-onecall-provekjop.mp4` | OneCall PrøveKjøp · 1 kr/mnd i to måneder. NettBonus oppgir 300 kr ved bytte. Bonus på PrøveKjøp er uavklart. | «100 GB for 1 kr/mnd?» |
+| `out/95-talkmore-1000-kr.mp4` | Talkmore: NettBonus gir 1000 kr ved bytte (kampanje 23.11–14.12), Trumf 500 kr + 4 %. Ikke begge: Trumf-gave siste 12 mnd gir ingen NettBonus. Regneeksempel: 4 % av 500 kr = 20 kr/mnd. | «1000 kr for å bytte?» |
 
 Hver video finnes også som `*-uten-musikk.mp4`. Bruk den hvis du vil legge på trendende lyd fra Instagram-biblioteket (gir ofte mer rekkevidde). Sett musikken til ca. 10–15 % volum.
 
