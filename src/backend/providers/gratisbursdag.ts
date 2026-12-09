@@ -10,20 +10,43 @@ import {
 } from "../../shared/cashback.js";
 import { extractKrReward, extractPercentageReward } from "../../shared/reward.js";
 import { lookupDomains, type DomainLookup } from "../domain-lookup.js";
+import { readJavaScriptLiteral } from "../js-literal.js";
 import type { Logger } from "../logger.js";
 import type { ProviderOverrides } from "../provider-overrides.js";
 
 const PAGE_URL = "https://gratisbursdag.no/";
 
+// Source: gratisbursdag.no is a TanStack app without a public API. Its offer
+// catalogue is a plain array literal in a lazily loaded `offers-<hash>.js`
+// chunk, imported by the page's main module. Each entry has its own page at
+// /tilbud/<slug>, with the same data as JSON-LD and serialized router state.
+// The chunk is read as data; no third-party code is executed.
+type SourceOffer = {
+  id: string;
+  slug: string;
+  company: string;
+  title: string;
+  description: string;
+  type: "free_gift" | "discount";
+  value: string;
+  requirements: string[];
+  terms: string;
+  lastVerified?: string;
+  status: string;
+};
+
+// The statuses gratisbursdag.no itself lists; other statuses are hidden there.
+const LISTED_STATUSES = new Set(["active", "requires_membership", "requires_signup"]);
+
 type BirthdayOffer = {
-  id: number;
+  slug: string;
   brandName: string;
   offer: string;
   description: string;
   requirements: string[];
   locations: string[];
   validity: string;
-  confirmed: boolean;
+  lastVerified: string | undefined;
   value: string;
   offerType: "gratis" | "rabatt";
 };
@@ -46,7 +69,7 @@ export async function fetchGratisbursdag(input: FetchGratisbursdagInput): Promis
   let requestFailure: Error | undefined;
   const crawler = new HttpCrawler({
     maxConcurrency: 1,
-    maxRequestsPerCrawl: 6,
+    maxRequestsPerCrawl: 9,
     maxRequestRetries: 2,
     useSessionPool: false,
     ignoreSslErrors: false,
@@ -61,15 +84,18 @@ export async function fetchGratisbursdag(input: FetchGratisbursdagInput): Promis
       }
       const source = Buffer.isBuffer(body) ? body.toString("utf8") : body;
       catalogue = parseCatalogue(source);
-      if (catalogue !== undefined || request.userData.kind !== "page") return;
-      // Discover the current Vite module instead of pinning its deploy hash.
+      if (catalogue !== undefined || request.userData.kind === "chunk") return;
+      // Discover the current Vite modules instead of pinning deploy hashes.
       // Only enqueue scripts from the page's own origin; scripts never execute.
-      const loadedUrl = request.loadedUrl ?? request.url;
-      const page = new URL(loadedUrl);
-      const scripts = [...source.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)]
-        .map((match) => new URL(match[1]!, page))
-        .filter((url) => url.origin === page.origin && /\.m?js$/.test(url.pathname));
-      await crawler.addRequests(scripts.slice(0, 5).map((url) => ({ url: url.href, userData: { kind: "script" } })));
+      const base = new URL(request.loadedUrl ?? request.url);
+      const references = request.userData.kind === "page"
+        ? [...source.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map((match) => match[1]!)
+        : [...source.matchAll(/["'`](\.{0,2}\/[\w./-]*offers-[\w-]+\.js)["'`]/g)].map((match) => match[1]!);
+      const scripts = [...new Set(references.map((reference) => new URL(reference, base).href))]
+        .map((href) => new URL(href))
+        .filter((url) => url.origin === base.origin && /\.m?js$/.test(url.pathname));
+      const kind = request.userData.kind === "page" ? "script" : "chunk";
+      await crawler.addRequests(scripts.slice(0, kind === "script" ? 5 : 2).map((url) => ({ url: url.href, userData: { kind } })));
     },
     failedRequestHandler: async ({ request }, error) => {
       requestFailure = new Error(`Gratis Bursdag: ${request.url} failed after retries (${error.message.slice(0, 500)})`, { cause: error });
@@ -92,7 +118,7 @@ export async function fetchGratisbursdag(input: FetchGratisbursdagInput): Promis
     if (otherStore !== undefined) {
       // The source sometimes pastes another shop's text into an entry (Gnist
       // listed "Alle Glid-butikker"). Such a row cannot be attributed reliably.
-      input.logger.warn(`Gratis Bursdag: skipping ${merchantName} (id ${entry.id}): source location names another store (${otherStore})`);
+      input.logger.warn(`Gratis Bursdag: skipping ${merchantName} (${entry.slug}): source location names another store (${otherStore})`);
       return [];
     }
     // Explicit mappings take priority: a shared logo CDN or a fuzzy brand
@@ -106,14 +132,15 @@ export async function fetchGratisbursdag(input: FetchGratisbursdagInput): Promis
     const reward = birthdayReward(entry);
     // Purchase conditions only apply to discounts, not to a free gift.
     const rules = reward === "0 kr totalsum" ? undefined : calculationRules(entry);
+    const offerUrl = new URL(`tilbud/${entry.slug}`, PAGE_URL).href;
     return [{
       provider: "gratisbursdag",
       merchantName,
       domains,
       reward,
       ...(rules === undefined ? {} : { rewardCalculation: rules }),
-      sourceUrl: PAGE_URL,
-      activationUrl: PAGE_URL,
+      sourceUrl: offerUrl,
+      activationUrl: offerUrl,
       terms: birthdayTerms(entry),
       updatedAt: input.generatedAt,
     }];
@@ -123,25 +150,46 @@ export async function fetchGratisbursdag(input: FetchGratisbursdagInput): Promis
 }
 
 function parseCatalogue(source: string): BirthdayOffer[] | undefined {
-  for (const match of source.matchAll(/JSON\.parse\(\s*`([^`]*?)`\s*\)/g)) {
-    let data: unknown;
-    try { data = JSON.parse(match[1]!); } catch { continue; }
-    if (!Array.isArray(data) || !data.some((entry) => isRecord(entry) && "brandName" in entry)) continue;
+  for (const match of source.matchAll(/\[\s*\{\s*id\s*:/g)) {
+    const data = readJavaScriptLiteral(source, match.index)?.value;
+    if (!Array.isArray(data) || !data.some((entry) => isRecord(entry) && "company" in entry && "slug" in entry)) continue;
     // A schema change must activate the normal bounded provider fallback,
     // rather than silently publishing incomplete or incorrectly typed offers.
-    if (!data.every(isBirthdayOffer)) throw new Error("Gratis Bursdag: invalid offer catalogue");
-    return data;
+    if (!data.every(isSourceOffer)) throw new Error("Gratis Bursdag: invalid offer catalogue");
+    return data.filter((entry) => LISTED_STATUSES.has(entry.status)).map(toBirthdayOffer);
   }
   return undefined;
 }
 
-function isBirthdayOffer(value: unknown): value is BirthdayOffer {
-  return isRecord(value) && typeof value.id === "number" && Number.isFinite(value.id) &&
-    typeof value.brandName === "string" && clean(value.brandName).length > 0 &&
-    ["offer", "description", "validity", "value"].every((key) => typeof value[key] === "string") &&
-    ["requirements", "locations"].every((key) =>
-      Array.isArray(value[key]) && value[key].every((item: unknown) => typeof item === "string")) &&
-    typeof value.confirmed === "boolean" && (value.offerType === "gratis" || value.offerType === "rabatt");
+function isSourceOffer(value: unknown): value is SourceOffer {
+  return isRecord(value) && typeof value.id === "string" &&
+    typeof value.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.slug) &&
+    typeof value.company === "string" && clean(value.company).length > 0 &&
+    ["title", "description", "value", "terms", "status"].every((key) => typeof value[key] === "string") &&
+    (value.lastVerified === undefined || typeof value.lastVerified === "string") &&
+    Array.isArray(value.requirements) && value.requirements.every((item: unknown) => typeof item === "string") &&
+    (value.type === "free_gift" || value.type === "discount");
+}
+
+// The source keeps validity and location in its terms:
+// "Gyldighet: Bursdagen din. Gjelder: Alle Meny-butikker. Sjekk alltid …"
+function toBirthdayOffer(entry: SourceOffer): BirthdayOffer {
+  const terms = clean(entry.terms);
+  const sentences = terms.split(/\.\s+/).map((sentence) => sentence.replace(/\.$/, ""));
+  const field = (name: string) => sentences.find((sentence) => sentence.startsWith(`${name}:`))?.slice(name.length + 1).trim() ?? "";
+  const location = field("Gjelder");
+  return {
+    slug: entry.slug,
+    brandName: entry.company,
+    offer: entry.title,
+    description: entry.description,
+    requirements: entry.requirements,
+    locations: location ? [location] : [],
+    validity: field("Gyldighet"),
+    lastVerified: /^\d{4}-\d{2}-\d{2}$/.test(entry.lastVerified ?? "") ? entry.lastVerified : undefined,
+    value: entry.value,
+    offerType: entry.type === "free_gift" ? "gratis" : "rabatt",
+  };
 }
 
 function birthdayReward(entry: BirthdayOffer): string {
@@ -204,7 +252,9 @@ function birthdayTerms(entry: BirthdayOffer): string {
     ...(entry.requirements.length > 0 ? [`Krav: ${entry.requirements.map(clean).join(", ")}`] : []),
     ...(entry.validity ? [`Gyldighet: ${clean(entry.validity)}`] : []),
     ...(entry.locations.length > 0 ? [`Hvor: ${entry.locations.map(clean).join(", ")}`] : []),
-    entry.confirmed ? "Status hos gratisbursdag.no: bekreftet." : "Status hos gratisbursdag.no: ubekreftet.",
+    entry.lastVerified
+      ? `Sist kontrollert av gratisbursdag.no: ${entry.lastVerified.split("-").reverse().join(".")}.`
+      : "gratisbursdag.no oppgir ikke når tilbudet sist ble kontrollert.",
     "Bursdagsfordel, ikke cashback. Se butikkens vilkår og eventuell personlig kupong i app eller e-post.",
     "Kilde: gratisbursdag.no.",
   ].filter(Boolean).join("\n");

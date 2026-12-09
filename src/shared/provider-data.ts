@@ -138,7 +138,7 @@ export const PROVIDER_TIPS: Record<string, string> = {
   dreams: "Dreams.\nSpare-app med cashback (29 kr/mnd, 30 dager gratis for nye brukere).\nAktiver cashback via Dreams-appen.",
   utdanningibergen: "Utdanning i Bergen.\nStudentrabatter i Bergen.\nVis gyldig studentbevis for rabatt.",
   unidays: "UNiDAYS studentrabatter.\nGratis for studenter.\nLogg inn med UNiDAYS-konto for å aktivere.",
-  gratisbursdag: "Bursdagsgaver og bursdagsrabatter fra gratisbursdag.no.\nKan kreve kundeklubb, app eller registrert fødselsdato.\nSe vilkår, gyldighet og bekreftelsesstatus for hvert tilbud.",
+  gratisbursdag: "Bursdagsgaver og bursdagsrabatter fra gratisbursdag.no.\nKan kreve kundeklubb, app eller registrert fødselsdato.\nSe vilkår, gyldighet og når gratisbursdag.no sist kontrollerte hvert tilbud.",
   gratis: "Gratisvarer, bursdagsgaver og prøveperioder fra Gratis.no.\nSe vilkår for porto, medlemskap, oppsigelse og videre betaling.\nOppføringer fra kilden er ikke kontrollert av Cashback Norge.",
   sparelosen: "Prøvekjøp og introduksjonstilbud fra Sparelosen.\nPrisen er det kunden betaler, ikke cashback. Se varighet, ordinær pris og operatørens vilkår.",
   gjerrigknark: "Gratisvarer, velkomstgaver og prøveperioder fra Gjerrigknark.com.\nPorto, kjøpskrav og videre abonnement kan tilkomme. Se vilkårene for hvert tilbud.",
