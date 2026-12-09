@@ -75,6 +75,15 @@ test("an «opptil» qualifier attached to the percentage is kept", () => {
   assert.equal(calculateCashback(offer, 1000), "");
 });
 
+test("kroner amounts with a thousands separator rank by their full value", () => {
+  const rank = (reward: string) => getMaxRewardPercent({ provider: "nettbonus", reward });
+  assert.equal(rank("1 000 kr"), 1);
+  assert.equal(rank("1 000 kr"), 1);
+  assert.equal(rank("1 000-2 500 kr"), 2.5);
+  assert.ok(rank("1 000 kr") > rank("500 kr"));
+  assert.ok(rank("1 000 kr") > rank("0 kr totalsum"));
+});
+
 test("explicit student and monthly prices are totals; hourly rates and ordinary prices are not", () => {
   assert.equal(extractExplicitTotalPriceReward("Kiropraktor første gang: Normalpris: 680,- Studentpris: 580,-"), "580 kr totalsum");
   assert.equal(extractExplicitTotalPriceReward("Studentpris kr. 295,-"), "295 kr totalsum");

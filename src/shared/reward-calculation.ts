@@ -226,14 +226,15 @@ export function getMaxRewardPercent(offer: RewardOffer): number {
     return points / EB_PER_TRUMF_KR;
   }
 
-  const krRangeMatch = reward.match(/^([\d.,]+)-([\d.,]+)\s*kr/i);
+  // Amounts may use a space as thousands separator ("1 000 kr").
+  const krRangeMatch = reward.match(/^(\d[\d\s]*(?:[,.]\d+)?)\s*[-–]\s*(\d[\d\s]*(?:[,.]\d+)?)\s*kr/i);
   if (krRangeMatch !== null) {
-    return Number.parseFloat((krRangeMatch[2] ?? "0").replace(",", ".")) / 1000;
+    return parseRewardNumber(krRangeMatch[2] ?? "") / 1000;
   }
 
-  const krSingleMatch = reward.match(/([\d.,]+)\s*kr/i);
+  const krSingleMatch = reward.match(/(\d[\d\s]*(?:[,.]\d+)?)\s*kr/i);
   if (krSingleMatch !== null) {
-    return Number.parseFloat((krSingleMatch[1] ?? "0").replace(",", ".")) / 1000;
+    return parseRewardNumber(krSingleMatch[1] ?? "") / 1000;
   }
 
   const fixedReward = readFixedRewardMax(reward);
