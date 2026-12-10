@@ -121,4 +121,16 @@ jobs:
           path: _site
           retention-days: 1
 
-      - uses: actions/deploy-pages@v4
+      # The artifact listing behind deploy-pages is eventually consistent and
+      # can report "Found 0 artifact(s)" right after a successful upload.
+      # Retry once instead of failing a run whose crawl and commit succeeded.
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before retrying Pages deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+
+      - if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
