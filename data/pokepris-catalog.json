@@ -1,4 +1,4 @@
-{"version":1,"generatedAt":"2026-12-09T19:42:11.314Z","source":"https://www.pokepris.no","products":[
+{"version":1,"generatedAt":"2026-12-10T11:59:47.646Z","source":"https://www.pokepris.no","products":[
 {"id":3311,"canonicalId":"en_upc_mega_charizard_x","name":"Mega Charizard X ex Ultra Premium Collection","category":"ultra_premium","language":"en"},
 {"id":3313,"canonicalId":"jp_inferno_x_booster_pack","name":"Inferno X Booster Pack [JP]","category":"booster_pack","language":"jp"},
 {"id":3314,"canonicalId":"en_phantasmal_flames_booster_pack","name":"Phantasmal Flames Booster Pack","category":"booster_pack","setName":"Phantasmal Flames","language":"en"},
@@ -1153,7 +1153,6 @@
 {"id":27209,"canonicalId":"en_character_red_collection_box","name":"Red&Green Game Music Collection","category":"collection","language":"en"},
 {"id":27534,"canonicalId":"jp_tag_team_all_stars_booster_box","name":"Tag Team All Stars Booster Box [JP]","category":"booster_box","language":"jp"},
 {"id":27538,"canonicalId":"jp_double_blaze_booster_box","name":"Double Blaze Booster Box [JP]","category":"booster_box","language":"jp"},
-{"id":27856,"canonicalId":"en_crown_zenith_pin_collection","name":"Crown Zenith Pin Collection","category":"collection","setName":"Crown Zenith","language":"en"},
 {"id":27874,"canonicalId":"en_shrouded_fable_ex_collection_kingdra","name":"Shrouded Fable EX Collection (Kingdra)","category":"collection","setName":"Shrouded Fable","language":"en"},
 {"id":27876,"canonicalId":"en_crown_zenith_collection_box_pikachu","name":"Crown Zenith Collection Box (Pikachu)","category":"collection","setName":"Crown Zenith","language":"en"},
 {"id":28033,"canonicalId":"en_upc_unique_night_ultra","name":"Ultra Premium Collection","category":"premium_collection","language":"en"},
@@ -4698,6 +4697,7 @@
 "nordictcg.no/products/151-japansk-booster-pakke":8212,
 "nordictcg.no/products/151-jpn-booster-box":4463,
 "nordictcg.no/products/151-mini-tin":3451,
+"nordictcg.no/products/151-mini-tin-display":8182,
 "nordictcg.no/products/151-poster-collection-box":5553,
 "nordictcg.no/products/30th-anniversary-booster-bundle":12994,
 "nordictcg.no/products/30th-anniversary-elite-trainer-box":12985,
@@ -4709,7 +4709,7 @@
 "nordictcg.no/products/battle-styles-booster-pakke":3829,
 "nordictcg.no/products/brilliant-stars-booster-box":4453,
 "nordictcg.no/products/chilling-reign-booster-pakke":3654,
-"nordictcg.no/products/crown-zenith-3pk-pin-collection":27856,
+"nordictcg.no/products/crown-zenith-3pk-pin-collection":3415,
 "nordictcg.no/products/crown-zenith-pikachu-collection-box":27876,
 "nordictcg.no/products/darkness-ablaze-booster-pakke":5108,
 "nordictcg.no/products/darkness-ablaze-elite-trainer-box":4345,
@@ -5174,6 +5174,7 @@
 "packsofnorway.no/products/pokemon-sword-shield-vivid-voltage-booster-pakke-tilfeldig-pack-art":3349,
 "packsofnorway.no/products/pokemon-sword-shield-vmax-climax-s8b-booster-pack":13808,
 "packsofnorway.no/products/pokemon-sword-shield-vstar-universe-s12a-booster-pack":7052,
+"packsofnorway.no/products/pokemon-unlimited-neo-genesis-booster-pack-2000":10192,
 "packsofnorway.no/products/pokemon-xy-breakpoint-checklane-blister-pack":14448,
 "packsofnorway.no/products/pokemon-xy-evolutions-booster-pack":4389,
 "packsofnorway.no/products/pokemon-xy-fates-collide-booster-pakke":4359,
