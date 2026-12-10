@@ -1,4 +1,4 @@
-{"version":1,"generatedAt":"2026-12-10T11:59:47.646Z","source":"https://www.pokepris.no","products":[
+{"version":1,"generatedAt":"2026-12-10T21:38:33.449Z","source":"https://www.pokepris.no","products":[
 {"id":3311,"canonicalId":"en_upc_mega_charizard_x","name":"Mega Charizard X ex Ultra Premium Collection","category":"ultra_premium","language":"en"},
 {"id":3313,"canonicalId":"jp_inferno_x_booster_pack","name":"Inferno X Booster Pack [JP]","category":"booster_pack","language":"jp"},
 {"id":3314,"canonicalId":"en_phantasmal_flames_booster_pack","name":"Phantasmal Flames Booster Pack","category":"booster_pack","setName":"Phantasmal Flames","language":"en"},
@@ -4011,7 +4011,7 @@
 "lootlagoon.no/products/pokemon-japansk-start-deck-100-battle-collection":4579,
 "lootlagoon.no/products/pokemon-mega-brave-japansk-display-booster-box":3425,
 "lootlagoon.no/products/pokemon-mega-dream-ex-japansk-booster-box":3329,
-"lootlagoon.no/products/pokemon-mega-dream-ex-japansk-booster-pakke":3326,
+"lootlagoon.no/products/pokemon-mega-dream-ex-japansk-booster-box-2":3326,
 "lootlagoon.no/products/pokemon-mega-symphonia-japansk-display-booster-box":3450,
 "lootlagoon.no/products/pokemon-ninja-spinner-japansk-boosterpakke":10684,
 "lootlagoon.no/products/pokemon-ninja-spinner-japansk-display-booster-box":10673,
@@ -7459,6 +7459,7 @@
 "ringo.no/produkt/pokemon-tcg-mega-evolution-booster":3494,
 "ringo.no/produkt/pokemon-tcg-mega-evolution-elite-trainer-box":3496,
 "ringo.no/produkt/pokemon-tcg-mega-heroes-mini-tin":3420,
+"ringo.no/produkt/pokemon-tcg-scarlet-violet-destined-rivals-elite-trainer-box":3544,
 "ringo.no/produkt/pokemon-tcg-scarlet-violet-journey-together-1p-blister":3508,
 "ringo.no/produkt/pokemon-tcg-scarlet-violet-prismatic-evolutions-premium-figure-collection":5360,
 "ringo.no/produkt/pokemon-tcg-team-rocket-tin":3498,
