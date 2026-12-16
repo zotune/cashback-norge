@@ -1,4 +1,4 @@
-{"version":1,"generatedAt":"2026-12-16T01:45:14.863Z","source":"https://www.pokepris.no","products":[
+{"version":1,"generatedAt":"2026-12-16T16:30:03.014Z","source":"https://www.pokepris.no","products":[
 {"id":3311,"canonicalId":"en_upc_mega_charizard_x","name":"Mega Charizard X ex Ultra Premium Collection","category":"ultra_premium","language":"en"},
 {"id":3313,"canonicalId":"jp_inferno_x_booster_pack","name":"Inferno X Booster Pack [JP]","category":"booster_pack","language":"jp"},
 {"id":3314,"canonicalId":"en_phantasmal_flames_booster_pack","name":"Phantasmal Flames Booster Pack","category":"booster_pack","setName":"Phantasmal Flames","language":"en"},
@@ -5269,6 +5269,9 @@
 "pbcards.no/products/pokemon-tcg-mega-evolution-chaos-rising-me4-booster-pack-english":6377,
 "pbcards.no/products/pokemon-tcg-mega-evolution-chaos-rising-me4-checklane-blister-english":11664,
 "pbcards.no/products/pokemon-tcg-mega-evolution-chaos-rising-me4-elite-trainer-box-english":6373,
+"pbcards.no/products/pokemon-tcg-mega-evolution-delta-reign-me6-booster-bundle-english":22034,
+"pbcards.no/products/pokemon-tcg-mega-evolution-delta-reign-me6-elite-trainer-box-english":22033,
+"pbcards.no/products/pokemon-tcg-mega-evolution-delta-reign-me6-half-booster-box-english":26976,
 "pbcards.no/products/pokemon-tcg-mega-evolution-inferno-x-m2-booster-box-japanese":4865,
 "pbcards.no/products/pokemon-tcg-mega-evolution-inferno-x-m2-booster-pack-japanese":4859,
 "pbcards.no/products/pokemon-tcg-mega-evolution-nihil-zero-munikis-zero-m3-booster-box-japanese":5269,
@@ -6285,7 +6288,6 @@
 "pokestore.no/products/pokemon-darkness-ablaze-elite-trainer-box":4345,
 "pokestore.no/products/pokemon-darkness-ablaze-sleeved-booster":5166,
 "pokestore.no/products/pokemon-darkrai-vstar-premium-collection":8426,
-"pokestore.no/products/pokemon-day-2026-collection-b-vare":5353,
 "pokestore.no/products/pokemon-deck-crafters-collection-meowth-ex":26474,
 "pokestore.no/products/pokemon-delta-reign-3pk-blister-seel":22037,
 "pokestore.no/products/pokemon-delta-reign-booster-box":22032,
