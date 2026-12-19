@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Fiktiv nettbutikk og testkode DEMO15. 15 % av 800 kr er 120 kr, total 680 kr. Kassen er et illustrert eksempel.",
+    "feature": "Bygget nettleserutvidelse, src/extension/content.ts, Rabattkoder og kopieringsknappen. Lokale demodata i shared/jul/skjermbilder.mjs."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Har du husket rabattkoden til julegavene?"
+    },
+    {
+      "id": "first",
+      "line": "Se etter Cashback Norge i nettbutikken på {PC.|pe se.}"
+    },
+    {
+      "id": "second",
+      "line": "Åpne Rabattkoder i utvidelsen."
+    },
+    {
+      "id": "turn",
+      "line": "Trykk på kopieringsikonet ved siden av koden."
+    },
+    {
+      "id": "answer",
+      "line": "Lim den inn i kassen, og bruk koden."
+    },
+    {
+      "id": "tip",
+      "line": "Her går prisen fra {800|åtte hundre} til {680 kr.|seks hundre og åtti kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Sjekk at rabatten er trukket fra før du betaler."
+    }
+  ]
+}

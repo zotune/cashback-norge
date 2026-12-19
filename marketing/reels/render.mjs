@@ -2,7 +2,7 @@
 // Expects build/<name>/timeline.json + voice.wav (run tts.py first).
 import { chromium } from "playwright";
 import { spawn, execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -26,7 +26,7 @@ page.on("pageerror", (e) => console.error("[page error]", e.message));
 page.on("console", (m) => { if (m.type() === "error") console.error("[console]", m.text()); });
 await page.addInitScript((tl) => { window.TIMELINE = tl; }, timeline);
 await page.goto(pathToFileURL(resolve(videoDir, "index.html")).href);
-const { duration, sfx } = await page.evaluate(() => window.__init());
+const { duration, sfx, score } = await page.evaluate(() => window.__init());
 
 if (stills) {
   for (const t of stills.split(",").map(Number)) {
@@ -39,8 +39,10 @@ if (stills) {
   process.exit(0);
 }
 
-writeFileSync(resolve(buildDir, "sfx.json"), JSON.stringify({ duration, sfx }));
-execFileSync(resolve(ROOT, ".venv/bin/python"), [resolve(ROOT, "sfx.py"), resolve(buildDir, "sfx.json"), resolve(buildDir, "sfx.wav"), resolve(buildDir, "music.wav")], { stdio: "inherit" });
+writeFileSync(resolve(buildDir, "sfx.json"), JSON.stringify({ duration, sfx, score }));
+const python = [".venv/Scripts/python.exe", ".venv/bin/python.exe", ".venv/bin/python"]
+  .map(path => resolve(ROOT, path)).find(existsSync) ?? "python";
+execFileSync(python, [resolve(ROOT, "sfx.py"), resolve(buildDir, "sfx.json"), resolve(buildDir, "sfx.wav"), resolve(buildDir, "music.wav")], { stdio: "inherit" });
 
 const frames = Math.ceil(duration * fps);
 const silent = resolve(buildDir, "video.mp4");
@@ -68,8 +70,10 @@ const mux = (withMusic, out) => {
   let filter;
   if (withMusic) {
     inputs.push("-i", resolve(buildDir, "music.wav"));
+    // Keep the final piano notes audible after the narrator stops.
+    const voiceTail = score === "kveldstur" || score?.startsWith("jul-") ? `apad=whole_dur=${duration.toFixed(3)}` : "volume=1.0";
     filter = [
-      "[1:a]aformat=sample_rates=48000:channel_layouts=mono,volume=1.0,asplit=2[v][vk]",
+      `[1:a]aformat=sample_rates=48000:channel_layouts=mono,${voiceTail},asplit=2[v][vk]`,
       "[3:a]volume=0.55[m]",
       "[m][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md]",
       "[2:a]volume=0.8[s]",

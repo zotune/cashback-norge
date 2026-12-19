@@ -154,16 +154,26 @@ def write(path, x):
 def main(spec_path, sfx_out, music_out):
     spec = json.loads(open(spec_path, encoding="utf-8").read())
     dur = spec["duration"]
+    sounds, bed = SOUNDS, music
+    if spec.get("score") == "kveldstur":
+        from shared.kveldstur.score import snow_step, winter_music
+        sounds = {**SOUNDS, "step": snow_step}
+        bed = winter_music
+    if spec.get("score", "").startswith("jul-"):
+        from shared.kveldstur.score import snow_step
+        from shared.jul.music import carol
+        sounds = {**SOUNDS, "step": snow_step}
+        bed = lambda seconds: carol(seconds, int(spec["score"][4:]))
     track = np.zeros(int(dur * SR) + 2 * SR)
     cache = {}
     for ev in spec["sfx"]:
         if ev["name"] not in cache:
-            cache[ev["name"]] = SOUNDS[ev["name"]]()
+            cache[ev["name"]] = sounds[ev["name"]]()
         s = cache[ev["name"]] * ev.get("gain", 1)
         i0 = int(ev["t"] * SR)
         track[i0: i0 + len(s)] += s[: len(track) - i0]
     write(sfx_out, track[: int(dur * SR)])
-    write(music_out, music(dur))
+    write(music_out, bed(dur))
 
 
 if __name__ == "__main__":

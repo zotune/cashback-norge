@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Fiktive priser i samme butikk. 2 kg × 24 kr = 48 kr. 2 kg × 15 kr = 30 kr. 18 kr forskjell.",
+    "feature": "site/dagligvarer/index.html og site/offer-list.js · «Fra» ved kommende tilbud og sluttdato."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Klementiner til {15 kr|femten kroner} kiloen? Se på datoen!"
+    },
+    {
+      "id": "first",
+      "line": "På søndag koster de {24 kr|tjuefire kroner} kiloen."
+    },
+    {
+      "id": "second",
+      "line": "Tilbudet starter først på mandag."
+    },
+    {
+      "id": "turn",
+      "line": "To kilo koster {48 kr|førtiåtte kroner} på søndag. På mandag koster de {30.|tretti.}"
+    },
+    {
+      "id": "answer",
+      "line": "Venter du én dag, sparer du {18 kr.|atten kroner.}"
+    },
+    {
+      "id": "tip",
+      "line": "Søk etter klementiner under Dagligvarer på {cashbacknorge.no.|cashback Norge punktum no.}"
+    },
+    {
+      "id": "end",
+      "line": "Sjekk når tilbudet starter og hvor lenge det varer."
+    }
+  ]
+}

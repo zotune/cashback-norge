@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Én voksen, samme strekning og dato, én vei med én innsjekket koffert. 899 + 299 = 1198. 1198 − 1099 = 99.",
+    "feature": "src/extension/content.ts · flyfiltre og detaljer for bagasje"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Skal alle julegavene få plass i håndbagasjen?"
+    },
+    {
+      "id": "first",
+      "line": "Flybilletten koster {899 kr.|åtte hundre og nittini kroner.}"
+    },
+    {
+      "id": "second",
+      "line": "Men kofferten koster {299 kr|to hundre og nittini kroner} ekstra."
+    },
+    {
+      "id": "turn",
+      "line": "Da blir det {1 198 kr.|tusen ett hundre og nittiåtte kroner.}"
+    },
+    {
+      "id": "answer",
+      "line": "En annen avgang koster {1 099 kr|tusen og nittini kroner} med koffert. Det er {99 kr|nittini kroner} mindre!"
+    },
+    {
+      "id": "tip",
+      "line": "Velg bagasje i flysøket. Sjekk hva som er med i prisen i {Prismatch.|prismatch.}"
+    },
+    {
+      "id": "end",
+      "line": "Du finner utvidelsen på {cashbacknorge.no.|cashback Norge punktum no.}"
+    }
+  ]
+}

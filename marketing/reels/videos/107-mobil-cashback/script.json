@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Fiktiv butikk og to demoalternativer for hele kjøpet. 8 % av 1 000 kr er 80 kr. 8 % av 1 500 kr er 120 kr. Fast beløp på 100 kr i begge tilfeller.",
+    "feature": "Mobilvisningen i site/index.html og site/shared-data.js, søkeresultat og Sum. Lokale demodata i shared/jul/skjermbilder.mjs."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hva er best? {8 %|Åtte prosent} eller {100 kr|hundre kroner} tilbake?"
+    },
+    {
+      "id": "first",
+      "line": "Søk opp butikken hos Cashback Norge på mobilen."
+    },
+    {
+      "id": "second",
+      "line": "Trykk på Sum, og skriv {1 000.|tusen.}"
+    },
+    {
+      "id": "turn",
+      "line": "Da er {8 %|åtte prosent} verdt {80 kr.|åtti kroner.} Hundrelappen vinner!"
+    },
+    {
+      "id": "answer",
+      "line": "Men hva om gavene koster {1 500 kr?|femten hundre kroner?}"
+    },
+    {
+      "id": "tip",
+      "line": "Nå gir {8 %|åtte prosent} hele {120 kr.|hundre og tjue kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Prøv med din egen sum, og sjekk vilkårene før du velger."
+    }
+  ]
+}

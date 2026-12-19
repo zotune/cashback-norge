@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Fiktive varepriser for identiske ski med fri frakt. Mulig bonus ved godkjent kjøp hvis 10 % gjelder hele beløpet. 1000 − 100 = 900. 900 − 869 = 31.",
+    "feature": "site/index.html · butikkfordeler og cashback. Bonus regnes separat fra prismatch."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Er skiene billigst med ti prosent tilbake?"
+    },
+    {
+      "id": "first",
+      "line": "I den ene butikken betaler du {1 000 kr.|tusen kroner.}"
+    },
+    {
+      "id": "second",
+      "line": "Får du {10 %|ti prosent} tilbake på hele beløpet, er det {100 kr.|hundre kroner.}"
+    },
+    {
+      "id": "turn",
+      "line": "Da koster skiene deg {900 kr|ni hundre kroner} etter bonus."
+    },
+    {
+      "id": "answer",
+      "line": "Men den andre butikken tar {869 kr|åtte hundre og sekstini kroner} for akkurat de samme skiene."
+    },
+    {
+      "id": "tip",
+      "line": "Det er {31 kr|trettien kroner} billigere, selv uten cashback!"
+    },
+    {
+      "id": "end",
+      "line": "Sammenlign priser og sjekk bonusvilkårene på {cashbacknorge.no.|cashback Norge punktum no.}"
+    }
+  ]
+}

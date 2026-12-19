@@ -1,5 +1,11 @@
 # Reels for cashbacknorge.no
 
+**[Julefilmene 97–109](shared/jul/README.md)** bruker originalansiktet fra avataren og tretten musikkarrangementer. I episode 102–106 kjører quokkaen slede, sjekker inn på fjellhotell, tar julevasken, handler klementiner og står på ski. Episode 107–109 viser Sum på mobil og Rabattkoder og Prismatch i utvidelsen på PC. Prisene og rabattene i filmene er regneeksempler.
+
+**[Kveldstur · ny animasjonsmal](shared/kveldstur/README.md)** starter med [96 · Blåbær](videos/96-blaabaer/). Quokkaen handler i en vintergate og velger mellom to kurvstørrelser. Prisene er et regneeksempel. Malen har en egen tegnet figur, sceneskift styrt av stemmen og et nytt lydspor.
+
+## Video 1–95
+
 95 vertikale videoer (1080×1920, 30 fps, ca. 15–33 s) med norsk voiceover, karaoke-tekst og **ekte skjermbilder** fra cashbacknorge.no, userscriptet/utvidelsen og offentlige tilbudssider. Video 1–15 er hentet 6.–7. okt. 2026, video 16–20 19. okt. 2026, video 21–25 21. okt. 2026, video 26–30 23. okt. 2026, video 31–36 24. okt. 2026, video 37–39 25. okt. 2026 video 40–44 31. okt. 2026 video 45–54 2. nov. 2026 video 55–58 4. nov. 2026 video 59–62 8. nov. 2026 video 63–67 10. nov. 2026 video 68–88 13. nov. 2026, video 89–93 14. nov. 2026 video 94 4. des. 2026 og video 95 9. des. 2026.
 
 | Fil | Tema | Krok (første sekund) |

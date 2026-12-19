@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Samme nye modell i grønt. Butikk A 799 + 79 = 878. Butikk B 849 + 0 = 849. 29 kr i forskjell med frakt.",
+    "feature": "src/extension/content.ts · Prismatch og butikktilbud, src/shared/klarna-price-match.ts"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Disse hodetelefonene står øverst på ønskelista."
+    },
+    {
+      "id": "first",
+      "line": "Den ene butikken tar {799 kr.|sju hundre og nittini kroner.}"
+    },
+    {
+      "id": "second",
+      "line": "Den andre tar {849 kr,|åtte hundre og førtini kroner,} med fri frakt."
+    },
+    {
+      "id": "turn",
+      "line": "Men den første tar {79 kr|syttini kroner} i frakt. Da blir det {878 kr.|åtte hundre og syttiåtte kroner.}"
+    },
+    {
+      "id": "answer",
+      "line": "Samme modell, samme farge. Den andre butikken er {29 kr|tjueni kroner} billigere!"
+    },
+    {
+      "id": "tip",
+      "line": "Åpne en produktside og se etter Prismatch i utvidelsen. Sjekk frakten før du bestiller."
+    },
+    {
+      "id": "end",
+      "line": "Hent utvidelsen på {cashbacknorge.no.|cashback Norge punktum no.}"
+    }
+  ]
+}

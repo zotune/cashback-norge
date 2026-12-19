@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Én voksen, én vei Oslo–Bergen uten innsjekket bagasje. Ulike avganger 27. og 28. desember. 1490 − 990 = 500.",
+    "feature": "src/shared/flight-search.ts og src/extension/content.ts · dateFlex og PanFlights"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Kan du vente én dag med å fly hjem i romjula?"
+    },
+    {
+      "id": "first",
+      "line": "Den {27. desember|tjuesjuende desember} koster turen {1 490 kr.|tusen fire hundre og nitti kroner.}"
+    },
+    {
+      "id": "second",
+      "line": "Dagen etter? {990 kr.|Ni hundre og nitti kroner.}"
+    },
+    {
+      "id": "turn",
+      "line": "Det er {500 kr|fem hundre kroner} i forskjell. Og én ekstra dag hos bestemor!"
+    },
+    {
+      "id": "answer",
+      "line": "Velg fleksible datoer på {PanFlights.|Pann flaits.}"
+    },
+    {
+      "id": "tip",
+      "line": "Trykk på info i Prismatch for å se hvilke datoer som ga treff."
+    },
+    {
+      "id": "end",
+      "line": "Du finner utvidelsen på {cashbacknorge.no.|cashback Norge punktum no.}"
+    }
+  ]
+}

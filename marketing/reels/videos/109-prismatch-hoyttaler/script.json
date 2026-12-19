@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Fiktivt produkt Nordlys S2, to butikker med samme modell. 1 199 kr med fri frakt mot 949 + 50 = 999 kr, altså 200 kr mindre.",
+    "feature": "Bygget nettleserutvidelse, src/extension/content.ts, Prismatch og kildens infoboks. Lokale demodata i shared/jul/skjermbilder.mjs."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Samme høyttaler. {200 kr|To hundre kroner} billigere?"
+    },
+    {
+      "id": "first",
+      "line": "Her koster julegaven {1 199 kr|elleve hundre og nittini kroner} med fri frakt."
+    },
+    {
+      "id": "second",
+      "line": "Åpne Prismatch i utvidelsen fra Cashback Norge."
+    },
+    {
+      "id": "turn",
+      "line": "Hold musepekeren over prisen."
+    },
+    {
+      "id": "answer",
+      "line": "En annen butikk tar {949 kr,|ni hundre og førtini kroner,} pluss {50|femti} i frakt."
+    },
+    {
+      "id": "tip",
+      "line": "Da blir det {999 kr.|ni hundre og nittini kroner.} Du sparer {200!|to hundre!}"
+    },
+    {
+      "id": "end",
+      "line": "Sjekk at det er samme modell, og sammenlign pris med frakt."
+    }
+  ]
+}

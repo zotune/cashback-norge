@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Varepriser før frakt i et fiktivt eksempel. 1000 − 40 % = 600. Tidligere registrert 499. 600 − 499 = 101.",
+    "feature": "site/tilbud/index.html og site/offer-list.js · Mot lavpris og Laveste nå"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Et elektrisk tog til jul, med {40 %|førti prosent} rabatt!"
+    },
+    {
+      "id": "first",
+      "line": "Før {1 000 kr.|tusen kroner.} Nå {600.|seks hundre.}"
+    },
+    {
+      "id": "second",
+      "line": "Men se her! Det samme toget kostet {499 kr|fire hundre og nittini kroner} i november."
+    },
+    {
+      "id": "turn",
+      "line": "Det er {101 kr|hundre og én kroner} mindre enn dagens tilbud."
+    },
+    {
+      "id": "answer",
+      "line": "På {cashbacknorge.no|cashback Norge punktum no} finner du prishistorikk under Tilbud."
+    },
+    {
+      "id": "tip",
+      "line": "Se etter merket Laveste nå. Sjekk hvilken periode det gjelder."
+    },
+    {
+      "id": "end",
+      "line": "Husk å sjekke frakten også!"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Fiktiv butikk. Frakt 69 kr under 500 kr, ellers 0 kr for denne leveringen. 479 + 69 = 548. 479 + 29 = 508. Forskjell 40 kr.",
+    "feature": "Kunden kontrollerer vilkårene og totalpris i kassen. Ingen automatisk beregning av fraktgrense påstås."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Kan en sjokolade gjøre julegaven billigere?"
+    },
+    {
+      "id": "first",
+      "line": "Gaven koster {479 kr.|fire hundre og syttini kroner.}"
+    },
+    {
+      "id": "second",
+      "line": "Med {69 kr|sekstini kroner} i frakt blir det {548 kr.|fem hundre og førtiåtte kroner.}"
+    },
+    {
+      "id": "turn",
+      "line": "Men butikken har fri frakt fra {500 kr.|fem hundre kroner.}"
+    },
+    {
+      "id": "answer",
+      "line": "Legg til sjokoladen til {29 kr,|tjueni kroner,} så betaler du {508 kr.|fem hundre og åtte kroner.}"
+    },
+    {
+      "id": "tip",
+      "line": "Det er {40 kr|førti kroner} mindre. Og du får sjokolade!"
+    },
+    {
+      "id": "end",
+      "line": "Sjekk fraktgrensa og sammenlign totalen før du bestiller."
+    }
+  ]
+}

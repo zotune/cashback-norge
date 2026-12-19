@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "Illustrert eksempel, ingen påståtte produktanmeldelser eller kundesitater.",
+    "feature": "src/extension/content.ts · Anmeldelser og Kopier til AI. Brukeren limer selv inn i assistenten."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hvem tar alle pepperkakesmulene?"
+    },
+    {
+      "id": "first",
+      "line": "En robotstøvsuger står på ønskelista."
+    },
+    {
+      "id": "second",
+      "line": "Men kommer den over dørstokken?"
+    },
+    {
+      "id": "turn",
+      "line": "Se etter Anmeldelser i utvidelsen fra Cashback Norge."
+    },
+    {
+      "id": "answer",
+      "line": "Trykk på {Kopier til AI,|kopier til a i,} og lim inn i assistenten din."
+    },
+    {
+      "id": "tip",
+      "line": "Spør hva kjøperne sier om høye terskler."
+    },
+    {
+      "id": "end",
+      "line": "Sjekk kildene før du velger. God julevask!"
+    }
+  ]
+}

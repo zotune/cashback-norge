@@ -1,0 +1,22 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+3%",
+  "leadIn": 0.2,
+  "maxPause": 0.32,
+  "gap": 0.26,
+  "tail": 1.25,
+  "sources": {
+    "example": "Fiktive priser. 125 g til 29 kr og 250 g til 49 kr gir 232 og 196 kr/kg. To små koster 58 kr for samme mengde som én stor.",
+    "site": "https://cashbacknorge.no/dagligvarer/",
+    "feature": "site/dagligvarer/index.html og site/offer-list.js • Lavest kilo-/literpris"
+  },
+  "segments": [
+    { "id": "walk", "line": "Blåbær til {29|tjueni} eller *{49 kr?|førtini kroner?}*", "gap": 0.38 },
+    { "id": "choose", "line": "Hvilken kurv ville du valgt?", "gap": 0.52 },
+    { "id": "size", "line": "Den store har *dobbelt* så mye bær." },
+    { "id": "pair", "line": "Skal du ha like mye i to små, blir det *{58 kr.|femtiåtte kroner.}*" },
+    { "id": "save", "line": "Da sparer du *{9 kr|ni kroner}* på den store!" },
+    { "id": "wink", "line": "Hvis du spiser opp alt, da.", "gap": 0.48 },
+    { "id": "end", "line": "På {cashbacknorge.no|cashback Norge punktum no} kan du sortere ukas mattilbud etter *kilopris.*" }
+  ]
+}

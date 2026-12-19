@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+4%",
+  "leadIn": 0.2,
+  "gap": 0.25,
+  "tail": 1.25,
+  "sources": {
+    "example": "To alternative rabatter på hele kjøpesummen, ingen minstekjøp. 20 % av 600 = 120. 20 % av 1000 = 200.",
+    "feature": "site/index.html · Sum og Rabattkoder, src/shared/reward-calculation.ts"
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Du har to rabattkoder, men kan bare bruke én."
+    },
+    {
+      "id": "first",
+      "line": "Ville du valgt {20 %|tjue prosent} eller {150 kr|hundre og femti kroner} i rabatt?"
+    },
+    {
+      "id": "second",
+      "line": "Koster julegavene {600 kr,|seks hundre kroner,} gir prosentkoden {120 kr|hundre og tjue kroner} i rabatt."
+    },
+    {
+      "id": "turn",
+      "line": "Da vinner koden på {150 kr.|hundre og femti kroner.}"
+    },
+    {
+      "id": "answer",
+      "line": "Handler du for en tusenlapp, gir {20 %|tjue prosent} hele {200 kr|to hundre kroner} i rabatt!"
+    },
+    {
+      "id": "tip",
+      "line": "Prøv Sum-feltet på {cashbacknorge.no,|cashback Norge punktum no,} og sammenlign rabattene i kroner."
+    },
+    {
+      "id": "end",
+      "line": "Sjekk at koden gjelder gavene dine."
+    }
+  ]
+}
