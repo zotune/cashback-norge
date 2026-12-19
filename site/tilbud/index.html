@@ -58,8 +58,8 @@
 <div class="fixed-footer">
   <div class="tip-line"></div>
 </div>
-<script src="/shared-data.js?v=9"></script>
-<script src="/offer-list.js?v=9"></script>
+<script src="/shared-data.js?v=10"></script>
+<script src="/offer-list.js?v=10"></script>
 <script>
 // Only our daily snapshot is read here. Product/source links open on explicit click.
 const { getPrisjaktDealGroup, PRISJAKT_DEAL_GROUPS, PROVIDER_NAMES, formatKr, fillExtraCashbackPanel } = window.SHARED;
@@ -130,7 +130,7 @@ async function start() {
   savingLabel: "Prisfall",
   searchPlaceholder: "Søk etter vare, merke eller butikk...",
   features: { category: true, validity: true, history: true, sources: true },
-  extraCashback: (panel) => fillExtraCashbackPanel(panel, window.CashbackTooltips.attach),
+  extraCashback: (panel, benefits) => fillExtraCashbackPanel(panel, window.CashbackTooltips.attach, benefits),
   toplists: [{ sort: "relevance", label: "Topplisten" }, { sort: "saving", label: "Størst prisfall" }, { sort: "votes", label: "Brukernes favoritter" }],
   groupOrder: PRISJAKT_DEAL_GROUPS,
   read,

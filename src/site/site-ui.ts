@@ -3,8 +3,8 @@
 // Styles live in site/site.css; the pages own their layout.
 import { INSTABANK_AD, PROVIDER_COLORS, PREMIUM_CARDS, type BonusCard } from "../shared/provider-data";
 import { isCashbackOffer, isRecord, type CashbackOffer } from "../shared/cashback";
-import { getCardBenefitOffers, getFreeCards, watchCardBenefitDate } from "../shared/card-benefits";
-import { getSupportAdvertisementDetail, getSupportAdvertisementText, getSupportAdvertisementTooltipParts, selectSupportAdvertisement, type SupportAdvertisement } from "../shared/support-advertisements";
+import { getCardBenefitOffers, getFreeCards, getInstabankMonth, watchCardBenefitDate } from "../shared/card-benefits";
+import { getSupportAdvertisementText, getSupportAdvertisementTooltipParts, selectSupportAdvertisement, type SupportAdvertisement } from "../shared/support-advertisements";
 import { formatTooltipHtml } from "../shared/tooltip-content";
 import { getBrandChipCss, getBrandButtonCss } from "../shared/theme";
 import { createCountBadge } from "../shared/ui";
@@ -53,19 +53,23 @@ export function renderSupportFooter(line: HTMLElement, pick: SupportAdvertisemen
 export type SupportInvite = { id: string; name: string; url: string; title: string; description: string; action: string; finePrint?: string };
 
 /** The Instabank card for this draw, or undefined when the draw picked another ad. */
-export function getInstabankInvite(draw: number): SupportInvite | undefined {
-  if (selectSupportAdvertisement(draw) !== INSTABANK_AD) return undefined;
+export function getInstabankInvite(draw: number, benefits: CashbackOffer[], now = new Date()): SupportInvite | undefined {
+  if (selectSupportAdvertisement(draw, now) !== INSTABANK_AD) return undefined;
+  const month = getInstabankMonth(benefits, now);
   return {
     id: "instabank", name: "Instabank", url: INSTABANK_AD.url,
-    title: getSupportAdvertisementDetail(INSTABANK_AD).replace(/^Instabank: /, "").replace(/^./, (c) => c.toUpperCase()),
-    description: "Pluss fast 5 % rabatt på kollektivtransport og elbillading.",
+    title: INSTABANK_AD.text,
+    description: month
+      ? `${month}. Sjekk bransjekode og rabattgrenser. Ingen rentefri periode.`
+      : "Se gjeldende rabatter og vilkår hos Instabank. Ingen rentefri periode.",
     finePrint: INSTABANK_AD.example,
-    action: "Få Instabank kredittkort",
+    action: "Se vilkårene hos Instabank",
   };
 }
 
 /** Fill the ad card (markup in the page) and show it. */
 export function renderSupportInvite(card: HTMLElement, invite: SupportInvite, onDismiss?: () => void): void {
+  if (card.dataset.dismissed) return;
   card.dataset.invite = invite.id;
   card.querySelector<HTMLElement>("[data-invite-provider]")!.textContent = invite.name;
   card.querySelector<HTMLElement>("[data-invite-title]")!.textContent = invite.title;
@@ -79,10 +83,11 @@ export function renderSupportInvite(card: HTMLElement, invite: SupportInvite, on
   action.dataset.goatcounterClick = `${invite.id}-invite-card`;
   action.dataset.goatcounterTitle = `${invite.name}: annonse`;
   card.hidden = false;
-  card.querySelector<HTMLButtonElement>(".invite-card-dismiss")!.addEventListener("click", () => {
+  card.querySelector<HTMLButtonElement>(".invite-card-dismiss")!.onclick = () => {
+    card.dataset.dismissed = "true";
     card.hidden = true;
     onDismiss?.();
-  });
+  };
 }
 
 /** Render more of a long list while scrolling: calls loadMore while the sentinel is near the viewport. */
@@ -226,28 +231,39 @@ export function renderBonusCardGroup(cards: Array<BonusCard & { rewardLabel?: st
   }).join("");
 }
 
-/** The same card groups and current benefits on both offer pages. */
-export function fillExtraCashbackPanel(panel: HTMLElement, attach: Attach, extraGroups: Array<{ label: string; cards: Array<BonusCard & { rewardLabel?: string }> }> = []): void {
-  let benefits: CashbackOffer[] = [];
-  const render = () => {
-    panel.replaceChildren();
-    for (const group of [...extraGroups, { label: "Gratis", cards: getFreeCards(benefits) }, { label: "Premium", cards: PREMIUM_CARDS }]) {
-      const section = document.createElement("div"); section.className = "chip-group";
-      const label = document.createElement("span"); label.className = "chip-group-label"; label.textContent = group.label;
-      const items = document.createElement("div"); items.className = "chip-group-items";
-      renderBonusCardGroup(group.cards, items);
-      section.append(label, items); panel.append(section);
-    }
-    attach(panel);
+/** Re-evaluate cached dates immediately at Oslo midnight, even while offline.
+ * Then pick up newly announced months from the published index on an open page. */
+export function watchSiteCardBenefits(render: (offers: CashbackOffer[]) => void, initial?: CashbackOffer[]): () => void {
+  let benefits = initial ?? [];
+  const refresh = async () => {
+    try {
+      const response = await fetch("/cashback-index.json", { cache: "no-cache", signal: AbortSignal.timeout(10000) });
+      if (!response.ok) return;
+      const index: unknown = await response.json();
+      if (!isRecord(index) || !Array.isArray(index.offers)) return;
+      benefits = getCardBenefitOffers(index.offers.filter(isCashbackOffer));
+    } catch { return; /* Existing dates and the 14-day expiry still apply offline. */ }
+    render(benefits);
   };
-  render();
-  watchCardBenefitDate(render);
-  void fetch("/cashback-index.json", { cache: "no-cache", signal: AbortSignal.timeout(10000) })
-    .then(async (response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return await response.json() as unknown; })
-    .then((index) => {
-      benefits = getCardBenefitOffers(isRecord(index) && Array.isArray(index.offers) ? index.offers.filter(isCashbackOffer) : []);
-      render();
-    }).catch(() => { /* The static cards remain available offline. */ });
+  render(benefits);
+  if (!initial) void refresh();
+  return watchCardBenefitDate(() => {
+    render(benefits);
+    void refresh();
+  });
+}
+
+/** The same card groups and current benefits on both offer pages. */
+export function fillExtraCashbackPanel(panel: HTMLElement, attach: Attach, benefits: CashbackOffer[], extraGroups: Array<{ label: string; cards: Array<BonusCard & { rewardLabel?: string }> }> = []): void {
+  panel.replaceChildren();
+  for (const group of [...extraGroups, { label: "Gratis", cards: getFreeCards(benefits) }, { label: "Premium", cards: PREMIUM_CARDS }]) {
+    const section = document.createElement("div"); section.className = "chip-group";
+    const label = document.createElement("span"); label.className = "chip-group-label"; label.textContent = group.label;
+    const items = document.createElement("div"); items.className = "chip-group-items";
+    renderBonusCardGroup(group.cards, items);
+    section.append(label, items); panel.append(section);
+  }
+  attach(panel);
 }
 
 export { createCountBadge };

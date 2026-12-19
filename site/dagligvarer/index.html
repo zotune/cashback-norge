@@ -58,8 +58,8 @@
 <div class="fixed-footer">
   <div class="tip-line"></div>
 </div>
-<script src="/shared-data.js?v=9"></script>
-<script src="/offer-list.js?v=9"></script>
+<script src="/shared-data.js?v=10"></script>
+<script src="/offer-list.js?v=10"></script>
 <script>
 // Data: /grocery-offers.json, built by the daily crawl from the supermarkets' flyers (Tjek's
 // offer data). Votes use the same Supabase functions as the discount codes, key "dagligvarer".
@@ -107,11 +107,11 @@ function toItem(offer) {
 }
 
 // The shared panel keeps card colours, current benefits and affiliate links in sync.
-function fillCardBonuses(panel) {
+function fillCardBonuses(panel, benefits) {
   const cards = GROCERY_CARD_BONUSES.map((card) => ({
     label: card.label, badge: card.id, pct: 0, rewardLabel: card.rate, url: card.url, approx: false, tip: card.tip,
   }));
-  fillExtraCashbackPanel(panel, window.CashbackTooltips.attach, [{ label: "Dagligvarekort", cards }]);
+  fillExtraCashbackPanel(panel, window.CashbackTooltips.attach, benefits, [{ label: "Dagligvarekort", cards }]);
 }
 
 installGroceryChainStyles();

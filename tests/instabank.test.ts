@@ -4,11 +4,12 @@ import { test } from "node:test";
 import { fetchInstabank } from "../src/backend/providers/instabank.js";
 import { collectProviderOffers } from "../src/backend/provider-offers.js";
 import { buildCashbackIndex, findOffersForHostname, isCashbackIndex, isCashbackOffer, type CashbackOffer } from "../src/shared/cashback.js";
-import { getActiveCardBenefits, getCardBenefitOffers, getFreeCards, osloDate, watchCardBenefitDate } from "../src/shared/card-benefits.js";
+import { getActiveCardBenefits, getCardBenefitOffers, getFreeCards, getInstabankMonth, osloDate, watchCardBenefitDate } from "../src/shared/card-benefits.js";
 import { buildProviderMeta, FREE_CARDS, INSTABANK_AD, PROVIDER_TIPS } from "../src/shared/provider-data.js";
 import { calculateCashback, calculateCashbackMaxKr } from "../src/shared/reward-calculation.js";
 import { isCashbackFoundMessage, isOffersForUrlResponse } from "../src/shared/extension-messages.js";
 import { createCashbackIndexCache, type CachedIndex } from "../src/extension/cashback-index-cache.js";
+import { getSupportAdvertisementText, getSupportAdvertisementTooltipParts } from "../src/shared/support-advertisements.js";
 
 const generatedAt = "2026-10-23T12:00:00.000Z";
 const logger = { info() {}, warn() {}, error() {} };
@@ -28,13 +29,19 @@ const costs = `<html><body><ul><li>Nominell rente 18,9 %</li><li>Termingebyr 40 
 
 async function withSource(
   run: (urls: { startUrl: string; cardUrl: string }, requests: string[]) => Promise<void>,
-  options: { body?: string; cardBody?: string; status?: number; disconnect?: string; transient?: boolean } = {},
+  options: { body?: string; cardBody?: string; status?: number; disconnect?: string; transient?: boolean;
+    api?: (path: string, base: string, attempt: number) => [number, unknown] } = {},
 ) {
   const requests: string[] = [];
   const server = createServer((request, response) => {
     const path = request.url!;
     requests.push(path);
     const count = requests.filter((url) => url === path).length;
+    if (options.api && path.startsWith("/api/")) {
+      const [status, doc] = options.api(path, `http://${request.headers.host}`, count);
+      response.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(doc));
+      return;
+    }
     if (options.disconnect === path && count === 1) { request.socket.destroy(); return; }
     if (options.transient && path === "/discounts" && count < 3) {
       response.writeHead(503, { "Content-Type": "text/html" }).end("temporarily unavailable");
@@ -59,6 +66,47 @@ async function offersFromSource() {
   await withSource(async (urls) => { offers = await fetchInstabank({ ...urls, generatedAt, logger }); });
   return offers;
 }
+
+function page(link: string, rendered: string) {
+  return { type: "page", status: "publish", link, content: { rendered, protected: false } };
+}
+
+test("Instabank uses both public WordPress pages, recovering from a transient API failure", async () => {
+  await withSource(async (urls, requests) => {
+    const offers = await fetchInstabank({ ...urls, generatedAt, logger,
+      discountsApiUrl: urls.startUrl.replace("/discounts", "/api/discounts"), cardApiUrl: urls.cardUrl.replace("/card", "/api/card") });
+    assert.equal(offers.length, 13);
+    assert.equal(offers.find(o => o.cardBenefit?.validFrom === "2026-02-01")?.reward, "4 %");
+    assert.match(offers[0]!.terms, /Termingebyr 30 kr/);
+    assert.deepEqual(requests.sort(), ["/api/card", "/api/discounts", "/api/discounts"]);
+  }, {api: (path, base, attempt) => {
+    if (path === "/api/card") return [200, page(base + "/card", costs.replace("40 kr", "30 kr"))];
+    if (attempt === 1) return [503, { error: "temporarily unavailable" }];
+    return [200, page(base + "/discounts/", catalogue({ rate: 4 }))];
+  }});
+});
+
+test("only the failed API page falls back to HTML for a different, stale or invalid page", async () => {
+  for (const bad of [
+    (base: string) => page(base + "/other", catalogue({ rate: 9 })),
+    (base: string) => page(base + "/discounts", catalogue({ year: 2025 })),
+    (base: string) => page(base + "/discounts", catalogue({ rate: 9 }).replace("I oktober", "I september")),
+    () => ({ content: null }),
+  ]) {
+    await withSource(async (urls, requests) => {
+      const warnings: string[] = [];
+      const offers = await fetchInstabank({ ...urls, generatedAt, logger: { ...logger, warn: msg => { warnings.push(msg); } },
+        discountsApiUrl: urls.startUrl.replace("/discounts", "/api/discounts"), cardApiUrl: urls.cardUrl.replace("/card", "/api/card") });
+      assert.equal(offers.find(o => o.cardBenefit?.validFrom === "2026-02-01")?.reward, "5 %");
+      assert.ok(requests.includes("/discounts") && !requests.includes("/card"));
+      assert.ok(requests.filter(url => url === "/api/discounts").length <= 3);
+      assert.match(warnings.join(" "), /Instabank: .*api\/discounts.*trying HTML/);
+    }, {api: (path, base) => {
+      if (path === "/api/card") return [200, page(base + "/card", costs)];
+      return [200, bad(base)];
+    }});
+  }
+});
 
 test("Instabank crawls the full calendar, actual rates, MCC terms and costs without inventing merchant mappings", async () => {
   await withSource(async (urls, requests) => {
@@ -116,6 +164,41 @@ test("dated November announcement overrides the stale calendar without taking th
     assert.match(card.tip, /November: 3 % på netthandel/);
     // The campaign runs in November, so the chip is a marked ad with the affiliate link.
     assert.deepEqual([card.ad, card.url], [true, INSTABANK_AD.url]);
+  }, { body });
+});
+
+test("December announcement takes precedence and only explicitly dated next-year rebates roll over", async () => {
+  const body = catalogue().replace("I oktober 2026 gir vi deg 5 % rabatt.",
+    "I desember 2026 gir vi deg 5 % på all kjøp hos gullsmed når du betaler med ditt Instabank kredittkort.")
+    .replace("<body>", `<body><p>I januar 2027 gir vi deg 4 % rabatt på bøker.</p>
+      <p>I februar 2027 gir vi deg 2 % rabatt.</p>`);
+  await withSource(async (urls) => {
+    const offers = await fetchInstabank({ ...urls, generatedAt: "2026-12-30T12:00:00Z", logger });
+    const december = new Date("2026-12-31T22:59:59Z");
+    const january = new Date("2026-12-31T23:00:00Z");
+    assert.equal(offers.filter(o => o.cardBenefit?.validFrom?.startsWith("2027")).length, 1);
+    assert.equal(getInstabankMonth(offers, december), "Desember: 5 % på kjøp hos gullsmed");
+    assert.equal(getInstabankMonth(offers, january), "Januar: 4 % på bøker");
+    assert.equal(getInstabankMonth(offers, new Date("2027-01-16T00:00:00Z")), undefined);
+    const tip = getSupportAdvertisementTooltipParts(INSTABANK_AD, offers, december).join("\n");
+    assert.match(tip, /Desember: 5 % på kjøp hos gullsmed\nJanuar: 4 % på bøker/);
+    assert.doesNotMatch(tip + getSupportAdvertisementText(INSTABANK_AD), /3 %|alle kjøp/);
+    const card = getFreeCards(offers, january).find(c => c.badge === "instabank")!;
+    assert.deepEqual([card.minPct, card.maxPct, card.ad, card.url], [0, 0.04, undefined, "https://instabank.no/kredittkort"]);
+  }, { body });
+});
+
+test("2027 switches automatically at Oslo midnight when a previous year's announcement is still present", async () => {
+  const body = catalogue().replace("<body>", "<body><p>I desember 2026 gir vi deg 5 % på alle kjøp hos gullsmed.</p>")
+    .replace("I oktober 2026 gir vi deg 5 % rabatt.", "I januar 2027 gir vi deg 4 % rabatt på alle kjøp hos gullsmed.");
+  await withSource(async (urls) => {
+    const offers = await fetchInstabank({ ...urls, generatedAt: "2027-01-30T12:00:00Z", logger });
+    const jan = new Date("2027-01-31T22:59:59Z");
+    const feb = new Date("2027-01-31T23:00:00Z");
+    assert.equal(getFreeCards(offers, jan).find(c => c.badge === "instabank")?.minPct, 0);
+    assert.equal(getInstabankMonth(offers, feb), "Februar: 5 % på hotell");
+    assert.equal(getActiveCardBenefits(offers, feb)[0]?.cardBenefit?.validUntil, "2027-02-28");
+    assert.ok(offers.every(o => !o.merchantName.includes("2026")));
   }, { body });
 });
 

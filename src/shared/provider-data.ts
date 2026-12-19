@@ -336,11 +336,7 @@ export const INSTABANK_AD = {
   affiliate: true,
   validFrom: "2026-11-01",
   validUntil: "2026-12-31",
-  // Short sign-up incentive per month: `text` fits the one-line ad, `detail` the card and tooltip.
-  incentives: [
-    { text: "Instabank: 3 % rabatt på netthandel", detail: "Instabank: 3 % rabatt på all netthandel i november", validUntil: "2026-11-30" },
-    { text: "Instabank: 3 % rabatt på alle kjøp", detail: "Instabank: 3 % rabatt på alle kjøp i desember", validUntil: "2026-12-31" },
-  ],
+  // Monthly terms come from the dated card benefits, independently of the ad period.
   // Credit ads must carry the representative example. Keep it to one line.
   example: "Eff. rente 22,85 %, 45 000 kr/1 år, totalt 50 219 kr.",
 } as const;

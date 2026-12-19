@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         cashbacknorge.no
 // @namespace    https://cashbacknorge.no/
-// @version      1796824273
+// @version      1797683606
 // @description  Vis cashback-tilbud automatisk på norske nettbutikker
 // @author       zotune
 // @icon         https://cashbacknorge.no/favicon.png?v=quokka-1
@@ -131,24 +131,21 @@
     },
     storage: {
       local: {
-        get(keys, cb) {
-          void (async () => {
-            const r = {};
-            const keyList = Array.isArray(keys) ? keys : typeof keys === "string" ? [keys] : Object.keys(keys ?? {});
-            for (const k of keyList) {
-              const v = await readUserscriptStorageValue(k);
-              if (v !== void 0) r[k] = v;
-            }
-            cb(r);
-          })();
+        async get(keys, cb) {
+          const r = {};
+          const keyList = Array.isArray(keys) ? keys : typeof keys === "string" ? [keys] : Object.keys(keys ?? {});
+          for (const k of keyList) {
+            const v = await readUserscriptStorageValue(k);
+            if (v !== void 0) r[k] = v;
+          }
+          cb?.(r);
+          return r;
         },
-        set(items, cb) {
-          void (async () => {
-            for (const [k, v] of Object.entries(items)) {
-              await writeUserscriptStorageValue(k, v);
-            }
-            cb?.();
-          })();
+        async set(items, cb) {
+          for (const [k, v] of Object.entries(items)) {
+            await writeUserscriptStorageValue(k, v);
+          }
+          cb?.();
         }
       }
     }
@@ -2367,7 +2364,7 @@ query OfferList($productId: Int!) {
   }
   const version$1 = 1;
   const source$1 = "https://www.tek.no/mobilabonnement/api";
-  const generatedAt$1 = "2026-12-05T14:55:20.870Z";
+  const generatedAt$1 = "2026-12-09T19:42:11.314Z";
   const suppliers$1 = [{ "id": 5, "name": "Chilimobil", "hostname": "chilimobil.no", "path": "/", "supplierUrl": "https://chilimobil.no/", "evidence": "tek-destination" }, { "id": 6, "name": "Fjordkraft Mobil", "hostname": "fjordkraft.no", "path": "/mobil", "supplierUrl": "https://fjordkraft.no/mobil/", "evidence": "tek-destination" }, { "id": 1, "name": "Happybytes", "hostname": "happybytes.no", "path": "/", "supplierUrl": "https://happybytes.no/", "evidence": "tek-destination" }, { "id": 7, "name": "Ice", "hostname": "ice.no", "path": "/", "supplierUrl": "https://ice.no/", "evidence": "tek-destination" }, { "id": 9, "name": "MyCall", "hostname": "mycall.no", "path": "/", "evidence": "verified-site", "supplierUrl": "https://mycall.no/" }, { "id": 10, "name": "OneCall", "hostname": "onecall.no", "path": "/", "supplierUrl": "https://onecall.no/", "evidence": "tek-destination" }, { "id": 24, "name": "PlussMobil", "hostname": "plussmobil.no", "path": "/", "supplierUrl": "https://plussmobil.no/", "evidence": "tek-destination" }, { "id": 12, "name": "Saga Mobil", "hostname": "sagamobil.no", "path": "/", "supplierUrl": "https://sagamobil.no/", "evidence": "tek-destination" }, { "id": 14, "name": "Talkmore", "hostname": "talkmore.no", "path": "/", "supplierUrl": "https://talkmore.no/", "evidence": "tek-destination" }, { "id": 4, "name": "Telia", "hostname": "telia.no", "path": "/", "supplierUrl": "https://telia.no/", "evidence": "tek-destination" }, { "id": 27, "name": "Verimo", "hostname": "verimo.no", "path": "/", "supplierUrl": "https://verimo.no/", "evidence": "tek-destination" }, { "id": 26, "name": "Trøndermobil", "hostname": "xn--trndermobil-hgb.no", "path": "/", "supplierUrl": "https://xn--trndermobil-hgb.no/", "evidence": "tek-destination" }, { "id": 11, "name": "Xplora", "hostname": "xplora.com", "path": "/", "evidence": "verified-site", "supplierUrl": "https://xplora.com/" }, { "id": 11, "name": "Xplora", "hostname": "xplora.no", "path": "/", "evidence": "verified-site", "supplierUrl": "https://xplora.no/" }];
   const bundled$1 = {
     version: version$1,
@@ -3319,11 +3316,7 @@ query OfferList($productId: Int!) {
     affiliate: true,
     validFrom: "2026-11-01",
     validUntil: "2026-12-31",
-    // Short sign-up incentive per month: `text` fits the one-line ad, `detail` the card and tooltip.
-    incentives: [
-      { text: "Instabank: 3 % rabatt på netthandel", detail: "Instabank: 3 % rabatt på all netthandel i november", validUntil: "2026-11-30" },
-      { text: "Instabank: 3 % rabatt på alle kjøp", detail: "Instabank: 3 % rabatt på alle kjøp i desember", validUntil: "2026-12-31" }
-    ],
+    // Monthly terms come from the dated card benefits, independently of the ad period.
     // Credit ads must carry the representative example. Keep it to one line.
     example: "Eff. rente 22,85 %, 45 000 kr/1 år, totalt 50 219 kr."
   };
@@ -3385,7 +3378,7 @@ query OfferList($productId: Int!) {
     const [benefit] = getActiveCardBenefits(offers, now);
     if (benefit === void 0) return FREE_CARDS;
     const pct = getMaxRewardPercent(benefit) / 100;
-    const allPurchases = /^(?:alle kjøp|(?:all )?netthandel)\b/i.test(benefit.cardBenefit.category);
+    const allPurchases = /^\d+(?:[.,]\d+)?\s*%$/.test(benefit.reward.trim()) && /^(?:alle kjøp|(?:all )?netthandel(?: inkludert .*)?)$/i.test(benefit.cardBenefit.category);
     const today = osloDate(now);
     const ad = benefit.provider === "instabank" && today >= INSTABANK_AD.validFrom && today <= INSTABANK_AD.validUntil;
     const card = {
@@ -3401,16 +3394,19 @@ query OfferList($productId: Int!) {
     };
     return [...FREE_CARDS, card].sort((a, b) => b.pct - a.pct);
   }
+  function describeBenefit(name, offer) {
+    const category = offer.cardBenefit.category.replace(/^all kjøp hos /i, "kjøp hos ");
+    return `${name}: ${formatCompactRewardLabel(offer) ?? offer.reward} på ${category}`;
+  }
   function describeCardBenefits(current, offers, now) {
     const today = osloDate(now);
     const benefits = getCardBenefitOffers(offers).filter((offer) => offer.provider === current.provider && isRecentCardBenefit(offer, now));
     const months = benefits.filter((offer) => offer.cardBenefit.kind === "monthly" && offer.cardBenefit.validUntil >= today).sort((a, b) => a.cardBenefit.validFrom.localeCompare(b.cardBenefit.validFrom)).slice(0, LISTED_MONTHS);
     const ongoing = benefits.filter((offer) => offer.cardBenefit.kind === "ongoing");
-    const describe = (name, offer) => `${name}: ${formatCompactRewardLabel(offer) ?? offer.reward} på ${offer.cardBenefit.category}`;
     const caps = current.terms.split("\n").filter((line) => /^Maks rabatt pr (?:måned|år)/i.test(line)).map((line) => line.replace(/\s*\(.*\)$/, "").replace(/\bkr (?=\d)/g, "kr ").replace(/(\d) (?=\d{3}\b)/g, "$1 "));
     const rebates = [
-      ...months.map((offer) => describe(monthName(offer.cardBenefit.validFrom), offer)),
-      ...ongoing.map((offer) => describe("Alltid", offer))
+      ...months.map((offer) => describeBenefit(monthName(offer.cardBenefit.validFrom), offer)),
+      ...ongoing.map((offer) => describeBenefit("Alltid", offer))
     ];
     return [
       rebates.join("\n"),
@@ -3427,15 +3423,11 @@ query OfferList($productId: Int!) {
     const today = osloDate(now);
     return today >= INSTABANK_AD.validFrom && today <= INSTABANK_AD.validUntil;
   }
-  function getSupportAdvertisementDetail(ad, now = /* @__PURE__ */ new Date()) {
-    if (ad !== INSTABANK_AD) return "detail" in ad && typeof ad.detail === "string" ? ad.detail : ad.text;
-    const today = osloDate(now);
-    return INSTABANK_AD.incentives.find((incentive) => incentive.validUntil >= today)?.detail ?? INSTABANK_AD.text;
+  function getSupportAdvertisementDetail(ad) {
+    return "detail" in ad && typeof ad.detail === "string" ? ad.detail : ad.text;
   }
-  function getSupportAdvertisementText(ad, now = /* @__PURE__ */ new Date()) {
-    if (ad !== INSTABANK_AD) return ad.text;
-    const today = osloDate(now);
-    return INSTABANK_AD.incentives.find((incentive) => incentive.validUntil >= today)?.text ?? INSTABANK_AD.text;
+  function getSupportAdvertisementText(ad) {
+    return ad.text;
   }
   function selectSupportAdvertisement(draw, now = /* @__PURE__ */ new Date()) {
     const sample = Number.isFinite(draw) ? Math.min(1 - Number.EPSILON, Math.max(0, draw)) : 0;
@@ -3445,9 +3437,9 @@ query OfferList($productId: Int!) {
     return SUPPORT_LINKS[Math.min(SUPPORT_LINKS.length - 1, Math.floor(rest * SUPPORT_LINKS.length))];
   }
   function getSupportAdvertisementTooltipParts(ad, offers, now = /* @__PURE__ */ new Date()) {
-    if (ad !== INSTABANK_AD) return [getSupportAdvertisementDetail(ad, now)];
+    if (ad !== INSTABANK_AD) return [getSupportAdvertisementDetail(ad)];
     const card = getFreeCards(offers, now).find((card2) => card2.badge === "instabank");
-    const details = (card?.tip ?? getSupportAdvertisementDetail(ad, now)).replace(/^Instabank kredittkort\.\n/m, "");
+    const details = (card?.tip ?? "Se gjeldende rabatter og vilkår hos Instabank. Ingen rentefri periode.").replace(/^Instabank kredittkort\.\n/m, "");
     return ["# Instabank kredittkort", details, INSTABANK_AD.example];
   }
   const AUGMENTED_STEAM_PRICES_URL = "https://api.augmentedsteam.com/prices/v2";
@@ -4467,7 +4459,7 @@ query OfferList($productId: Int!) {
     }
   }
   const version = 1;
-  const generatedAt = "2026-12-08T17:28:12.561Z";
+  const generatedAt = "2026-12-10T11:59:47.646Z";
   const source = "https://strom-api.forbrukerradet.no/products/grid/5?yearlyKwhConsumption=14400&norgespris=true&consumptionCode=35";
   const suppliers = [{ "id": 10060, "name": "Agva Kraft", "hostname": "agva.no", "supplierUrl": "https://www.agva.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10134, "name": "Austevoll Kraftlag SA", "hostname": "akkraft.no", "supplierUrl": "https://akkraft.no/prisliste-aktive-avtaler/", "evidence": "reported-pricelist" }, { "id": 10099, "name": "Bærum Energiomsetning AS", "hostname": "baerumenergi.no", "supplierUrl": "https://baerumenergi.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10042, "name": "Bodø Energi Kraftsalg AS", "hostname": "bodoenergi.no", "supplierUrl": "https://bodoenergi.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10148, "name": "Cheap Energy Norge AS", "hostname": "cheapenergy.no", "supplierUrl": "https://cheapenergy.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10070, "name": "Dalane Energisalg AS", "hostname": "dalane-energi.no", "supplierUrl": "https://dalane-energi.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10064, "name": "Dragefossen AS", "hostname": "dragefossen.no", "supplierUrl": "https://dragefossen.no/strom/stromavtaler/prisliste-dr/", "evidence": "reported-pricelist" }, { "id": 10089, "name": "Drangedal Kraft AS", "hostname": "drangedalkraft.no", "supplierUrl": "https://www.drangedalkraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10015, "name": "Eidefoss Strøm AS", "hostname": "eidefoss.no", "supplierUrl": "https://www.eidefoss.no/prisliste/category1226.html", "evidence": "reported-pricelist" }, { "id": 10100, "name": "Eiker Strøm AS", "hostname": "eikerenergi.no", "supplierUrl": "https://eikerenergi.no/wp-content/uploads/2026/06/Prisliste-Strom-17.06.26.pdf", "evidence": "reported-pricelist" }, { "id": 10143, "name": "Eletra Energy AS", "hostname": "eletra-energy.com", "supplierUrl": "https://www.eletra-energy.com/no/stroemavtaler/prisoversikt/", "evidence": "reported-pricelist" }, { "id": 10149, "name": "Energihuset Marked AS", "hostname": "energihuset.net", "supplierUrl": "https://energihuset.net/", "evidence": "reported-pricelist" }, { "id": 10058, "name": "Fitjar Kraftlag SA", "hostname": "fitjar-kraftlag.no", "supplierUrl": "https://www.fitjar-kraftlag.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10049, "name": "Fjordkraft AS", "hostname": "fjordkraft.no", "supplierUrl": "https://www.fjordkraft.no/strom/stromavtale/prisliste/", "evidence": "reported-pricelist" }, { "id": 10136, "name": "Folkekraft", "hostname": "folkekraft.no", "supplierUrl": "https://folkekraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10030, "name": "Fortum", "hostname": "fortum.com", "supplierUrl": "https://www.fortum.com/no/strom/stromavtale/prisliste", "evidence": "reported-pricelist" }, { "id": 10036, "name": "FosenKraft Energi", "hostname": "fosenenergi.no", "supplierUrl": "https://fosenenergi.no/prisoversikt/", "evidence": "reported-pricelist" }, { "id": 10044, "name": "Gudbrandsdal Energi AS", "hostname": "ge.no", "supplierUrl": "https://www.ge.no/kraftavtaler/priser-pa-aktive-kraftavtaler", "evidence": "reported-pricelist" }, { "id": 10151, "name": "GrasrotEnergi AS", "hostname": "grasrotenergi.no", "supplierUrl": "https://www.grasrotenergi.no/", "evidence": "reported-pricelist" }, { "id": 10120, "name": "Hardanger Energi AS", "hostname": "hardangerenergi.no", "supplierUrl": "https://hardangerenergi.no/privat/straumavtalar", "evidence": "verified-offer-page" }, { "id": 10025, "name": "Helgeland Kraft Strøm AS", "hostname": "helgelandkraft.no", "supplierUrl": "https://www.helgelandkraft.no/strom/privat/stromavtaler/prisliste/", "evidence": "reported-pricelist" }, { "id": 10047, "name": "Haugaland Kraft Energi AS", "hostname": "hkraft.no", "supplierUrl": "https://hkraft.no/strom/prisliste-stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10017, "name": "Hurum Kraft AS", "hostname": "hurumkraft.no", "supplierUrl": "https://hurumkraft.no/vare-aktive-stromavtaler/", "evidence": "verified-offer-page" }, { "id": 10147, "name": "Husleiestrøm AS", "hostname": "husleiestrom.no", "supplierUrl": "https://www.husleiestrom.no/", "evidence": "reported-pricelist" }, { "id": 10063, "name": "Ishavskraft AS", "hostname": "ishavskraft.no", "supplierUrl": "https://www.ishavskraft.no/alle-avtaler", "evidence": "reported-pricelist" }, { "id": 10005, "name": "Istad Kraft AS", "hostname": "istadkraft.no", "supplierUrl": "https://www.istadkraft.no/prisliste-istad-kraft-privat", "evidence": "reported-pricelist" }, { "id": 10146, "name": "Jærkraft AS", "hostname": "jaerkraft.no", "supplierUrl": "https://jaerkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10096, "name": "Kilden Kraft AS", "hostname": "kildenkraft.no", "supplierUrl": "https://kildenkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10117, "name": "Klarkraft AS", "hostname": "klarkraft.no", "supplierUrl": "https://klarkraft.no/nyheter/alle-str%C3%B8mavtaler", "evidence": "reported-pricelist" }, { "id": 10072, "name": "Kraftriket AS", "hostname": "kraftriket.no", "supplierUrl": "https://www.kraftriket.no/privat/stromavtaler/prisliste/", "evidence": "reported-pricelist" }, { "id": 10016, "name": "Kvam Kraftverk AS", "hostname": "kvam-kraftverk.no", "supplierUrl": "https://www.kvam-kraftverk.no/prisliste-aktive-avtalar", "evidence": "reported-pricelist" }, { "id": 10066, "name": "Luster Energi AS", "hostname": "lusterenergi.no", "supplierUrl": "https://www.lusterenergi.no/kunde", "evidence": "reported-pricelist" }, { "id": 10013, "name": "Lyse Energi AS", "hostname": "lyse.no", "supplierUrl": "https://www.lyse.no/kundeservice/artikler/10968664267665-utg%C3%A5tte-avtaler", "evidence": "reported-pricelist" }, { "id": 10075, "name": "Midt Energi AS", "hostname": "midtenergi.no", "supplierUrl": "https://midtenergi.no/prisliste-stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10133, "name": "Motkraft AS", "hostname": "motkraft.no", "supplierUrl": "https://www.motkraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10043, "name": "NEAS AS", "hostname": "neas.no", "supplierUrl": "https://neas.no/strom/prisliste-stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10124, "name": "Notodden Energi AS", "hostname": "notodden-energi.no", "supplierUrl": "https://notodden-energi.no/strom/prisliste-stromavtaler", "evidence": "reported-pricelist" }, { "id": 10076, "name": "NTE Marked AS", "hostname": "nte.no", "supplierUrl": "https://nte.no/strom/prisliste/", "evidence": "reported-pricelist" }, { "id": 10123, "name": "Polar Kraft AS", "hostname": "polarkraft.no", "supplierUrl": "https://polarkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10037, "name": "Rauma Energi AS", "hostname": "rauma-energi.no", "supplierUrl": "https://www.rauma-energi.no/strom-privat", "evidence": "reported-pricelist" }, { "id": 10093, "name": "REN Røros Strøm AS", "hostname": "renroros.no", "supplierUrl": "https://renroros.no/bestill-strom/prisliste-strom/", "evidence": "reported-pricelist" }, { "id": 10129, "name": "RK Energi og Fiber As", "hostname": "rissakraftlag.no", "supplierUrl": "https://www.rissakraftlag.no/stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10130, "name": "Saga Energi AS", "hostname": "sagaenergi.no", "supplierUrl": "https://sagaenergi.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10080, "name": "SkandiaEnergi", "hostname": "skandiaenergi.no", "supplierUrl": "https://skandiaenergi.no/prisoversiktalle-avtaler", "evidence": "reported-pricelist" }, { "id": 10112, "name": "Smart Energi", "hostname": "smartenergi.com", "supplierUrl": "https://www.smartenergi.com/stromavtaler-prisliste/", "evidence": "reported-pricelist" }, { "id": 10087, "name": "Sodvin AS", "hostname": "sodvin.no", "supplierUrl": "https://www.sodvin.no/hubfs/Prisliste%20str%C3%B8m_01.03.26-1.pdf", "evidence": "reported-pricelist" }, { "id": 10052, "name": "Strøyma AS", "hostname": "stroyma.no", "supplierUrl": "https://www.stroyma.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10008, "name": "Sunndal Energi AS", "hostname": "sunndalenergi.no", "supplierUrl": "https://www.sunndalenergi.no/stroem/prisliste/", "evidence": "reported-pricelist" }, { "id": 10040, "name": "Svorka AS", "hostname": "svorka.no", "supplierUrl": "https://svorka.no/artikler/prisliste-stroem/", "evidence": "reported-pricelist" }, { "id": 10141, "name": "Telemark Kraft AS", "hostname": "telemarkkraft.no", "supplierUrl": "https://telemarkkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10095, "name": "Tibber", "hostname": "tibber.com", "supplierUrl": "https://tibber.com/no/smart-stromavtale", "evidence": "reported-pricelist" }, { "id": 10069, "name": "TrøndelagKraft AS", "hostname": "trondelagkraft.no", "supplierUrl": "https://www.trondelagkraft.no/strom/stromavtaler/prisliste/", "evidence": "reported-pricelist" }, { "id": 10039, "name": "Ustekveikja Energi AS", "hostname": "ustekveikja.no", "supplierUrl": "https://ustekveikja.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10046, "name": "Varanger KraftMarked AS", "hostname": "varanger-kraftmarked.no", "supplierUrl": "https://www.varanger-kraftmarked.no/stromavtaler/prisliste", "evidence": "reported-pricelist" }, { "id": 10150, "name": "VENI Metering AS", "hostname": "venimetering.no", "supplierUrl": "https://www.venimetering.no/leietakere/", "evidence": "reported-pricelist" }, { "id": 10118, "name": "VEV Romerike AS", "hostname": "vevromerike.no", "supplierUrl": "https://www.vevromerike.no/s/stromavtaleprivatkunder", "evidence": "reported-pricelist" }, { "id": 10115, "name": "Vibb AS", "hostname": "vibb.no", "supplierUrl": "https://vibb.no/strom/", "evidence": "reported-pricelist" }, { "id": 10137, "name": "Viddakraft AS", "hostname": "viddakraft.no", "supplierUrl": "https://www.viddakraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10140, "name": "VOKKS Kraft AS", "hostname": "vokkskraft.no", "supplierUrl": "https://www.vokkskraft.no/prisliste-2", "evidence": "reported-pricelist" }, { "id": 10128, "name": "Voss Energi Kraft AS", "hostname": "vossenergi.no", "supplierUrl": "https://www.vossenergi.no/straumavtalar", "evidence": "reported-pricelist" }, { "id": 10127, "name": "Vest-Telemark Kraftlag AS", "hostname": "vtk.no", "supplierUrl": "https://www.vtk.no/getfile.php/134256-1768372292/vtk.no/Dokument/Kraftsalg/Prisliste%20hjemmeside%2020260113.pdf", "evidence": "reported-pricelist" }, { "id": 10131, "name": "Wattn AS", "hostname": "wattn.no", "supplierUrl": "https://wattn.no/privat/strom/prisliste", "evidence": "reported-pricelist" }];
   const bundled = {
@@ -13701,13 +13693,15 @@ ${darkProviderCss}
       return [];
     }
     try {
-      const response = await fetch(chrome.runtime.getURL("cashback-index.json"));
+      const remote = isUserscriptRuntime();
+      const response = await fetch(chrome.runtime.getURL("cashback-index.json"), remote ? { cache: "no-cache", signal: AbortSignal.timeout(1e4) } : {});
+      if (!response.ok) return [];
       const value = await response.json();
       if (!isCashbackIndex(value)) {
         return [];
       }
       applyRuntimeProviderMeta(value.providers);
-      if (runtimeCardOffers.length === 0) runtimeCardOffers = getCardBenefitOffers(value.offers);
+      if (remote || runtimeCardOffers.length === 0) runtimeCardOffers = getCardBenefitOffers(value.offers);
       return findOffersForHostname(value, parsedUrl.hostname);
     } catch {
       return [];

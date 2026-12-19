@@ -55,7 +55,8 @@ export function getFreeCards(offers: CashbackOffer[], now = new Date()): BonusCa
   const pct = getMaxRewardPercent(benefit) / 100;
   // A category month gives nothing outside its MCC codes, so the chip shows
   // 0 % as the lower bound. All purchases and all online shopping apply here.
-  const allPurchases = /^(?:alle kjøp|(?:all )?netthandel)\b/i.test(benefit.cardBenefit!.category);
+  const allPurchases = /^\d+(?:[.,]\d+)?\s*%$/.test(benefit.reward.trim()) &&
+    /^(?:alle kjøp|(?:all )?netthandel(?: inkludert .*)?)$/i.test(benefit.cardBenefit!.category);
   // While the Instabank campaign runs, the chip uses the affiliate link.
   const today = osloDate(now);
   const ad = benefit.provider === "instabank" && today >= INSTABANK_AD.validFrom && today <= INSTABANK_AD.validUntil;
@@ -73,6 +74,17 @@ export function getFreeCards(offers: CashbackOffer[], now = new Date()): BonusCa
   return [...FREE_CARDS, card].sort((a, b) => b.pct - a.pct);
 }
 
+function describeBenefit(name: string, offer: CashbackOffer): string {
+  // The December announcement reads "all kjøp hos gullsmed" in the bank's HTML.
+  const category = offer.cardBenefit!.category.replace(/^all kjøp hos /i, "kjøp hos ");
+  return `${name}: ${formatCompactRewardLabel(offer) ?? offer.reward} på ${category}`;
+}
+
+export function getInstabankMonth(offers: CashbackOffer[], now = new Date()): string | undefined {
+  const current = getActiveCardBenefits(offers, now).find((offer) => offer.provider === "instabank" && offer.cardBenefit?.kind === "monthly");
+  return current && describeBenefit(monthName(current.cardBenefit!.validFrom!), current);
+}
+
 function describeCardBenefits(current: CashbackOffer, offers: CashbackOffer[], now: Date): string {
   const today = osloDate(now);
   const benefits = getCardBenefitOffers(offers)
@@ -82,15 +94,13 @@ function describeCardBenefits(current: CashbackOffer, offers: CashbackOffer[], n
     .sort((a, b) => a.cardBenefit!.validFrom!.localeCompare(b.cardBenefit!.validFrom!))
     .slice(0, LISTED_MONTHS);
   const ongoing = benefits.filter((offer) => offer.cardBenefit!.kind === "ongoing");
-  const describe = (name: string, offer: CashbackOffer) =>
-    `${name}: ${formatCompactRewardLabel(offer) ?? offer.reward} på ${offer.cardBenefit!.category}`;
   // Amounts such as "kr 3 000" must not wrap inside the number.
   const caps = current.terms.split("\n")
     .filter((line) => /^Maks rabatt pr (?:måned|år)/i.test(line))
     .map((line) => line.replace(/\s*\(.*\)$/, "").replace(/\bkr (?=\d)/g, "kr\u00a0").replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0"));
   const rebates = [
-    ...months.map((offer) => describe(monthName(offer.cardBenefit!.validFrom!), offer)),
-    ...ongoing.map((offer) => describe("Alltid", offer)),
+    ...months.map((offer) => describeBenefit(monthName(offer.cardBenefit!.validFrom!), offer)),
+    ...ongoing.map((offer) => describeBenefit("Alltid", offer)),
   ];
   // Blank lines separate the rebates, the caps and the provider tip.
   return [

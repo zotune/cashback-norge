@@ -11,7 +11,7 @@
 (() => {
   const {
     createCountBadge, fitCountToChip, createChoiceMenu, createLazyBatches,
-    renderSupportFooter, getInstabankInvite, renderSupportInvite, selectSupportAdvertisement,
+    renderSupportFooter, getInstabankInvite, renderSupportInvite, selectSupportAdvertisement, watchSiteCardBenefits,
     fetchVoteTallies, fetchMyVotes, apiVote, formatKr, copyOffer, createSelectionMenu, getDealLowPrice, createAlphabetTracker,
     installScrollTopButton, setupExtraCashbackToggle,
   } = window.SHARED;
@@ -854,16 +854,20 @@
     setupAzBar();
     installScrollTopButton(el("scroll-top"));
     if (config.extraCashback) {
-      config.extraCashback(el("bonus-panel"));
       setupExtraCashbackToggle(el("bonus-toggle"), el("bonus-panel"), `${config.storageKey}-bonus-open`);
     }
     // One draw per page, so the top card and the bottom line agree.
     const draw = Math.random();
     const footer = document.querySelector(".fixed-footer .tip-line");
-    if (footer) renderSupportFooter(footer, selectSupportAdvertisement(draw), [], window.CashbackTooltips.attach, "/");
     const inviteCard = document.getElementById("support-invite");
-    const invite = getInstabankInvite(draw);
-    if (inviteCard && invite) renderSupportInvite(inviteCard, invite, () => el("search").focus({ preventScroll: true }));
+    watchSiteCardBenefits((benefits) => {
+      window.CashbackTooltips.close();
+      config.extraCashback?.(el("bonus-panel"), benefits);
+      if (footer) renderSupportFooter(footer, selectSupportAdvertisement(draw), benefits, window.CashbackTooltips.attach, "/");
+      const invite = getInstabankInvite(draw, benefits);
+      if (inviteCard && invite) renderSupportInvite(inviteCard, invite, () => el("search").focus({ preventScroll: true }));
+      else if (inviteCard) inviteCard.hidden = true;
+    });
 
     return (async () => {
       try {

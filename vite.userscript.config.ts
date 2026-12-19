@@ -137,24 +137,21 @@ const chrome = {
   },
   storage: {
     local: {
-      get(keys, cb) {
-        void (async () => {
-          const r = {};
-          const keyList = Array.isArray(keys) ? keys : typeof keys === "string" ? [keys] : Object.keys(keys ?? {});
-          for (const k of keyList) {
-            const v = await readUserscriptStorageValue(k);
-            if (v !== undefined) r[k] = v;
-          }
-          cb(r);
-        })();
+      async get(keys, cb) {
+        const r = {};
+        const keyList = Array.isArray(keys) ? keys : typeof keys === "string" ? [keys] : Object.keys(keys ?? {});
+        for (const k of keyList) {
+          const v = await readUserscriptStorageValue(k);
+          if (v !== undefined) r[k] = v;
+        }
+        cb?.(r);
+        return r;
       },
-      set(items, cb) {
-        void (async () => {
-          for (const [k, v] of Object.entries(items)) {
-            await writeUserscriptStorageValue(k, v);
-          }
-          cb?.();
-        })();
+      async set(items, cb) {
+        for (const [k, v] of Object.entries(items)) {
+          await writeUserscriptStorageValue(k, v);
+        }
+        cb?.();
       },
     },
   },

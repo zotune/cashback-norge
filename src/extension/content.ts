@@ -1738,14 +1738,17 @@ async function readBundledOffersForCurrentUrl(): Promise<CashbackOffer[]> {
     return [];
   }
   try {
-    const response = await fetch(chrome.runtime.getURL("cashback-index.json"));
+    const remote = isUserscriptRuntime();
+    const response = await fetch(chrome.runtime.getURL("cashback-index.json"), remote ? { cache: "no-cache", signal: AbortSignal.timeout(10000) } : {});
+    if (!response.ok) return [];
     const value: unknown = await response.json();
     if (!isCashbackIndex(value)) {
       return [];
     }
     applyRuntimeProviderMeta((value as { providers?: Record<string, unknown> }).providers);
-    // Keep the background's newer card benefits when it sent any.
-    if (runtimeCardOffers.length === 0) runtimeCardOffers = getCardBenefitOffers(value.offers);
+    // The userscript fetches the published index on date changes. Only the
+    // extension has a bundled copy that can be older than the background's data.
+    if (remote || runtimeCardOffers.length === 0) runtimeCardOffers = getCardBenefitOffers(value.offers);
     return findOffersForHostname(value, parsedUrl.hostname);
   } catch {
     return [];
