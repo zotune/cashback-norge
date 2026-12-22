@@ -1,4 +1,4 @@
-{"version":1,"generatedAt":"2026-12-21T13:50:57.835Z","source":"https://www.pokepris.no","products":[
+{"version":1,"generatedAt":"2026-12-22T13:13:03.845Z","source":"https://www.pokepris.no","products":[
 {"id":3311,"canonicalId":"en_upc_mega_charizard_x","name":"Mega Charizard X ex Ultra Premium Collection","category":"ultra_premium","language":"en"},
 {"id":3313,"canonicalId":"jp_inferno_x_booster_pack","name":"Inferno X Booster Pack [JP]","category":"booster_pack","language":"jp"},
 {"id":3314,"canonicalId":"en_phantasmal_flames_booster_pack","name":"Phantasmal Flames Booster Pack","category":"booster_pack","setName":"Phantasmal Flames","language":"en"},
@@ -6970,6 +6970,7 @@
 "poku.no/produkt/tcg/pokemon/pokemon-boosterpakker/pokemon-tcg-incandescent-arcana-booster-japanese":4984,
 "poku.no/produkt/tcg/pokemon/pokemon-boosterpakker/pokemon-tcg-inferno-x-booster-japanese":3313,
 "poku.no/produkt/tcg/pokemon/pokemon-boosterpakker/pokemon-tcg-mega-brave-booster-japanese":3324,
+"poku.no/produkt/tcg/pokemon/pokemon-boosterpakker/pokemon-tcg-mega-forces-tin-mega-darkrai-ex":13543,
 "poku.no/produkt/tcg/pokemon/pokemon-boosterpakker/pokemon-tcg-ninja-spinner-booster-japanese":10684,
 "poku.no/produkt/tcg/pokemon/pokemon-boosterpakker/pokemon-tcg-perfect-order-boosterpakke":5631,
 "poku.no/produkt/tcg/pokemon/pokemon-boosterpakker/pokemon-tcg-phantasmal-flames-booster":3314,
@@ -7580,6 +7581,7 @@
 "samleboden.no/products/pokemon-30th-celebration-ditto-premium-collection":13007,
 "samleboden.no/products/pokemon-30th-celebration-etb":12985,
 "samleboden.no/products/pokemon-30th-celebration-ex-tin":22557,
+"samleboden.no/products/pokemon-30th-celebration-lucario-tech-sticker-collection":12986,
 "samleboden.no/products/pokemon-30th-celebration-mini-tin":9021,
 "samleboden.no/products/pokemon-30th-celebration-poster-collection":12990,
 "samleboden.no/products/pokemon-30th-celebration-upc-night":13006,
