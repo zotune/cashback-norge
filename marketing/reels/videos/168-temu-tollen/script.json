@@ -1,0 +1,39 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "eu": "https://www.regjeringen.no/no/aktuelt/sporsmal-og-svar-om-hvordan-eus-nye-tollavgift-pa-lavverdiforsendelser-pavirker-norge-temu-tollen/id3169027/ (09.07.2026): EU innførte tollavgift på lavverdiforsendelser 1. juli 2026. Regjeringen utreder lignende tiltak for Norge. Tre euro er en midlertidig sats.",
+    "norway": "https://www.frifagbevegelse.no/nyheter/kan-bli-dyrere-a-handle-pa-temu/2740106: budsjettpartiene ber om en utredning med revidert budsjett 2027 som frist. Ikke innført.",
+    "voec": "https://www.toll.no/no/netthandel/VOEC: varer under 3 000 kr fra VOEC-registrerte butikker, moms betales i nettbutikken, ingen ekstra avgifter og gebyr når varen kommer. Unntak for blant annet mat, alkohol og tobakk.",
+    "register": "https://www.skatteetaten.no/person/avgifter/kjop-fra-utlandet/nettbutikker-og-e-markedsplasser-som-er-registrert-i-voec-registeret/, lest 24.12.2026: temu.com og aliexpress.com står i registeret."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp! Må jeg betale Temu-toll?"
+    },
+    {
+      "id": "eu",
+      "line": "EU tar nå tre euro ekstra på billige varer."
+    },
+    {
+      "id": "no",
+      "line": "Men Norge har ikke innført den. Ikke ennå!"
+    },
+    {
+      "id": "rule",
+      "line": "Er varen under {3 000 kr,|tre tusen kroner,} betaler du momsen i kassen hos Temu og AliExpress."
+    },
+    {
+      "id": "fee",
+      "line": "Da slipper du gebyr når pakka kommer."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som elsker pakker!"
+    }
+  ]
+}

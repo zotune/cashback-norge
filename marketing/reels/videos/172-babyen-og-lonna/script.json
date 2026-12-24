@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "kiwi": "https://kiwi.no/fordeler/bleieavtalen, lest 24.12.2026: rundt seks bleier om dagen og over 2 000 i året. KIWI PLUSS gir 50 % Trumf-bonus på alle bleiepakker (Libero, Pampers og Vilje), kun private husholdninger. https://kiwi.no/informasjon/om-kiwi-pluss: gratis, og bonusen kan brukes i butikk eller overføres til konto.",
+    "rema": "https://www.rema.no/fordeler/rema-appen/, lest 24.12.2026: 50 % priskutt på bleier i REMA-appen.",
+    "pack": "https://kiwi.no/bleier/spar-penger-barnefamilier, lest 24.12.2026: gratis babypakke til KIWI PLUSS-kunder, fra tre måneder før termin til én måned etter fødsel. Én per kunde."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Babyen min bæsjer opp hele lønna!"
+    },
+    {
+      "id": "count",
+      "line": "Over to tusen bleier i året. To tusen!"
+    },
+    {
+      "id": "kiwi",
+      "line": "Med KIWI PLUSS får du {50 %|femti prosent} bonus på alle bleier."
+    },
+    {
+      "id": "rema",
+      "line": "Og med REMA-appen er de halv pris i kassa."
+    },
+    {
+      "id": "free",
+      "line": "Begge er gratis. KIWI gir deg en babypakke også."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til noen som venter barn!"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tv": "https://cashbacknorge.no/tilbud/, lest 24.12.2026 (priser og historikk fra Prisjakt): LG OLED55C6 14 490 kr hos Komplett, før 24 990 kr, laveste registrerte pris 11 990 kr. 24 990 − 14 490 = 10 500 kr. 14 490 − 11 990 = 2 500 kr.",
+    "game": "Samme side: EA Sports FC 27 (PS5) 439 kr hos Proshop, før 509 kr, laveste registrerte pris siden september 2026. Tilbudet varer til 10. januar 2027, frakt 109 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Se opp! Prisene faller!"
+    },
+    {
+      "id": "tv",
+      "line": "Denne TV-en er satt ned {10 500 kr!|ti tusen fem hundre kroner!}"
+    },
+    {
+      "id": "but",
+      "line": "Men den har vært enda {2 500 kr|to tusen fem hundre kroner} billigere."
+    },
+    {
+      "id": "game",
+      "line": "Dette spillet, derimot? Det har aldri vært billigere."
+    },
+    {
+      "id": "tool",
+      "line": "Under Tilbud på Cashback Norge ser du forskjellen."
+    },
+    {
+      "id": "end",
+      "line": "Vent til prisen lander! Lenken ligger i bio."
+    }
+  ]
+}

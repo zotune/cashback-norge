@@ -1,0 +1,39 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/adidas, lest 24.12.2026: vanlig sats 4,8 %, på hele sortimentet. Julekampanjen på 5,7 % varer ut 24. desember 2026.",
+    "others": "data/cashback-index.json 24.12.2026: Dreams 4,2 %, Spenn 3,8 %, Rabble opptil 3 %.",
+    "student": "data/cashback-index.json 24.12.2026 (Studentkortet): 15 % rabatt på ordinære varer på adidas.no, kan ikke kombineres med andre tilbud.",
+    "sum": "4,8 % av 1 000 kr = 48 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Nyttårsforsettet mitt løp fra meg!"
+    },
+    {
+      "id": "why",
+      "line": "Skoene stakk. Jeg ligger fortsatt på sofaen."
+    },
+    {
+      "id": "cash",
+      "line": "Skal du ha nye, kan du få {4,8 %|fire komma åtte prosent} tilbake hos Adidas."
+    },
+    {
+      "id": "sum",
+      "line": "Koster skoene {1 000 kr,|tusen kroner,} er det {48 kr.|førtiåtte kroner.}"
+    },
+    {
+      "id": "stud",
+      "line": "Er du student, kan du få {15 %|femten prosent} rabatt i stedet."
+    },
+    {
+      "id": "end",
+      "line": "Fang forsettet! Lenken ligger i bio."
+    }
+  ]
+}

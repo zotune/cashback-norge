@@ -55,6 +55,16 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [163](../../videos/163-kjendisen-roper/) | En kjendis roper på svigermor i megafon | Memmo (annonse) | 1,95 |
 | [164](../../videos/164-venterommet-1997/) | Bladet på venterommet er fra 1997 | Bladkongen (annonse) | 2,60 |
 | [165](../../videos/165-hotell-uten-fjas/) | En hvalross spiller piano på hotellsenga | Citybox (annonse) | 2,75 |
+| [166](../../videos/166-temu-raset/) | Et ras av Temu-pakker begraver quokkaen | Temu via NettBonus (annonse) | 2,50 |
+| [167](../../videos/167-hamstersofaen/) | Sofaen fra AliExpress passer til en hamster | AliExpress via Sparebørsen (annonse) | 2,60 |
+| [168](../../videos/168-temu-tollen/) | En elg i tolluniform stopper pakka | Deling | 1,60 |
+| [169](../../videos/169-prisene-faller/) | En TV faller fra himmelen mot et redningsnett | Tilbud-siden | 1,60 |
+| [170](../../videos/170-kundeavis-rally/) | Handlevogna suser forbi 18 butikker | Dagligvarer-siden | 1,90 |
+| [171](../../videos/171-storpakken-lurer/) | Sumokamp mellom ett stort og tre små glass | Deling, Dagligvarer-siden | 1,60 |
+| [172](../../videos/172-babyen-og-lonna/) | Babyen bæsjer opp lønna | Deling | 1,70 |
+| [173](../../videos/173-forsettet-stakk/) | Joggeskoene løper fra nyttårsforsettet | Adidas via Sparebørsen (annonse) | 1,30 |
+| [174](../../videos/174-passet-i-gaar/) | Genseren som passet i går, sprekker | Lindex via Sparebørsen (annonse) | 1,30 |
+| [175](../../videos/175-finn-en-feil/) | Finn én feil på tre sekunder | Prismatch, utvidelsen | 1,90 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
@@ -65,6 +75,10 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 146–154 viser også priser og satser fra 24. desember 2026. Satsene i 146, 147, 150, 151 og 152 er tidsbegrensede, og 154 viser tre satser side om side: sjekk dem samme dag. 148 regner snittet for tre runder: behold prisen fra fjerde runde i både film og tekst. 153 skal bare friste folk som faktisk vurderer varmepumpe. 155 passer best før første lønning i januar 2027.
 
 157–165 viser priser og satser fra 24. desember 2026. Satsene i 158, 159, 160, 162, 163, 164 og 165 er tidsbegrensede: sjekk dem samme dag. 156 må ut før nyttår 2026, og reglene er for 2026. Koden i 157 gjelder til 4. januar 2027. Behold vilkårene om fart og andre måned i 161, og om automatisk fornyelse i 164. Kjendisene i 163 er oppdiktet: ikke bytt dem ut med ekte personer.
+
+Sparebørsens julekampanje varer [ut 24. desember 2026](https://spareborsen.no/). Fra 25. desember er satsene lavere enn det som står i teksten til 127 og det som vises i 134, 138, 139, 140, 146, 147, 150, 151, 152, 154, 157, 158, 159, 160, 162, 163, 164 og 165. Sjekk satsen samme dag som filmen publiseres.
+
+167, 173 og 174 bruker Sparebørsens vanlige satser, ikke kampanjesatsene. 166 bruker NettBonus. 169, 170, 171 og 175 viser eksempler fra 24. desember 2026, med dato i bildet. FC 27-tilbudet i 169 varer til 10. januar 2027. Regjeringen utreder en norsk lavverditoll: sjekk status før 168 publiseres. 173 passer best rundt nyttår.
 
 ## Bygg
 

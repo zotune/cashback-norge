@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/lindex, lest 24.12.2026: vanlig sats 5,6 %, på alt i nettbutikken. Julekampanjen på 7,6 % varer ut 24. desember 2026.",
+    "sum": "5,6 % av 1 500 kr = 84 kr.",
+    "other": "data/cashback-index.json 24.12.2026: Dreams-appen gir 7 % hos Lindex."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Den passet jo i går!"
+    },
+    {
+      "id": "why",
+      "line": "Barn vokser ut av alt mens du henter kaffe."
+    },
+    {
+      "id": "cash",
+      "line": "Men du kan få {5,6 %|fem komma seks prosent} tilbake hos Lindex."
+    },
+    {
+      "id": "sum",
+      "line": "Ny garderobe til {1 500 kr?|femten hundre kroner?} Da er det {84 kr.|åttifire kroner.}"
+    },
+    {
+      "id": "tip",
+      "line": "Og et lite triks: Kjøp én størrelse større!"
+    },
+    {
+      "id": "end",
+      "line": "Skynd deg, han vokser! Lenken ligger i bio."
+    }
+  ]
+}

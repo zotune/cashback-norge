@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "data/cashback-index.json 24.12.2026 (https://nettbonus.no/details/1212/temu): NettBonus 15 % til nye kunder og 5 % til eksisterende. Vanligvis ikke av porto, skatter og avgifter. Rabattkode som ikke kommer fra NettBonus gir ingen nettbonus.",
+    "sum": "15 % av 500 kr = 75 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Jeg skulle bare ha én ting på Temu!"
+    },
+    {
+      "id": "why",
+      "line": "Nå har jeg ti mobilholdere. Og ingen mobil!"
+    },
+    {
+      "id": "cash",
+      "line": "Er du ny kunde, kan du få {15 %|femten prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Handler du for {500 kr,|fem hundre kroner,} er det {75 kr.|syttifem kroner.}"
+    },
+    {
+      "id": "old",
+      "line": "Har du handlet der før, får du {5.|fem.}"
+    },
+    {
+      "id": "tip",
+      "line": "Og det du lar ligge? Der sparer du {100 %!|hundre prosent!}"
+    },
+    {
+      "id": "end",
+      "line": "Lenken ligger i bio."
+    }
+  ]
+}

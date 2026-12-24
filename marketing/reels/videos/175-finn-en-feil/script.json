@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://godpris.no/produkt/10367226, lest 24.12.2026: Sony WH-1000XM6 i svart, på lager. Multicom 4 252 kr, POWER, Elkjøp og Komplett 4 990 kr. POWER bekreftet på power.no samme dag. 4 990 − 4 252 = 738 kr, uten frakt.",
+    "tool": "https://cashbacknorge.no/: gratis tillegg for Chrome på PC og Mac, Safari på iPhone og iPad, og Firefox på Android."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Finn én feil! Du har tre sekunder."
+    },
+    {
+      "id": "count",
+      "line": "Tre! To! En!"
+    },
+    {
+      "id": "answer",
+      "line": "Prisen! Den ene koster {738 kr|sju hundre og trettiåtte kroner} mer."
+    },
+    {
+      "id": "same",
+      "line": "Samme hodetelefoner. To forskjellige butikker."
+    },
+    {
+      "id": "tool",
+      "line": "Cashback Norge sier fra når en annen butikk er billigere."
+    },
+    {
+      "id": "free",
+      "line": "Det er gratis, både på mobil og PC."
+    },
+    {
+      "id": "end",
+      "line": "Finn feilen før du betaler! Lenken ligger i bio."
+    }
+  ]
+}

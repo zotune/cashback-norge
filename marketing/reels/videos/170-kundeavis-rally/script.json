@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "list": "https://cashbacknorge.no/dagligvarer/, lest 24.12.2026: 1 492 tilbud fra kundeavisene til 18 butikker og kjeder, med søk, kilopris og siste dag.",
+    "pizza": "Samme side: KIWI Pizza Grandiosa 575 g 29,90 kr (52 kr/kg) og Peppes Pizza 570 g 39,90 kr (70 kr/kg), begge til 27. desember. Nærbutikken BigOne 590 g 69,90 kr (118 kr/kg), til 31. desember."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hold deg fast! Atten kundeaviser på ett sekund!"
+    },
+    {
+      "id": "list",
+      "line": "Hos Cashback Norge ligger alle tilbudene i én liste."
+    },
+    {
+      "id": "search",
+      "line": "Søk på pizza, og den billigste per kilo vinner."
+    },
+    {
+      "id": "date",
+      "line": "Du ser også når tilbudet er over."
+    },
+    {
+      "id": "wide",
+      "line": "KIWI, REMA, Extra, MENY. Alt på ett sted."
+    },
+    {
+      "id": "end",
+      "line": "Slutt å bla, begynn å spise! Lenken ligger i bio."
+    }
+  ]
+}
