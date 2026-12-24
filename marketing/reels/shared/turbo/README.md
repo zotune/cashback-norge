@@ -1,0 +1,61 @@
+# Turbo
+
+Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første bilde. Én film selger én ting og ber om én handling.
+
+| Episode | Krok | Selger | Omslag i sekunder |
+|---|---|---|---|
+| [115](../../videos/115-instabank-liten-skrift/) | Quokkaen pumper opp den lille skriften på et kredittkort | Instabank (annonse) | 1,90 |
+| [116](../../videos/116-handlekurv-lekker/) | Handlekurven lekker penger | Sparebørsen (annonse) | 0,90 |
+| [117](../../videos/117-prisboksing/) | Quokkaen bokser ned en prislapp på 2 000 kr | Cashback Norge | 1,40 |
+| [118](../../videos/118-norgespris/) | Norgespris er en tikkende bombe | Deling og følgere | 2,45 |
+| [119](../../videos/119-kredittscore/) | Quokkaen slår på en kraftmåler for å se scoren sin | Uno Score (annonse) | 1,35 |
+| [120](../../videos/120-halv-pris-maske/) | Quokkaen river «−50 %»-maska av en prislapp | Tilbudssiden | 1,30 |
+| [121](../../videos/121-sulten-kodeboks/) | Rabattkodefeltet i kassa spiser pengene dine | Cashback Norge | 1,35 |
+| [122](../../videos/122-forsinket-fly/) | Quokkaen rister penger ut av et forsinket fly | Flyforsinkelser (annonse) | 1,95 |
+| [123](../../videos/123-bytt-gaven/) | Butikken spytter julegaven tilbake | Cashback Norge | 1,75 |
+| [124](../../videos/124-mobildata/) | Mobildata spruter ut av en brannslange | Talkmore (annonse) | 0,45 |
+| [125](../../videos/125-bursdagskake/) | Quokkaen spretter ut av en bursdagskake | Bursdagslista | 1,30 |
+| [126](../../videos/126-hvor-er-haken/) | En «gratis» sekk henger på en diger fiskekrok | Barnas Bokverden (annonse) | 1,98 |
+| [127](../../videos/127-dyrere-enn-champagne/) | En blekkdråpe er finere enn champagnen | Inkclub (annonse) | 1,90 |
+| [128](../../videos/128-sultent-kjoleskap/) | Kjøleskapet brøler etter middag | HelloFresh (annonse) | 1,90 |
+| [129](../../videos/129-mormor-sier-nei/) | Mormor slår vekk trygghetsalarmen med veska | Sensorem (annonse) | 1,40 |
+| [130](../../videos/130-forste-rorlegger/) | Quokkaen tetter rør mens regningen vokser | Mittanbud (annonse) | 1,45 |
+| [131](../../videos/131-grav-opp-mobilen/) | En død mobil bryter seg opp av grava | Lagring og deling | 2,70 |
+| [132](../../videos/132-drapet-pa-kvelden/) | Detektiv i svart-hvitt etterforsker drapet på kvelden din | Krimklubben (annonse) | 1,30 |
+| [133](../../videos/133-paslagsmyggen/) | En mygg suger penger ut av stikkontakten | Kilden Kraft (annonse) | 1,55 |
+| [134](../../videos/134-ingen-ror-seg/) | Alle fryser fordi noen mistet en linse | Lenson (annonse) | 1,40 |
+| [135](../../videos/135-bytt-tre-ting/) | Tom lommebok, tre brytere og 880 kr | OneCall, Kilden Kraft og Telia (annonse) | 1,95 |
+
+118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
+
+123 gjelder romjula. 124 viser prisene til [Talkmore](https://talkmore.no/privat/abonnement/mobil/enkelt) 24. desember 2026. Sjekk dem samme dag som filmen publiseres. 122 følger dagens [EU-regler](https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm), og de nye reglene gjelder etter planen fra 23. oktober 2027. Bytt «januar» i 125 hvis den skal brukes en annen måned.
+
+126–130 og 132–135 viser priser og satser fra 24. desember 2026. Kildene står i `script.json` i hver mappe. Sjekk dem samme dag som filmen publiseres. 134 gjelder til 17. januar 2027. Prisene i 130 er oppdiktet, og det står i bildet. 126 og 132 er ettårige medlemskap: behold vilkårene i både film og tekst.
+
+## Bygg
+
+Følg [oppsettet](../../README.md#oppsett) og kjør fra `marketing/reels`:
+
+```powershell
+.venv/bin/python.exe tts.py videos/117-prisboksing
+node render.mjs 117-prisboksing --still 0,0.8,3
+node render.mjs 117-prisboksing --workers 10
+```
+
+`--workers` fordeler bildene på flere nettlesere og tar rundt et halvt minutt på 24 kjerner. Den krever at `__seek` bare avhenger av tiden. Faller taletjenesten ut, prøv igjen senere eller send hele manuset i én forespørsel.
+
+## Lag en ny
+
+- `turbo.js` har kamera, bevegelsesuskarphet, titler (`slam`), merkelapper (`pill`), partikler (`spray`), smell (`bang`), stemmestyrt teksting og figuren (`hero`). `hero` kan sperre opp øynene (`bulge`), bli sint (`mad`), få boksehansker (`hands: 'glove'`) og strekke armene dit de trengs. `run(t)` gir føtter som løper.
+- `at('one', 2)` er tidspunktet for tredje ord i replikken `one`. Legg slag, lyd og titler på ordet de hører til. Sjekk ordnumrene når manuset endres.
+- Første bilde skal vise problemet og kroken uten lyd. Hold titler mellom y 230 og 700, teksting rundt y 1300 og viktig innhold over y 1500.
+- `props.js` (fra 126) har bakgrunner (`stage`), scenebytter (`cut`), kort, prisrader, stempel, mobil, bøker, lupe og sluttplakat (`outro`). Navn i `scene.js` kan ikke være like funksjoner i de delte filene.
+- `sound.py` lager lydeffekter og fire låter. Velg låt med `score: 'turbo-0'` til `turbo-3`. `turbo-3` er detektivlåta.
+
+## Kredittkort og finans
+
+- [Forskrift om markedsføring av kreditt § 4](https://forbrukertilsynet.no/wp-content/uploads/2022/12/veiledning-til-forskrift-om-markedsforing-av-kreditt.pdf): Rabatter og bonuser kan ikke få en mer fremtredende plass enn priseksempelet. En krok som «5 % rabatt!» med renten i liten skrift er derfor ikke greit. Episode 115 viser pris og fordel i to like store ruter, leser opp prisen og avslutter med begge på skjermen.
+- § 5: Ikke fremhev at kreditten er rask eller enkel å få.
+- [TikTok](https://www.tiktok.com/legal/page/global/bc-policy/en) tillater ikke merkevareinnhold for kredittkort i Norge (regler fra 30. oktober 2026). Legg kredittfilmer på andre plattformer.
+- Det samme gjelder Uno Score (119). Eieren Uno Finans formidler lån, og det skal sies i filmen.
+- Les [månedens rabatt](https://instabank.no/kredittkort/rabatter) samme dag som filmen publiseres. Kategorien kan bli endret.

@@ -1,0 +1,19 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.0,
+  "sources": {
+    "feature": "Prismatch, rabattkoder og cashback i nettleserutvidelsen, src/extension/content.ts.",
+    "example": "Fiktivt regneeksempel. 2 000 − 400 = 1 600. 10 % av 1 600 = 160, gir 1 440. 5 % av 1 440 = 72, gir 1 368. Til sammen 632 kr. Forutsetter at butikken godtar kode og cashback sammen."
+  },
+  "segments": [
+    { "id": "hook", "line": "Full pris? Ikke i dag!" },
+    { "id": "one", "line": "Runde én. Prismatch! Samme vare, {400 kr|fire hundre kroner} billigere." },
+    { "id": "two", "line": "Runde to. Rabattkode! {10 %|Ti prosent} av." },
+    { "id": "three", "line": "Runde tre. Cashback! {5 %|Fem prosent} tilbake." },
+    { "id": "ko", "line": "Knockout! Du sparte {632 kr!|seks hundre og trettito kroner!}" },
+    { "id": "end", "line": "Få Cashback Norge gratis i nettleseren. Lenke i bio." }
+  ]
+}

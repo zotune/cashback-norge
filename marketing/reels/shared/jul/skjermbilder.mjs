@@ -1,4 +1,4 @@
-// node shared/jul/skjermbilder.mjs [107|108|109]
+// node shared/jul/skjermbilder.mjs [107 108 109 110 113 114]
 // Record the local site and the built extension's content script in a closed demo.
 // No outgoing requests, real merchants, clipboard writes or changes to user settings.
 import {chromium} from 'playwright';
@@ -7,7 +7,8 @@ import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
 import assert from 'node:assert/strict';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
-const names=['107-mobil-cashback','108-pc-rabattkode','109-prismatch-hoyttaler'];
+const names=['107-mobil-cashback','108-pc-rabattkode','109-prismatch-hoyttaler',
+  '110-strai-kjokken','113-null-cashback','114-sofakupp'];
 const sample={
   merchantName:'Juleboden',domains:['juleboden.test'],sourceUrl:'https://juleboden.test/',
   activationUrl:'https://juleboden.test/',updatedAt:'2026-12-18T09:00:00Z',
@@ -28,9 +29,20 @@ const price={
 };
 const browser=await chromium.launch({args:['--disable-gpu','--force-color-profile=srgb']});
 try{
-  for(const [idx,name] of names.entries()){
-    if(process.argv[2]&&!name.startsWith(process.argv[2]))continue;
-    const mobile=idx===0,product=idx===2,dir=resolve(root,'videos',name,'assets');
+  for(const name of names){
+    const episode=parseInt(name,10);
+    if(process.argv[2]&&!process.argv.slice(2).includes(String(episode)))continue;
+    const membership=episode===110||episode===114;
+    const mobile=episode===107||membership,product=episode===109||episode===113,dir=resolve(root,'videos',name,'assets');
+    const index=membership?JSON.parse(await readFile(resolve(root,'../../data/cashback-index.json'),'utf8')):{version:1,offers,providers};
+    const productName=episode===113?'Fjell Pro 16':speaker;
+    const demoPrice=episode===113?{
+      ...price,productName,shopName:'Fjell Data',amount:15000,price:'15 000 kr',sortAmount:15000,
+      offerUrl:'https://fjell.test/pro16',productUrl:'https://demo.test/pro16',
+      alternatives:price.alternatives.map((a,i)=>({...a,productName,shopName:i?'Juleboden':'Fjell Data',
+        price:i?'20 000 kr':'15 000 kr',amount:i?20000:15000,shippingPrice:'0 kr',totalPrice:i?'20 000 kr':'15 000 kr',
+        sortAmount:i?20000:15000,offerUrl:i?'https://juleboden.test/produkt/pro16':'https://fjell.test/pro16'}))
+    }:price;
     await mkdir(dir,{recursive:true});
     const context=await browser.newContext({colorScheme:'dark',locale:'nb-NO',timezoneId:'Europe/Oslo',
       viewport:mobile?{width:375,height:812}:{width:1220,height:870},deviceScaleFactor:3,isMobile:mobile,hasTouch:mobile});
@@ -40,14 +52,14 @@ try{
     await page.route('**/*',async route=>{
       const {hostname,pathname}=new URL(route.request().url());
       if(hostname==='cashbacknorge.test'){
-        if(pathname==='/cashback-index.json')return route.fulfill({json:{version:1,offers,providers}});
+        if(pathname==='/cashback-index.json')return route.fulfill({json:index});
         if(/^\/(?:index.html|site.css|theme.js|shared-data.js|logo.png|favicon.png|quokka-mascot.png)?$/.test(pathname))
           return route.fulfill({path:resolve(root,'../../site',pathname.slice(1)||'index.html')});
       }
       if(hostname==='juleboden.test'&&route.request().isNavigationRequest()){
-        const data={'@context':'https://schema.org','@type':'Product',name:speaker,offers:{'@type':'Offer',price:'1199',priceCurrency:'NOK',availability:'https://schema.org/InStock'}};
+        const data={'@context':'https://schema.org','@type':'Product',name:productName,offers:{'@type':'Offer',price:episode===113?'20000':'1199',priceCurrency:'NOK',availability:'https://schema.org/InStock'}};
         return route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><title>Juleboden</title><style>html,body{background:transparent}</style>'+
-          (product?'<h1>'+speaker+'</h1><script type="application/ld+json">'+JSON.stringify(data)+'</script>':'')});
+          (product?'<h1>'+productName+'</h1><script type="application/ld+json">'+JSON.stringify(data)+'</script>':'')});
       }
       return route.fulfill({json:[]});
     });
@@ -68,16 +80,25 @@ try{
       const search=page.locator('.search'),sum=page.locator('.global-sum');
       await page.locator('.results .merchant').first().waitFor();
       const target={search:'.search',sum:'.global-sum',a:'.offer:has(.badge-demoa)',b:'.offer:has(.badge-demob)'};
-      for(const [key,q,n] of [['blank','',''],['jul','Jul',''],['search','Juleboden',''],['start','Juleboden','1'],['ten','Juleboden','10'],['hundred','Juleboden','100'],['one','Juleboden','1000'],['fifteen','Juleboden','15'],['half','Juleboden','150'],['two','Juleboden','1500']]){
+      const store=episode===110?'Strai':'Skeidar';
+      const pick=episode===110?'bate':'huseierne';
+      const queries=membership?[['search',store,'']]:[['blank','',''],['jul','Jul',''],['search','Juleboden',''],['start','Juleboden','1'],['ten','Juleboden','10'],['hundred','Juleboden','100'],['one','Juleboden','1000'],['fifteen','Juleboden','15'],['half','Juleboden','150'],['two','Juleboden','1500']];
+      for(const [key,q,n] of queries){
         await search.fill(q);
         if(n)await sum.fill(n);
         await page.evaluate(()=>{document.activeElement.blur();scrollTo(0,document.querySelector('.search').getBoundingClientRect().top+scrollY-120)});
         await page.waitForTimeout(300);
-        await shot(key,{x:0,y:0,width:375,height:812},target);
+        if(membership){
+          const a='.results .offer:has(.badge-'+pick+')';
+          const result=await page.locator(a).first().innerText();
+          console.log(result);
+          assert.match(result,episode===110?/25\s*%/:/20\s*%/);
+          await shot(key,{x:0,y:0,width:375,height:812},{search:'.search',a});
+        }else await shot(key,{x:0,y:0,width:375,height:812},target);
         if(key==='one'||key==='two')assert.match(await page.locator('.results').innerText(),key==='one'?/80 kr/:/120 kr/);
       }
     }else{
-      await page.goto('https://juleboden.test/'+(product?'produkt/nordlys-s2':'kasse'));
+      await page.goto('https://juleboden.test/'+(episode===113?'produkt/pro16':product?'produkt/nordlys-s2':'kasse'));
       await page.evaluate(({product,price,coupon})=>{
         const storage={'cashback-varsler-codes-collapsed':true,'cashback-varsler-price-match-collapsed':true,'cashback-varsler-chips-collapsed':true};
         window.chrome??={};
@@ -88,7 +109,7 @@ try{
           cb({ok:false,reason:'Demo'});
         }};
         Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>{window.demoCode=s}}});
-      },{product,price,coupon});
+      },{product,price:demoPrice,coupon});
       await page.addScriptTag({content:await readFile(resolve(root,'../../dist/extension/assets/content.js'),'utf8')});
       const menu=product?'.price-match-toggle':'.codes-toggle';
       await page.locator(menu).waitFor({state:'visible'});
@@ -110,7 +131,7 @@ try{
       }else{
         await log('open',{info});
         await page.locator(info).first().hover();
-        const selector='.price-match-tooltip:has-text("Lydhuset")';
+        const selector='.price-match-tooltip:has-text("'+demoPrice.shopName+'")';
         const tip=page.locator(selector).first();
         await tip.waitFor({state:'visible'});
         console.log((await tip.innerText()).slice(0,400));

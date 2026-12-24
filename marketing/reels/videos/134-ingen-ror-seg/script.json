@@ -1,0 +1,16 @@
+{
+  "voice": "nb-NO-PernilleNeural", "rate": "+12%", "leadIn": 0.06, "gap": 0.15, "tail": 1.2,
+  "sources": {
+    "offer": "https://www.lenson.com/no/, lest 24.12.2026: 20 % på linser og tilbehør t.o.m. 17.01.2027. Acuvue Oasys 1-Day with Hydraluxe, 90 stk., 999 kr til 799 kr.",
+    "scan": "Samme side: «Bruk din telefon for å scanne strekkoden på din linseeske. Vi finner da din linse og fyller i styrkene.»",
+    "cashback": "Sparebørsen 7,6 % (indeksen 24.12.2026, tidsbegrenset sats)."
+  },
+  "segments": [
+    { "id": "hook", "line": "Stopp! Ingen må røre seg!" },
+    { "id": "lost", "line": "Mistet du en linse? Hos Lenson er det {20 %|tjue prosent} på nye." },
+    { "id": "ex", "line": "Nitti endagslinser går fra {999 kr|ni hundre og nittini kroner} til {799.|sju hundre og nittini.}" },
+    { "id": "scan", "line": "Skann strekkoden på eska, så finner de linsa di." },
+    { "id": "back", "line": "Via Sparebørsen får du {7,6 %|sju komma seks prosent} tilbake i tillegg." },
+    { "id": "end", "line": "Skynd deg, det varer til {17. januar.|syttende januar.} Lenken ligger i bio." }
+  ]
+}

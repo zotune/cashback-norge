@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+7%",
+  "leadIn": 0.16,
+  "gap": 0.19,
+  "tail": 1.1,
+  "sources": {
+    "feature": "src/extension/content.ts. Fleksible datoer hos PanFlights og datopar i Prismatch på støttede kilder.",
+    "example": "To fiktive tur-retur-søk for fire voksne, samme rute, varighet og bagasje. Alle fire plasser er med i totalen. 13 960 − 9 160 = 4 800 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Ville du flyttet ferien to dager for {4 800 kr?|fire tusen åtte hundre kroner?}"
+    },
+    {
+      "id": "first",
+      "line": "Fire venner skal på tur. De søker på alle fire samtidig."
+    },
+    {
+      "id": "second",
+      "line": "På {PanFlights|Pann flaits} velger de fleksible datoer."
+    },
+    {
+      "id": "turn",
+      "line": "Med Cashback Norge ser de flere datoer i Prismatch."
+    },
+    {
+      "id": "answer",
+      "line": "I eksempelet faller totalen fra {13 960 kr|tretten tusen ni hundre og seksti} til {9 160 kr.|ni tusen hundre og seksti kroner.}"
+    },
+    {
+      "id": "tip",
+      "line": "Det er {1 200 kr|tolv hundre kroner} mindre per person!"
+    },
+    {
+      "id": "end",
+      "line": "Sjekk reisetid og bagasje før dere bestiller."
+    }
+  ]
+}

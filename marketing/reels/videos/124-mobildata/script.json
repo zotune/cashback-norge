@@ -1,0 +1,21 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.2,
+  "sources": {
+    "average": "Nkom, Ekomstat_Mobiltjenester.csv, helår 2025, privat mobiltelefoni: 734 842 388 GB fordelt på 3 989 564 fakturerte abonnement og 376 381 kontantkort = 168 GB i året, 14,0 GB i måneden. https://nkom.no/statistikk/nedlasting-av-datasett",
+    "large": "https://nkom.no/aktuelt/aldri-for-har-nordmenn-kjopt-sa-mye-mobildata (15.05.2026): 34 prosent av abonnentene hadde over 100 GB inkludert ved utgangen av 2025.",
+    "price": "https://talkmore.no/privat/abonnement/mobil/enkelt, lest 24.12.2026: Ubegrenset Normal 549 kr/mnd., 18 GB 399 kr/mnd. (549 − 399) × 12 = 1 800 kr.",
+    "commission": "src/backend/providers/tradetracker.ts. Cashback Norge får provisjon fra Talkmore."
+  },
+  "segments": [
+    { "id": "hook", "line": "Du spyler bort mobildata!" },
+    { "id": "use", "line": "Vi bruker {14 GB|fjorten gigabyte} i måneden i snitt." },
+    { "id": "big", "line": "Likevel har hver tredje over {100.|hundre.}" },
+    { "id": "check", "line": "Sjekk forbruket i innstillingene på mobilen." },
+    { "id": "save", "line": "Hos Talkmore sparer du {1 800 kr|atten hundre kroner} i året på å gå fra ubegrenset til {18 GB.|atten gigabyte.}" },
+    { "id": "end", "line": "Sammenlign på Cashback Norge. Lenken ligger i bio." }
+  ]
+}

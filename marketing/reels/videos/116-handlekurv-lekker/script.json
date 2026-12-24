@@ -1,0 +1,20 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+11%",
+  "leadIn": 0.06,
+  "gap": 0.13,
+  "tail": 1.6,
+  "sources": {
+    "rates": "https://spareborsen.no/, lest 23.12.2026: «Halvparten av butikkene gir mellom 5 og 11 % av kjøpesummen». Godkjent cashback kan tas ut når saldoen er minst 100 kr.",
+    "bonus": "Vervelenken på spareborsen.no, lest 23.12.2026: 50 kr settes inn ved registrering med Vipps. Vilkårene punkt 4 og 5: bonusen kan ikke tas ut alene, og minst ett kjøp må være godkjent.",
+    "example": "Regneeksempel: 5 % av 1 000 kr er 50 kr. Satsen varierer mellom butikkene."
+  },
+  "segments": [
+    { "id": "hook", "line": "Stopp! Handlekurven din lekker penger!" },
+    { "id": "how", "line": "Gå via Sparebørsen før du handler, så får du litt av kjøpet tilbake." },
+    { "id": "sum", "line": "Handler du for {1 000 kr|tusen kroner} med {5 %|fem prosent} cashback, får du {50 kr.|femti kroner.}" },
+    { "id": "bonus", "line": "Ny kunde? Med Vipps får du {50 kr|femti kroner} ekstra på saldoen." },
+    { "id": "terms", "line": "De kan tas ut etter et godkjent kjøp, når du har minst {100 kr.|hundre kroner.}" },
+    { "id": "end", "line": "Tett hullet! Lenken ligger i bio." }
+  ]
+}

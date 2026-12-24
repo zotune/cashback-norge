@@ -1,0 +1,20 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+9%",
+  "leadIn": 0.06,
+  "gap": 0.14,
+  "tail": 2.6,
+  "sources": {
+    "card": "https://instabank.no/kredittkort, lest 23.12.2026: nominell rente 18,9 %, effektiv rente 22,85 %, 45 000 kr o/1 år, kostnad 5 219 kr, totalt 50 219 kr. Termingebyr 40 kr. Ingen rentefri periode.",
+    "rebate": "https://instabank.no/kredittkort/rabatter, lest 23.12.2026: fast 5 % rabatt på kollektivtransport og elbillading. Maks 500 kr per måned og 3 000 kr per år, samlet for alle rabatter.",
+    "rules": "Forskrift om markedsføring av kreditt § 4: rabatten kan ikke få en mer fremtredende plass enn prisopplysningene. Derfor er priseksempelet lest opp, vist like stort som rabatten og med i sluttbildet."
+  },
+  "segments": [
+    { "id": "hook", "line": "Vi blåser opp den lille skriften på dette kredittkortet!" },
+    { "id": "free", "line": "Ingen rentefri periode. Renter fra første dag." },
+    { "id": "cost", "line": "Effektiv rente er {22,85 %.|tjueto komma åttifem prosent.} {45 000 kr|Førtifem tusen kroner} over ett år koster {5 219 kr.|fem tusen to hundre og nitten kroner.}" },
+    { "id": "perk", "line": "Og fordelen? {5 %|Fem prosent} rabatt på elbillading og kollektivtransport." },
+    { "id": "cap", "line": "Maks {500 kr|fem hundre kroner} i måneden." },
+    { "id": "end", "line": "Passer det for deg? Les vilkårene først. Lenke i bio." }
+  ]
+}

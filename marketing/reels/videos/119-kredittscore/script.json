@@ -1,0 +1,21 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+11%",
+  "leadIn": 0.06,
+  "gap": 0.14,
+  "tail": 1.6,
+  "sources": {
+    "score": "https://www.unoscore.no/kredittscore, lest 23.12.2026: «Se din kredittscore fra 0-1000», «opplysningene fra skatteoppgjør, betalingshistorikk og gjeldshistorikk har en påvirkning», «helt gratis og uforpliktende», «Logg inn med Vipps».",
+    "owner": "https://www.unoscore.no/omunoscore: Uno Score AS er 100 % eid av Uno Finans AS, som driver låneformidling. Medlemsvilkårene: medlemmer kan få annonser for blant annet lån på e-post, SMS og telefon, og kan si opp når de vil.",
+    "example": "612 er et oppdiktet eksempel.",
+    "commission": "Annonselenke via Orion. Cashback Norge får provisjon."
+  },
+  "segments": [
+    { "id": "hook", "line": "Banken kan sjekke poengsummen din. Har du sett den selv?" },
+    { "id": "scale", "line": "Kredittscoren går fra null til tusen." },
+    { "id": "what", "line": "Skatten, gjelda og betalingene dine teller." },
+    { "id": "how", "line": "Hos Uno Score ser du din helt gratis. Logg inn med Vipps." },
+    { "id": "terms", "line": "Eieren formidler lån, så du kan få lånetilbud. Bare si nei!" },
+    { "id": "end", "line": "Hva er din? Lenken ligger i bio." }
+  ]
+}

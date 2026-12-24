@@ -1,0 +1,15 @@
+{
+  "voice": "nb-NO-PernilleNeural", "rate": "+12%", "leadIn": 0.06, "gap": 0.15, "tail": 1.2,
+  "sources": {
+    "price": "https://kildenkraft.no/prisliste/, lest 24.12.2026: Spot Standard 14,90 øre/kWh og 35 kr/mnd., Spot Garanti 5,90 øre/kWh og 59 kr/mnd., begge uten bindingstid. 16 000 kWh: 2 804 kr mot 1 652 kr i året, forskjell 1 152 kr.",
+    "cashback": "Sparebørsen 280 kr for nye kunder (indeksen 24.12.2026)."
+  },
+  "segments": [
+    { "id": "hook", "line": "Noe suger penger ut av stikkontakten din!" },
+    { "id": "what", "line": "Det heter påslag, og du betaler det for hver kilowattime." },
+    { "id": "ex", "line": "Samme strøm, men to avtaler: {1 150 kr|elleve hundre og femti kroner} i forskjell på et år." },
+    { "id": "check", "line": "Sjekk påslaget og månedsprisen din." },
+    { "id": "back", "line": "Bytter du til Kilden Kraft via Sparebørsen, kan du få {280 kr|to hundre og åtti kroner} tilbake." },
+    { "id": "end", "line": "Lenken ligger i bio." }
+  ]
+}

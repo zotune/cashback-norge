@@ -1,5 +1,7 @@
 # Reels for cashbacknorge.no
 
+**[Turbo 115–135](shared/turbo/README.md)** er korte filmer med høyt tempo, der quokkaen gjør noe fysisk med problemet: bokser ned en prislapp, river maska av et salg eller fôrer rabattkodefeltet. Der står også reglene for finansreklame.
+
 **[Julefilmene 97–109](shared/jul/README.md)** bruker originalansiktet fra avataren og tretten musikkarrangementer. I episode 102–106 kjører quokkaen slede, sjekker inn på fjellhotell, tar julevasken, handler klementiner og står på ski. Episode 107–109 viser Sum på mobil og Rabattkoder og Prismatch i utvidelsen på PC. Prisene og rabattene i filmene er regneeksempler.
 
 **[Kveldstur · ny animasjonsmal](shared/kveldstur/README.md)** starter med [96 · Blåbær](videos/96-blaabaer/). Quokkaen handler i en vintergate og velger mellom to kurvstørrelser. Prisene er et regneeksempel. Malen har en egen tegnet figur, sceneskift styrt av stemmen og et nytt lydspor.
@@ -112,7 +114,7 @@
 | `out/94-onecall-provekjop.mp4` | OneCall PrøveKjøp · 1 kr/mnd i to måneder. NettBonus oppgir 300 kr ved bytte. Bonus på PrøveKjøp er uavklart. | «100 GB for 1 kr/mnd?» |
 | `out/95-talkmore-1000-kr.mp4` | Talkmore: NettBonus gir 1000 kr ved bytte (kampanje 23.11–14.12), Trumf 500 kr + 4 %. Ikke begge: Trumf-gave siste 12 mnd gir ingen NettBonus. Regneeksempel: 4 % av 500 kr = 20 kr/mnd. | «1000 kr for å bytte?» |
 
-Hver video finnes også som `*-uten-musikk.mp4`. Bruk den hvis du vil legge på trendende lyd fra Instagram-biblioteket (gir ofte mer rekkevidde). Sett musikken til ca. 10–15 % volum.
+Legg til `--uten-musikk` når du bygger for å få med en `*-uten-musikk.mp4`. Bruk den hvis du vil legge på trendende lyd fra Instagram-biblioteket (gir ofte mer rekkevidde). Sett musikken til ca. 10–15 % volum.
 
 Filer med `--postet-ig-tiktok` i navnet er allerede lagt ut.
 

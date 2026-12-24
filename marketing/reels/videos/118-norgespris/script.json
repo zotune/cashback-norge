@@ -1,0 +1,20 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+11%",
+  "leadIn": 0.06,
+  "gap": 0.15,
+  "tail": 1.8,
+  "sources": {
+    "rules": "https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/ (oppdatert 21.12.2026) og https://elhub.no/, lest 23.12.2026: «5. januar åpnes det for å bestille Norgespris for 2027. For å få Norgespris i 2027 må du bestille på nytt, også hvis du har Norgespris i dag. Bestiller du innen 20. januar gjelder bestillingen fra 1. januar.» Åpner kl. 9 på Elhub Min side.",
+    "price": "56,25 øre/kWh med mva, 45 øre uten mva (Nordland, Troms og Finnmark). Tak 5 000 kWh i måneden for bolig og 1 000 kWh for hytte.",
+    "lock": "Bundet fra du bestiller til 31. desember 2027, med 14 dagers avbestillingsfrist. Elhub Min side viser hva Norgespris ville kostet med eget forbruk."
+  },
+  "segments": [
+    { "id": "hook", "line": "Har du Norgespris? Den går ut på nyttårsaften!" },
+    { "id": "dark", "line": "Og nei, den fornyer seg ikke selv." },
+    { "id": "open", "line": "Vil du ha den i {2027,|tjuetjuesju,} må du bestille på nytt fra {5. januar.|femte januar.}" },
+    { "id": "limit", "line": "Gjør det innen {20. januar,|tjuende januar,} så gjelder den fra nyttår." },
+    { "id": "lock", "line": "Men da er du bundet ut året. Sjekk om det lønner seg først!" },
+    { "id": "end", "line": "Send denne til en som kommer til å glemme det." }
+  ]
+}

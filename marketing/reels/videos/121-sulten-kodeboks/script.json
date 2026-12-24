@@ -1,0 +1,20 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.2,
+  "sources": {
+    "feature": "Rabattkoder for butikken du er inne på, src/extension/content.ts (seksjonen «Rabattkoder»). Brukere kan melde fra om en kode virker eller er utgått.",
+    "example": "Oppdiktede koder og priser. 15 % av 1 200 = 180, gir 1 020."
+  },
+  "segments": [
+    { "id": "hook", "line": "Denne boksen i kassa spiser pengene dine!" },
+    { "id": "feed", "line": "Gi den en rabattkode i stedet." },
+    { "id": "one", "line": "Utgått." },
+    { "id": "two", "line": "Utgått." },
+    { "id": "three", "line": "Der satt den! {180 kr|Hundre og åtti kroner} spart." },
+    { "id": "tool", "line": "Cashback Norge viser kodene mens du er i butikken." },
+    { "id": "end", "line": "Gratis i nettleseren. Lenken ligger i bio." }
+  ]
+}

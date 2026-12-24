@@ -1,0 +1,16 @@
+{
+  "voice": "nb-NO-PernilleNeural", "rate": "+12%", "leadIn": 0.06, "gap": 0.15, "tail": 1.2,
+  "sources": {
+    "offer": "https://www.barnasbokverden.no/velkomstpakke-med-berganssekk-12l, lest 24.12.2026: valgfri Bergans Lilletind 12L og 3 bøker, verdi opptil 1647 kr. Porto 189 kr står i pakkevelgeren.",
+    "terms": "https://www.barnasbokverden.no/kundeservice: medlem i 12 måneder, ingen kjøpsplikt, hovedboken må avbestilles innen fristen, 850 kr ved utmelding før ett år. Porto 39 kr for hovedbok.",
+    "cashback": "Sparebørsen 163,20 kr for nytt medlemskap (indeksen 24.12.2026). 189 − 163,20 = 25,80 kr."
+  },
+  "segments": [
+    { "id": "hook", "line": "Gratis Bergans-sekk? Hvor er haken?" },
+    { "id": "pack", "line": "Barnas Bokverden sender sekk og tre bøker. Du betaler {189 kr|hundre og åttini kroner} i porto." },
+    { "id": "back", "line": "Via Sparebørsen får nye medlemmer {163 kr|hundre og sekstitre kroner} tilbake." },
+    { "id": "trap", "line": "Her er haken: Du er medlem i ett år, og må avbestille bøkene du ikke vil ha." },
+    { "id": "sum", "line": "Husker du det, koster alt {26 kr.|tjueseks kroner.}" },
+    { "id": "end", "line": "Lenken ligger i bio." }
+  ]
+}

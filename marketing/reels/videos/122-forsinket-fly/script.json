@@ -1,0 +1,21 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.2,
+  "sources": {
+    "rule": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm, lest 24.12.2026. Ankomst minst 3 timer for sent: 250, 400 eller 600 euro etter distanse (over 3 500 km ut av EU: 300 euro under 4 timer). Ikke ved ekstraordinære omstendigheter som uvær. De fleste tekniske feil regnes ikke som ekstraordinære.",
+    "example": "Kanariøyene er over 1 500 km fra Norge og innenfor EU/EØS: 400 euro. 4 × 400 = 1 600 euro × 10,625 (Norges Bank 23.12.2026) = 17 000 kr.",
+    "fee": "https://flyforsinkelser.no/ofte-stilte-sporsmal, lest 24.12.2026. 35 % inkl. mva. når de vinner, ellers gratis. Samme side sier at alle kan kreve erstatning selv.",
+    "commission": "src/backend/providers/partnerads.ts og tradedoubler.ts. Cashback Norge får provisjon."
+  },
+  "segments": [
+    { "id": "hook", "line": "Fly forsinket? Rist ut pengene!" },
+    { "id": "rule", "line": "Kommer du fram tre timer for sent, kan du ha krav på {250|to hundre og femti} til {600 euro.|seks hundre euro.}" },
+    { "id": "family", "line": "Fire på vei til Syden? Rundt {17 000 kr.|sytten tusen kroner.}" },
+    { "id": "but", "line": "Uvær teller ikke. Teknisk feil gjør som regel det." },
+    { "id": "how", "line": "Krev det gratis selv, eller la Flyforsinkelser ta jobben for {35 %.|trettifem prosent.}" },
+    { "id": "end", "line": "Du finner dem på Cashback Norge. Lenken ligger i bio." }
+  ]
+}

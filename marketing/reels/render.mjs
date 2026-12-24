@@ -1,4 +1,4 @@
-// Render a reel: node render.mjs <video-name> [--fps 30] [--still 3.2,8.5] [--draft]
+// Render a reel: node render.mjs <video-name> [--fps 30] [--still 3.2,8.5] [--draft] [--workers 8] [--uten-musikk]
 // Expects build/<name>/timeline.json + voice.wav (run tts.py first).
 import { chromium } from "playwright";
 import { spawn, execFileSync } from "node:child_process";
@@ -13,6 +13,8 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const fps = Number(opt("--fps", 30));
 const stills = opt("--still", "");
 const draft = args.includes("--draft");
+// Split the frames between several browsers. Needs a scene where __seek depends on time only.
+const workers = Math.max(1, Math.floor(Number(opt("--workers", 1))) || 1);
 
 const videoDir = resolve(ROOT, "videos", name);
 const buildDir = resolve(ROOT, "build", name);
@@ -20,13 +22,18 @@ const outDir = resolve(ROOT, "out");
 mkdirSync(outDir, { recursive: true });
 const timeline = JSON.parse(readFileSync(resolve(buildDir, "timeline.json"), "utf8"));
 
-const browser = await chromium.launch({ args: ["--disable-gpu", "--use-angle=swiftshader", "--force-color-profile=srgb"] });
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-page.on("pageerror", (e) => console.error("[page error]", e.message));
-page.on("console", (m) => { if (m.type() === "error") console.error("[console]", m.text()); });
-await page.addInitScript((tl) => { window.TIMELINE = tl; }, timeline);
-await page.goto(pathToFileURL(resolve(videoDir, "index.html")).href);
-const { duration, sfx, score } = await page.evaluate(() => window.__init());
+async function openScene() {
+  const browser = await chromium.launch({ args: ["--disable-gpu", "--use-angle=swiftshader", "--force-color-profile=srgb"] });
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  page.on("pageerror", (e) => console.error("[page error]", e.message));
+  page.on("console", (m) => { if (m.type() === "error") console.error("[console]", m.text()); });
+  await page.addInitScript((tl) => { window.TIMELINE = tl; }, timeline);
+  await page.goto(pathToFileURL(resolve(videoDir, "index.html")).href);
+  return { browser, page, info: await page.evaluate(() => window.__init()) };
+}
+const first = await openScene();
+const { browser, page } = first;
+const { duration, sfx, score } = first.info;
 
 if (stills) {
   for (const t of stills.split(",").map(Number)) {
@@ -46,22 +53,28 @@ execFileSync(python, [resolve(ROOT, "sfx.py"), resolve(buildDir, "sfx.json"), re
 
 const frames = Math.ceil(duration * fps);
 const silent = resolve(buildDir, "video.mp4");
+const t0 = Date.now();
 const ff = spawn("ffmpeg", [
   "-y", "-v", "error", "-f", "image2pipe", "-framerate", String(fps), "-i", "-",
   "-c:v", "libx264", "-preset", draft ? "veryfast" : "slow", "-crf", draft ? "23" : "16",
   "-pix_fmt", "yuv420p", "-profile:v", "high", "-r", String(fps), silent,
 ], { stdio: ["pipe", "inherit", "inherit"] });
-
-const t0 = Date.now();
-for (let i = 0; i < frames; i++) {
+const closed = new Promise((r) => ff.on("close", r));
+const scenes = [first, ...await Promise.all(Array.from({ length: workers - 1 }, openScene))];
+const shoot = async ({ page }, i) => {
   await page.evaluate((t) => window.__seek(t), i / fps);
-  const buf = await page.screenshot({ type: "jpeg", quality: draft ? 85 : 97 });
-  if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
-  if (i % 60 === 0) process.stdout.write(`\rframe ${i}/${frames}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+  return page.screenshot({ type: "jpeg", quality: draft ? 85 : 97 });
+};
+// Every browser takes the next frame. One encoder receives them in order.
+for (let i = 0; i < frames; i += workers) {
+  const batch = await Promise.all(scenes.slice(0, frames - i).map((scene, k) => shoot(scene, i + k)));
+  for (const buf of batch) if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+  if (Math.floor(i / 60) !== Math.floor((i - workers) / 60)) process.stdout.write(`\rframe ${i}/${frames}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 }
 ff.stdin.end();
-await new Promise((r) => ff.on("close", r));
-await browser.close();
+const code = await closed;
+await Promise.all(scenes.map(({ browser }) => browser.close()));
+if (code) throw new Error(`ffmpeg exited with ${code}`);
 console.log(`\nframes done in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 
 // Mix: voice (lead) + sfx + music bed ducked under the voice.
@@ -71,7 +84,7 @@ const mux = (withMusic, out) => {
   if (withMusic) {
     inputs.push("-i", resolve(buildDir, "music.wav"));
     // Keep the final piano notes audible after the narrator stops.
-    const voiceTail = score === "kveldstur" || score?.startsWith("jul-") ? `apad=whole_dur=${duration.toFixed(3)}` : "volume=1.0";
+    const voiceTail = score === "kveldstur" || /^(jul|turbo)-/.test(score ?? "") ? `apad=whole_dur=${duration.toFixed(3)}` : "volume=1.0";
     filter = [
       `[1:a]aformat=sample_rates=48000:channel_layouts=mono,${voiceTail},asplit=2[v][vk]`,
       "[3:a]volume=0.55[m]",
@@ -87,4 +100,4 @@ const mux = (withMusic, out) => {
   console.log(out);
 };
 mux(true, resolve(outDir, `${name}.mp4`));
-mux(false, resolve(outDir, `${name}-uten-musikk.mp4`));
+if (args.includes("--uten-musikk")) mux(false, resolve(outDir, `${name}-uten-musikk.mp4`));

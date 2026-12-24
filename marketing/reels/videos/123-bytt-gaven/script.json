@@ -1,0 +1,20 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.2,
+  "sources": {
+    "rule": "https://www.forbrukerradet.no/siste-nytt/traff-ikke-julegavene-blink-her-er-bytteradene/: «Å få bytte en vare er ingen lovbestemt rett i Norge, men heldigvis tillater de fleste butikker bytting av julegaver.» Lest 24.12.2026.",
+    "deadline": "Forbrukerrådet via NTB 17.12.2026, https://radioh.no/forbrukerradet-husk-a-sjekk-byttevilkar-i-julegavehandelen/: Noen butikker har frist i romjulen, andre langt ut i januar. Varen må som regel være ubrukt, med etiketter og merker.",
+    "feature": "Prismatch i nettleserutvidelsen, src/shared/price-match.ts. Prisene i filmen er oppdiktet."
+  },
+  "segments": [
+    { "id": "hook", "line": "Du har ikke rett til å bytte julegaven!" },
+    { "id": "law", "line": "Det er butikken som bestemmer. De fleste sier ja." },
+    { "id": "limit", "line": "Men noen frister går ut allerede i romjula." },
+    { "id": "list", "line": "Ta med byttelappen, la merkelappen sitte, og ikke bruk gaven." },
+    { "id": "price", "line": "Skal du velge noe nytt? Sjekk prisen i andre butikker først." },
+    { "id": "end", "line": "Cashback Norge gjør det gratis. Lenken ligger i bio." }
+  ]
+}

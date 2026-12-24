@@ -1,0 +1,20 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.15,
+  "tail": 1.2,
+  "sources": {
+    "rule": "Prisopplysningsforskriften § 9a, https://lovdata.no/dokument/SF/forskrift/2012-11-14-1066, lest 23.12.2026: «Førprisen er den laveste prisen som den næringsdrivende har anvendt i minimum 30 dager før markedsføringen startet.»",
+    "feature": "Tilbudssiden cashbacknorge.no/tilbud viser laveste registrerte pris og merket «Laveste nå», site/offer-list.js.",
+    "example": "Oppdiktet vare og butikk. Førpris 2 000, salgspris 1 000, pris i november 1 000, laveste registrerte pris 799. 1 000 − 799 = 201 kr."
+  },
+  "segments": [
+    { "id": "hook", "line": "Halv pris? Vi river av maska!" },
+    { "id": "same", "line": "Den kostet jo akkurat det samme i november." },
+    { "id": "rule", "line": "Førprisen skal være den laveste prisen de siste {30|tretti} dagene." },
+    { "id": "tool", "line": "Hos Cashback Norge ser du laveste registrerte pris." },
+    { "id": "drop", "line": "Der! Den har vært {201 kr|to hundre og en kroner} billigere." },
+    { "id": "end", "line": "Sjekk før du handler i romjula. Lenken ligger i bio." }
+  ]
+}

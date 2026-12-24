@@ -1,0 +1,14 @@
+{
+  "voice": "nb-NO-FinnNeural", "rate": "+12%", "leadIn": 0.06, "gap": 0.15, "tail": 1.2,
+  "sources": {
+    "service": "https://mittanbud.no/, lest 24.12.2026: «Velg kategori, beskriv jobben og motta tilbud fra dyktige fagfolk. Gratis og uforpliktende.» 10 000+ verifiserte bedrifter.",
+    "example": "Prisene i filmen er oppdiktet: 24 000, 19 500 og 15 000 kr. Forskjell 9 000 kr."
+  },
+  "segments": [
+    { "id": "hook", "line": "Ikke si ja til den første rørleggeren!" },
+    { "id": "how", "line": "Beskriv jobben én gang på Mittanbud, så kommer tilbudene til deg." },
+    { "id": "diff", "line": "Her skiller det {9 000 kr|ni tusen kroner} på samme jobb." },
+    { "id": "free", "line": "Det er gratis, og du kan si nei til alle." },
+    { "id": "end", "line": "Få flere tilbud. Lenken ligger i bio." }
+  ]
+}

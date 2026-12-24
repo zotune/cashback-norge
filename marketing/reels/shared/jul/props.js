@@ -43,12 +43,13 @@ function headset(x,y,s,tilt=0) {
     },.26*side,side,1);
   },tilt,s);
 }
-function plane(x,y,size,tilt=0,pilot) {
+function plane(x,y,size,tilt=0,pilot,behindCockpit) {
   layer(x,y,()=>{
     const blue=down(-152,76,'#ff714b','#eb1c30','#951835');
     path('M-230 -10 L-310 -169 L-248 -166 L-87 -16Z',blue,'#790e20',4);
     star(-241,-119,19,ivory);
     path('M-41 -2 L-120 -146 L-75 -146 L89 -3Z','#a1c6e4','#233358',4);
+    if(behindCockpit) behindCockpit();
     path('M-308 -43 L158 -43 Q218 -43 263 0 Q348 29 293 64 Q263 81 180 81 L-126 81 Q-251 75 -308 -43Z',
       down(-43,82,'#ffffff','#f5fbff','#a0bad8'),'#1b3455',4);
     path('M199 -23 L238 -19 L271 6 L223 6 Q200 5 199 -23','#1a3e60');

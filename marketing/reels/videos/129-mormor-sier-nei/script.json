@@ -1,0 +1,16 @@
+{
+  "voice": "nb-NO-PernilleNeural", "rate": "+9%", "leadIn": 0.06, "gap": 0.17, "tail": 1.3,
+  "sources": {
+    "price": "https://www.sensorem.com/no/nettbutikk/, lest 24.12.2026: 339 kr/mnd., klokke, SIM-kort og alarmsentral inkludert, ingen bindingstid, gratis frakt. Årsvis 289 kr/mnd., to år 249 kr/mnd.",
+    "fall": "https://www.sensorem.com/no/automatisk-fallalarm/: fallalarmen må slås på i appen, pårørende får SMS og pushvarsel, høyttalertelefon og GPS-posisjon.",
+    "cashback": "Sparebørsen 550 kr (indeksen 24.12.2026)."
+  },
+  "segments": [
+    { "id": "hook", "line": "Mormor vil ikke ha trygghetsalarm!" },
+    { "id": "watch", "line": "Hva med en som ser ut som en klokke?" },
+    { "id": "fall", "line": "Faller hun, kan den varsle deg. Og dere kan snakke sammen gjennom klokka." },
+    { "id": "price", "line": "Den koster {339 kr|tre hundre og trettini kroner} i måneden, uten binding." },
+    { "id": "back", "line": "Via Sparebørsen kan du få {550 kr|fem hundre og femti kroner} tilbake." },
+    { "id": "end", "line": "Vis den til mamma. Lenken ligger i bio." }
+  ]
+}

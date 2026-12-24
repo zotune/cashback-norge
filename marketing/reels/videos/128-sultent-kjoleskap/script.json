@@ -1,0 +1,15 @@
+{
+  "voice": "nb-NO-PernilleNeural", "rate": "+13%", "leadIn": 0.06, "gap": 0.14, "tail": 1.2,
+  "sources": {
+    "offer": "https://www.hellofresh.no/, lest 24.12.2026: «Få opptil 1069 kr rabatt på de første 5 kassene dine. Og en gratis stekepanne i rustfritt stål fra Eva Trio i den tredje kasse.»",
+    "terms": "Samme side: «Nei, du kan enkelt sette matkassen din på pause eller avslutte abonnementet ditt. Bare husk å gjøre det før din ukesdeadline.»"
+  },
+  "segments": [
+    { "id": "hook", "line": "Klokka er fem. Hva blir det til middag?" },
+    { "id": "box", "line": "HelloFresh sender varer og oppskrifter hjem på døra." },
+    { "id": "deal", "line": "Nå får du opptil {1 069 kr|tusen og sekstini kroner} rabatt på de fem første kassene." },
+    { "id": "pan", "line": "Og stekepanne i den tredje!" },
+    { "id": "catch", "line": "Det er et abonnement. Sett det på pause før ukas frist hvis du ikke vil ha mer." },
+    { "id": "end", "line": "Lenken ligger i bio." }
+  ]
+}

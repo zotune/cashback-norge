@@ -164,6 +164,10 @@ def main(spec_path, sfx_out, music_out):
         from shared.jul.music import carol
         sounds = {**SOUNDS, "step": snow_step}
         bed = lambda seconds: carol(seconds, int(spec["score"][4:]))
+    if spec.get("score", "").startswith("turbo-"):
+        from shared.turbo.sound import SOUNDS as TURBO, beat
+        sounds = {**SOUNDS, **TURBO}
+        bed = lambda seconds: beat(seconds, int(spec["score"][6:]))
     track = np.zeros(int(dur * SR) + 2 * SR)
     cache = {}
     for ev in spec["sfx"]:

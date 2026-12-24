@@ -1,0 +1,16 @@
+{
+  "voice": "nb-NO-FinnNeural", "rate": "+7%", "leadIn": 0.06, "gap": 0.18, "tail": 1.3,
+  "sources": {
+    "offer": "https://www.krimklubben.no/klubb-velger, lest 24.12.2026: Fiskars Functional Form knivsett (5 deler) og 3 valgfrie bøker, 0 kr + porto 189 kr.",
+    "terms": "https://www.krimklubben.no/kundeservice: medlem i 12 måneder, ingen kjøpsplikt, hovedboken må avbestilles innen fristen, 850 kr ved utmelding før ett år.",
+    "cashback": "Sparebørsen 144 kr for nytt medlemskap (indeksen 24.12.2026). 189 − 144 = 45 kr."
+  },
+  "segments": [
+    { "id": "hook", "line": "Noen har tatt livet av kveldene dine." },
+    { "id": "suspect", "line": "Den mistenkte lyser blått." },
+    { "id": "offer", "line": "Krimklubben sender tre krimbøker og et knivsett. Portoen er {189 kr.|hundre og åttini kroner.}" },
+    { "id": "back", "line": "Via Sparebørsen får nye medlemmer {144 kr|hundre og førtifire kroner} tilbake." },
+    { "id": "catch", "line": "Men les kontrakten: Du er medlem i ett år, og må avbestille bøker du ikke vil ha." },
+    { "id": "end", "line": "Saken er løst. Lenken ligger i bio." }
+  ]
+}

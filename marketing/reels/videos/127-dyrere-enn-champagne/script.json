@@ -1,0 +1,16 @@
+{
+  "voice": "nb-NO-FinnNeural", "rate": "+12%", "leadIn": 0.06, "gap": 0.15, "tail": 1.2,
+  "sources": {
+    "price": "https://www.inkclub.com/no/no/Blekkpatroner-og-toner/Blekk-og-toner/HP-305XL-blekkpatron/p/3YM62AE, lest 24.12.2026: HP 305XL svart 469 kr. Blekkpatron svart, erstatter HP 305XL, 210 kr. Frakt 49 kr, fri frakt over 999 kr.",
+    "volume": "https://www.hp.com/ie-en/products/ink-toner/product-details/product-specifications/29270265: 4 ml. 469 / 0,004 l = 117 250 kr per liter.",
+    "trial": "Inkclubs norske forside: «Prøv blekk og fotopapir for 0 kr!» «Tilbudet gjelder for de fleste skrivere, én gang pr. kunde.»",
+    "cashback": "Sparebørsen 14,3 % (indeksen 24.12.2026, tidsbegrenset sats)."
+  },
+  "segments": [
+    { "id": "hook", "line": "Denne dråpen er dyrere enn champagne!" },
+    { "id": "liter", "line": "Skriverblekk kan koste {117 000 kr|hundre og sytten tusen kroner} literen." },
+    { "id": "swap", "line": "Hos Inkclub koster HP-patronen {469 kr.|fire hundre og sekstini kroner.} Erstatningen koster {210.|to hundre og ti.}" },
+    { "id": "zero", "line": "Og du kan prøve blekk for {0 kr,|null kroner,} pluss frakt." },
+    { "id": "end", "line": "Sjekk skriveren din. Lenken ligger i bio." }
+  ]
+}

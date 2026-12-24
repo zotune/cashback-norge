@@ -25,7 +25,7 @@ ffmpeg -ss 0.47 -i "out/$navn.mp4" -frames:v 1 -q:v 1 -update 1 "out/$navn-cover
 Copy-Item -LiteralPath "videos/$navn/caption.txt" -Destination "out/$navn.txt"
 ```
 
-Stemme og tidslinje i `build/<navn>/` kan gjenbrukes når bare illustrasjoner eller tekstplassering endres. Stillbilder havner i samme mappe. Begge filmene i `out/` har fortellerstemme og lydeffekter. Filen med `-uten-musikk` er klar for et eget musikkvalg.
+Stemme og tidslinje i `build/<navn>/` kan gjenbrukes når bare illustrasjoner eller tekstplassering endres. Stillbilder havner i samme mappe. Filmen i `out/` har fortellerstemme og lydeffekter. Legg til `--uten-musikk` for å få en versjon uten musikk også. Filen med `-uten-musikk` er klar for et eget musikkvalg.
 
 ## Hva som er felles
 

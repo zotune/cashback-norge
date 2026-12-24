@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+7%",
+  "leadIn": 0.16,
+  "gap": 0.19,
+  "tail": 1.1,
+  "sources": {
+    "feature": "src/extension/content.ts. Prismatch for en produktvariant. Illustrert eksempel med separat beregning av eventuell cashback.",
+    "example": "Samme nye PC med identisk spesifikasjon og fri frakt. 20 000 − 2 000 = 18 000. 18 000 − 15 000 = 3 000."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Når er null cashback bedre enn {10 %?|ti prosent?}"
+    },
+    {
+      "id": "first",
+      "line": "Se på denne {PC-en.|pé sé-en.} Den koster {20 000 kr.|tjue tusen kroner.}"
+    },
+    {
+      "id": "second",
+      "line": "Får du {10 %|ti prosent} tilbake på hele kjøpet, ender du på {18 000.|atten tusen.}"
+    },
+    {
+      "id": "turn",
+      "line": "Men sjekk Prismatch i Cashback Norge først."
+    },
+    {
+      "id": "answer",
+      "line": "Samme maskin koster {15 000 kr|femten tusen kroner} i en annen butikk."
+    },
+    {
+      "id": "tip",
+      "line": "Med null cashback er den likevel {3 000 kr|tre tusen kroner} billigere!"
+    },
+    {
+      "id": "end",
+      "line": "Sammenlign prisen med frakt før du velger rabatt."
+    }
+  ]
+}

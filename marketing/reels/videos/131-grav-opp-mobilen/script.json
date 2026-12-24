@@ -1,0 +1,16 @@
+{
+  "voice": "nb-NO-FinnNeural", "rate": "+11%", "leadIn": 0.06, "gap": 0.15, "tail": 1.4,
+  "sources": {
+    "law": "https://lovdata.no/dokument/NL/lov/2002-06-21-34/KAPITTEL_5 § 27, lest 24.12.2026: reklamasjon senest to år etter levering, fem år hvis tingen ved vanlig bruk er ment å vare vesentlig lenger. Innen rimelig tid, aldri kortere enn to måneder.",
+    "proof": "§ 18: feil som viser seg innen to år etter levering, regnes som å ha vært der ved levering hvis ikke annet bevises.",
+    "phones": "https://www.tek.no/nyheter/nyhet/i/kwWpBA/nektes-reklamasjon-fra-polar-tross-aa-ha-loven-paa-sin-side: Elkjøp, Power og NetOnNet følger Forbrukerrådets fem år for slik elektronikk."
+  },
+  "segments": [
+    { "id": "hook", "line": "Døde mobilen rett etter garantien? Grav den opp!" },
+    { "id": "law", "line": "Du kan klage i to år. Skal tingen vare lenger, har du fem." },
+    { "id": "who", "line": "Klag til butikken, ikke til produsenten." },
+    { "id": "what", "line": "Skriv hva som er feil, og legg ved kvitteringen." },
+    { "id": "limit", "line": "Mistet du den i gulvet, hjelper ikke loven." },
+    { "id": "end", "line": "Lagre denne til neste gang noe ryker!" }
+  ]
+}

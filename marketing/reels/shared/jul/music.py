@@ -22,6 +22,11 @@ SONGS = [
     (38, "IV V I iii vi ii IV V", (9,7,4,2,0,7), 3),
     (40, "I vi IV V iii IV ii V", (7,2,4,7,12,9), 4),
     (37, "I IV V iii vi IV ii V", (4,0,7,9,12,7), 4),
+    (39, "I IV ii V iii vi IV V", (7,4,9,12,7,2), 3),
+    (36, "IV I V vi ii IV V I", (4,12,9,7,2,4), 4),
+    (42, "I vi IV iii ii V IV V", (0,7,9,4,7,12), 4),
+    (38, "ii V I vi IV I ii V", (9,4,2,7,4,12), 3),
+    (41, "I iii vi IV ii V I V", (12,9,4,7,0,4), 4),
 ]
 
 

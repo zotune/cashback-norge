@@ -1,0 +1,22 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.2,
+  "sources": {
+    "espresso": "https://no.espressohouse.com/fika-club, lest 24.12.2026: gratis drink på bursdagen for medlemmer av Fika Club.",
+    "jordbar": "https://www.jordbarpikene.no/bli-medlem-i-jordbarvenn/, lest 24.12.2026: gratis valgfritt kakestykke, kupong gyldig i 30 dager. Krever minst ett kjøp de siste 6 månedene.",
+    "narvesen": "https://narvesen.no/app, lest 24.12.2026: bursdagskupong i appen, gyldig i 1 uke, krever legitimasjon.",
+    "rituals": "https://www.rituals.com/no-no/lp/my-rituals, lest 24.12.2026: bursdagsgave på alle nivåer.",
+    "count": "https://cashbacknorge.no/?provider=gratisbursdag, 56 butikker 24.12.2026."
+  },
+  "segments": [
+    { "id": "hook", "line": "Bursdag i januar? Da får du gratis ting!" },
+    { "id": "one", "line": "Drikke hos Espresso House." },
+    { "id": "two", "line": "Kakestykke hos Jordbærpikene." },
+    { "id": "three", "line": "Kupong hos Narvesen. Gave hos Rituals." },
+    { "id": "catch", "line": "Men du må melde deg inn før bursdagen!" },
+    { "id": "end", "line": "Se over {50|femti} bursdagsfordeler på Cashback Norge. Lenken ligger i bio." }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "voice": "nb-NO-FinnNeural", "rate": "+13%", "leadIn": 0.06, "gap": 0.15, "tail": 1.3,
+  "sources": {
+    "mobile": "https://nettbonus.no/details/1188/onecall: Bytt til OneCall 300 kr (indeksen 24.12.2026).",
+    "power": "https://spareborsen.no/partnere/kilden-kraft: 280 kr for nye kunder (indeksen 24.12.2026).",
+    "broadband": "https://nettbonus.no/details/1205/telia: Bredbånd 300 kr (indeksen 24.12.2026).",
+    "sum": "300 + 280 + 300 = 880 kr. Bonusene kommer først når bestillingen er godkjent.",
+    "left_out": "Talkmore 1 000 kr hos NettBonus er utelatt: kampanjeperioden på siden er 23.11–22.12."
+  },
+  "segments": [
+    { "id": "hook", "line": "Tom lommebok? Bytt tre ting!" },
+    { "id": "mob", "line": "Mobil til OneCall: {300 kr.|tre hundre kroner.}" },
+    { "id": "pow", "line": "Strøm til Kilden Kraft: {280.|to hundre og åtti.}" },
+    { "id": "net", "line": "Bredbånd til Telia: {300 kr.|tre hundre kroner.}" },
+    { "id": "sum", "line": "Det er {880 kr|åtte hundre og åtti kroner} tilbake." },
+    { "id": "rule", "line": "Gå via bonussiden før du bestiller, ellers får du ingenting." },
+    { "id": "check", "line": "Og sjekk at den nye avtalen ikke er dyrere!" },
+    { "id": "end", "line": "Lenken ligger i bio." }
+  ]
+}
