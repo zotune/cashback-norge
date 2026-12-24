@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://www.trøndermobil.no/privat-abonnement/trondermobil-fri-data/, lest 24.12.2026: Fri data 297 kr/mnd, ingen bindingstid, Telenors dekning. 100 GB med opptil 15 Mbit/s, deretter 3 Mbit/s.",
+    "cashback": "https://spareborsen.no/partnere/trondermobil, lest 24.12.2026: 250 kr på 10–20 GB og Fri data. 297 − 250 = 47 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Mobilen min har fått bart!"
+    },
+    {
+      "id": "who",
+      "line": "Den er blitt trønder, og bruker Telenors nett."
+    },
+    {
+      "id": "price",
+      "line": "Hos Trøndermobil koster fri data {297 kr|to hundre og nittisju kroner} i måneden."
+    },
+    {
+      "id": "cash",
+      "line": "Så kan du få {250 kr|to hundre og femti kroner} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Da blir den første måneden {47 kr!|førtisju kroner!}"
+    },
+    {
+      "id": "after",
+      "line": "Etter {100 GB|hundre gigabyte} går farten ned. Men du har ingen binding."
+    },
+    {
+      "id": "end",
+      "line": "Gro bart du også! Lenken ligger i bio."
+    }
+  ]
+}

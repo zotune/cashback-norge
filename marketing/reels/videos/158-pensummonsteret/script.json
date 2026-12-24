@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "shop": "https://bokia.no/collections/ntnu/sprak_andre og https://bokia.no/products/management-and-cost-accounting-9781292232669: Bokia selger brukte pensumbøker. bokia.no slapp ikke inn testnettleseren, så prisene er ikke lest.",
+    "cashback": "https://spareborsen.no/partnere/bokia, lest 24.12.2026: 13,3 % (vanlig sats 11,2 %, tidsbegrenset). 13,3 % av 2 000 kr = 266 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Pensum spiste studielånet mitt!"
+    },
+    {
+      "id": "why",
+      "line": "Én eneste bok, og hele uka blir nudler."
+    },
+    {
+      "id": "shop",
+      "line": "Bokia selger brukte pensumbøker."
+    },
+    {
+      "id": "cash",
+      "line": "Akkurat nå kan du få {13,3 %|tretten komma tre prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Kjøper du bøker for {2 000 kr,|to tusen kroner,} er det {266 kr.|to hundre og sekstiseks kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Temm pensum før semesteret! Lenken ligger i bio."
+    }
+  ]
+}

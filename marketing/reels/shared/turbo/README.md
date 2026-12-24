@@ -45,6 +45,16 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [153](../../videos/153-frossen-stue/) | Quokkaen er frosset fast i sin egen stue | Klimatime (annonse) | 2,70 |
 | [154](../../videos/154-sneglelopet/) | Tre cashbacksider kjører snegleløp | Cashback Norge (annonse) | 0,40 |
 | [155](../../videos/155-skattespaakonen/) | Spåkonen gjetter lønna di i en krystallkule | Deling | 2,50 |
+| [156](../../videos/156-bsu-raketten/) | 2 750 kr er teipet fast på en nyttårsrakett | Deling | 2,60 |
+| [157](../../videos/157-bildefengselet/) | Bildene dine sitter i fengsel i mobilen | Smartphoto (annonse) | 2,40 |
+| [158](../../videos/158-pensummonsteret/) | Pensumboka spiser studielånet | Bokia (annonse) | 1,50 |
+| [159](../../videos/159-frosne-fingre/) | Fingrene er blitt istapper | AktivVinter (annonse) | 1,65 |
+| [160](../../videos/160-frossen-rumpe/) | Rumpa er frosset fast i benken | Saueskinnet.no (annonse) | 1,90 |
+| [161](../../videos/161-mobil-med-bart/) | Mobilen får bart og blir trønder | Trøndermobil (annonse) | 1,33 |
+| [162](../../videos/162-katta-er-sjefen/) | Katta ansetter quokkaen uten lønn | Katt i Norge (annonse) | 2,10 |
+| [163](../../videos/163-kjendisen-roper/) | En kjendis roper på svigermor i megafon | Memmo (annonse) | 1,95 |
+| [164](../../videos/164-venterommet-1997/) | Bladet på venterommet er fra 1997 | Bladkongen (annonse) | 2,60 |
+| [165](../../videos/165-hotell-uten-fjas/) | En hvalross spiller piano på hotellsenga | Citybox (annonse) | 2,75 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
@@ -53,6 +63,8 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 126–130 og 132–135 viser priser og satser fra 24. desember 2026. Kildene står i `script.json` i hver mappe. Sjekk dem samme dag som filmen publiseres. Det samme gjelder 136–142 og 145, der flere av satsene er tidsbegrensede kampanjer. 139 gjelder til 14. februar 2027 og passer best fra midten av januar. 134 gjelder til 17. januar 2027. Prisene i 130 er oppdiktet, og det står i bildet. 126 og 132 er ettårige medlemskap: behold vilkårene i både film og tekst.
 
 146–154 viser også priser og satser fra 24. desember 2026. Satsene i 146, 147, 150, 151 og 152 er tidsbegrensede, og 154 viser tre satser side om side: sjekk dem samme dag. 148 regner snittet for tre runder: behold prisen fra fjerde runde i både film og tekst. 153 skal bare friste folk som faktisk vurderer varmepumpe. 155 passer best før første lønning i januar 2027.
+
+157–165 viser priser og satser fra 24. desember 2026. Satsene i 158, 159, 160, 162, 163, 164 og 165 er tidsbegrensede: sjekk dem samme dag. 156 må ut før nyttår 2026, og reglene er for 2026. Koden i 157 gjelder til 4. januar 2027. Behold vilkårene om fart og andre måned i 161, og om automatisk fornyelse i 164. Kjendisene i 163 er oppdiktet: ikke bytt dem ut med ekte personer.
 
 ## Bygg
 

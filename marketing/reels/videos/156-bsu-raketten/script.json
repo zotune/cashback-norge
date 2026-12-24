@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "rate": "https://www.skatteetaten.no/satser/fradrag-for-boligsparing-for-ungdom-bsu/?year=2026: 10 prosent skattefradrag, maks 27 500 kr i året og 300 000 kr totalt i 2026. 10 % av 27 500 kr = 2 750 kr.",
+    "who": "https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/bank-og-lan/bsu/: for deg under 34 år. Ikke fradrag i året du eier bolig 31. desember, og ikke mer fradrag enn skatten du skulle betalt.",
+    "deadline": "https://www.dnb.no/dnbnyheter/no/bolig/nar-er-fristen-for-a-overfore-til-bsu (2023): pengene må inn før nyttår, bankene har ulike frister, og overføring mellom banker kan ta 1–2 virkedager."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "{2 750 kr|To tusen sju hundre og femti kroner} forsvinner på nyttårsaften!"
+    },
+    {
+      "id": "rule",
+      "line": "Er du under {34,|trettifire,} kan du spare {27 500 kr|tjuesju tusen fem hundre kroner} i BSU."
+    },
+    {
+      "id": "back",
+      "line": "Da kan du få {10 %|ti prosent} av dem tilbake på skatten."
+    },
+    {
+      "id": "cond",
+      "line": "Men ikke hvis du eier bolig, eller ikke betaler skatt."
+    },
+    {
+      "id": "clock",
+      "line": "Pengene må være på konto før nyttår. Og banken kan stenge tidligere!"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som trenger den!"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://memmo.me/no/no, lest 24.12.2026: profilene setter prisene selv, og flere koster under 300 kr.",
+    "refund": "https://memmo.me/no/no/faq, lest 24.12.2026: full refusjon hvis forespørselen blir kansellert. Vanlig levering innen 7 dager.",
+    "cashback": "https://spareborsen.no/partnere/memmo-me, lest 24.12.2026: 14,3 % (vanlig sats 12 %, tidsbegrenset)."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "En kjendis roper navnet til svigermor!"
+    },
+    {
+      "id": "how",
+      "line": "Hos Memmo lager kjendiser en video bare til henne."
+    },
+    {
+      "id": "price",
+      "line": "Du velger hvem, og flere koster under {300 kr.|tre hundre kroner.}"
+    },
+    {
+      "id": "cash",
+      "line": "Akkurat nå kan du få {14,3 %|fjorten komma tre prosent} tilbake."
+    },
+    {
+      "id": "refund",
+      "line": "Sier kjendisen nei, får du pengene igjen."
+    },
+    {
+      "id": "end",
+      "line": "Vinn svigermors hjerte! Lenken ligger i bio."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "shop": "https://cityboxhotels.com/no, lest 24.12.2026: «Ved å fjerne de ekstra tjenestene de fleste ikke bruker, kan vi tilby høy kvalitet til en lavere pris». Selvbetjent innsjekking, hoteller i Bergen, Kristiansand, Oslo og Tromsø.",
+    "cashback": "https://spareborsen.no/partnere/citybox-hotels, lest 24.12.2026: 9,5 % (vanlig sats 7 %, tidsbegrenset). 9,5 % av 2 000 kr = 190 kr.",
+    "naf": "https://www.naf.no/medlemskap/medlemsfordeler/citybox-hotels: 20 % rabatt for NAF-medlemmer."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hvem bestilte piano på rommet? Jeg skulle bare sove!"
+    },
+    {
+      "id": "idea",
+      "line": "Citybox kutter det du ikke bruker."
+    },
+    {
+      "id": "what",
+      "line": "Du sjekker inn selv, og sover midt i byen."
+    },
+    {
+      "id": "cash",
+      "line": "Akkurat nå kan du få {9,5 %|ni komma fem prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Koster helga {2 000 kr,|to tusen kroner,} er det {190 kr.|hundre og nitti kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Betal for senga, ikke pianoet! Lenken ligger i bio."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://www.bladkongen.no/man/vi-menn, lest 24.12.2026: 15 nummer av Vi Menn 369 kr. 369 / 15 = 24,60 kr. Fornyes automatisk hos forlaget til det sies opp.",
+    "cashback": "https://spareborsen.no/partnere/bladkongen, lest 24.12.2026: 9,5 % (vanlig sats 7 %, tidsbegrenset)."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Legen er klar. Bladet er fra {1997!|nitten nittisju!}"
+    },
+    {
+      "id": "joke",
+      "line": "Her står det at internett er på vei."
+    },
+    {
+      "id": "shop",
+      "line": "Hos Bladkongen får du {15|femten} blader med Vi Menn for {369 kr.|tre hundre og sekstini kroner.}"
+    },
+    {
+      "id": "per",
+      "line": "Det er under {25 kr|tjuefem kroner} per blad."
+    },
+    {
+      "id": "cash",
+      "line": "Akkurat nå kan du få {9,5 %|ni komma fem prosent} tilbake."
+    },
+    {
+      "id": "honest",
+      "line": "Det fornyes automatisk, så si opp i tide."
+    },
+    {
+      "id": "end",
+      "line": "Bytt ut nittitallet! Lenken ligger i bio."
+    }
+  ]
+}

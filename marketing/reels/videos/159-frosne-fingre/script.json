@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://aktivvinter.no/, lest 24.12.2026: Accezzi Håndvarmere, 10 par, 199 kr. Gratis frakt over 1 499 kr.",
+    "cashback": "https://spareborsen.no/partnere/aktivvinter-no, lest 24.12.2026: 7,6 % (vanlig sats 5,6 %, tidsbegrenset)."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Fingrene mine er blitt istapper!"
+    },
+    {
+      "id": "how",
+      "line": "Jeg skulle bare sende én melding."
+    },
+    {
+      "id": "shop",
+      "line": "AktivVinter har ti par håndvarmere til {199 kr.|hundre og nittini kroner.}"
+    },
+    {
+      "id": "cash",
+      "line": "Akkurat nå kan du få {7,6 %|sju komma seks prosent} tilbake."
+    },
+    {
+      "id": "tip",
+      "line": "Handle skituren samlet. Over {1 499 kr|fjorten hundre og nittini kroner} er frakten gratis."
+    },
+    {
+      "id": "end",
+      "line": "Tin fingrene! Lenken ligger i bio."
+    }
+  ]
+}

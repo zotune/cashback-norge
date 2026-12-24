@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "code": "https://spareborsen.no/partnere/smartphoto, lest 24.12.2026: koden XM26AFS gir 10 % rabatt, 25 % fra 300 kr og 40 % fra 600 kr, gyldig til 4. januar 2027. Kan kombineres med cashback.",
+    "cashback": "https://spareborsen.no/partnere/smartphoto, lest 24.12.2026: 14,3 % til nye kunder, 4,8 % til gamle.",
+    "sum": "600 kr − 40 % = 360 kr. 14,3 % av 360 kr = 51,48 kr. 360 − 51,48 = 308,52 kr. Uten frakt."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Slipp oss ut! Bildene dine sitter i fengsel!"
+    },
+    {
+      "id": "why",
+      "line": "De har sittet i mobilen siden sommeren."
+    },
+    {
+      "id": "code",
+      "line": "Hos Smartphoto kutter koden opptil {40 %|førti prosent} av prisen."
+    },
+    {
+      "id": "cash",
+      "line": "Nye kunder kan få {14,3 %|fjorten komma tre prosent} tilbake i tillegg."
+    },
+    {
+      "id": "sum",
+      "line": "Da kan en bok til {600 kr|seks hundre kroner} ende på rundt {309!|tre hundre og ni!}"
+    },
+    {
+      "id": "end",
+      "line": "Koden varer til fjerde januar. Lenken ligger i bio."
+    }
+  ]
+}

@@ -193,11 +193,52 @@ def slide():
     scrape = _noise(len(t), 21, 1800, 7500) * (.6 + .4 * np.sin(2 * np.pi * 5 * t))
     return (scrape * .26 + .1 * _sweep(1500 - 800 * t)) * np.sin(np.pi * t / .8) ** .6
 
+
+def meow():
+    """A cat with a complaint."""
+    t = _t(.8)
+    f = 520 + 330 * np.sin(np.pi * np.clip(t / .62, 0, 1)) - 150 * t + 9 * np.sin(2 * np.pi * 7 * t)
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    nasal = sum(a * np.sin(k * phase) for k, a in ((1, 1), (2, .8), (3, .55), (4, .22), (5, .1)))
+    return nasal * np.clip(t / .07, 0, 1) * np.clip((.8 - t) / .32, 0, 1) * .19
+
+
+def baa():
+    """A sheep."""
+    t = _t(.9)
+    phase = 2 * np.pi * np.cumsum(245 - 35 * t + 13 * np.sin(2 * np.pi * 8.5 * t)) / SR
+    voice = sum(np.sin(k * phase) / k ** .7 for k in range(1, 9))
+    return voice * (.68 + .32 * np.sin(2 * np.pi * 8.5 * t)) * np.clip(t / .06, 0, 1) * np.clip((.9 - t) / .28, 0, 1) * .15
+
+
+def piano():
+    """Both paws on the keys."""
+    t = _t(1.1)
+    keys = (131, 139, 185, 196, 277, 311)
+    return sum(np.sin(2 * np.pi * f * k * t) / k ** 1.6 * np.exp(-t * (2.2 + k)) for f in keys for k in (1, 2, 3)) * .11
+
+
+def shatter():
+    """Ice or glass in many small pieces."""
+    t = _t(.9)
+    out = _noise(len(t), 22, 2600, 12000) * np.exp(-t * 17) * .5
+    rng = np.random.default_rng(23)
+    for start, f in zip(rng.uniform(0, .42, 16), rng.uniform(2100, 6200, 16)):
+        u = np.maximum(0, t - start)
+        out += (t > start) * np.sin(2 * np.pi * f * u) * np.exp(-u * 26) * .1
+    return out
+
+
+def rocket():
+    """A firework going up."""
+    t = _t(1.1)
+    return (_sweep(700 + 1900 * (t / 1.1) ** 1.5) * .2 + _noise(len(t), 24, 900, 6000) * .28) * np.clip(t / .06, 0, 1) * np.clip((1.1 - t) / .2, 0, 1)
+
 # Impacts land on the word they illustrate, so keep them below the narrator.
 EFFECT_LEVEL = .62
 SOUNDS = {f.__name__: (lambda f=f: EFFECT_LEVEL * f())
           for f in (punch, boom, swing, pump, boing, bell, coins, riser, scratch, buzz, hose, splash, horn,
-                    bubbles, mosquito, slurp, thunder, saw, ufo, rotor, growl, press, slide)}
+                    bubbles, mosquito, slurp, thunder, saw, ufo, rotor, growl, press, slide, meow, baa, piano, shatter, rocket)}
 
 # (beats per minute, root note, bass steps, chord offsets per bar, lead pattern, level)
 # Track 2 is for credit advertising: quiet, so the price example is easy to hear. Track 3 is a slow detective walk.
