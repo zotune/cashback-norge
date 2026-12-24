@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://www.lyca-mobile.no/nb/pakke/lyca-smart-xl/?newUser=true, lest 24.12.2026: 99 kr per 30 dager ved kjøp av nytt SIM på nett og de 2 første fornyelsene, deretter 225 kr. 60 GB i tre perioder, deretter 30 GB. Krever automatisk fornyelse. Ingen binding.",
+    "cashback": "https://spareborsen.no/partnere/lyca-mobile, lest 24.12.2026: 217,6 kr, fast sum.",
+    "sum": "3 × 99 kr − 217,60 kr = 79,40 kr. Delt på tre: 26,47 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "{60 GB|Seksti gigabyte} til {26 kr|tjueseks kroner} i måneden?"
+    },
+    {
+      "id": "plan",
+      "line": "Nye kunder hos {Lyca|Lyka} Mobile betaler {99 kr|nittini kroner} de tre første rundene."
+    },
+    {
+      "id": "cash",
+      "line": "Så kan du få {217,60 kr|to hundre og sytten kroner og seksti øre} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Da koster tre runder rundt {80 kr|åtti kroner} til sammen!"
+    },
+    {
+      "id": "after",
+      "line": "Etterpå er prisen {225 kr.|to hundre og tjuefem kroner.} Men du har ingen binding."
+    },
+    {
+      "id": "end",
+      "line": "Klem regningen flat! Lenken ligger i bio."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "rates": "https://cashbacknorge.no/?q=bj%C3%B6rn%20borg, lest 24.12.2026: Rabble 4,5 %, NettBonus 6 %, Sparebørsen 8,5 %. 8,5 / 4,5 = 1,9."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Klart for snegleløpet i cashback!"
+    },
+    {
+      "id": "same",
+      "line": "Alle løper for samme butikk: Björn Borg."
+    },
+    {
+      "id": "race",
+      "line": "Rabble gir {4,5 %,|fire og en halv prosent,} NettBonus {6 %|seks prosent} og Sparebørsen {8,5 %!|åtte og en halv prosent!}"
+    },
+    {
+      "id": "point",
+      "line": "Nesten dobbelt så mye, for den samme boksershortsen!"
+    },
+    {
+      "id": "site",
+      "line": "Cashback Norge viser satsene samlet. Helt gratis."
+    },
+    {
+      "id": "end",
+      "line": "Sjekk før du handler! Lenken ligger i bio."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "rule": "https://vke.no/siteassets/dokumenter/publikasjoner/anbefaling-2024-velg-riktig-kvalitet-pa-luftfilter_2024-11-06.pdf: «Normalt skal luftfiltre skiftes minst én gang per år».",
+    "price": "https://www.filterhuset.no/, lest 24.12.2026: standardfilter fra 35 kr (Nilan Compact P). Prisen avhenger av anlegget.",
+    "cashback": "https://spareborsen.no/partnere/filterhuset, lest 24.12.2026: 9,5 % (vanlig sats 7 %, tidsbegrenset)."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hysj! Det bor noe i ventilasjonen."
+    },
+    {
+      "id": "reveal",
+      "line": "Et støvmonster! Når byttet du filter sist?"
+    },
+    {
+      "id": "rule",
+      "line": "Bransjen anbefaler minst én gang i året."
+    },
+    {
+      "id": "price",
+      "line": "Filterhuset har filtre fra {35 kr,|trettifem kroner,} og du kan få {9,5 %|ni og en halv prosent} tilbake."
+    },
+    {
+      "id": "how",
+      "line": "Finn merket på anlegget ditt, og søk det opp."
+    },
+    {
+      "id": "end",
+      "line": "Kast ut leieboeren! Lenken ligger i bio."
+    }
+  ]
+}

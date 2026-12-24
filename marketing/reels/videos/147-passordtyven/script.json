@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "study": "https://www.techradar.com/pro/security/the-worlds-most-popular-passwords-for-2026-have-been-revealed-and-unsurprisingly-theyre-all-pretty-bad, 17.11.2026: NordPass fant at 123456 er verdens vanligste passord, for sjuende gang på åtte år.",
+    "free": "https://www.security.org/password-manager/nordpass/ og https://cybernews.com/password-managers/nordpass-review/nordpass-pricing/: gratisversjonen har ubegrenset antall passord, men bare én aktiv enhet om gangen. nordpass.com slapp ikke inn testnettleseren.",
+    "cashback": "https://spareborsen.no/partnere/nordpass, lest 24.12.2026: 28,5 % (vanlig sats 24 %, tidsbegrenset)."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "{123456.|En to tre fire fem seks.} Og jeg er inne!"
+    },
+    {
+      "id": "fact",
+      "line": "Det er verdens vanligste passord. Igjen!"
+    },
+    {
+      "id": "key",
+      "line": "Har du samme passord overalt, passer nøkkelen i alle dørene."
+    },
+    {
+      "id": "pass",
+      "line": "NordPass lager og husker lange passord for deg."
+    },
+    {
+      "id": "cash",
+      "line": "Det finnes gratis, og på Premium kan du få {28,5 %|tjueåtte og en halv prosent} tilbake."
+    },
+    {
+      "id": "end",
+      "line": "Steng tyven ute! Lenken ligger i bio."
+    }
+  ]
+}

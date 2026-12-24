@@ -137,3 +137,13 @@ const onHead = (draw, tilt = 0, turn = 0) => layer(5 + turn * 13, -124, draw, ti
 const coins = (u, x, y, n = 34, o = {}) => spray(u, x, y, n, {seed: 77, speed: 1500, up: 900, life: 1.7, draw: (i, q) => coin(q * 13 + i, 34), ...o});
 const party = (u, x = 540, y = 1000, o = {}) => spray(u + .1, x, y, 48, {seed: 910, speed: 1450, up: 1100, gravity: 1200, life: 3.3, draw: confetti, ...o});
 const cheer = (t, up = 200, wide = 212) => ({left: [-wide, -up + 26 * sin(t * 13), -1], right: [wide, -up - 26 * sin(t * 13), 1]});
+// Grandma: bun, knitting needle and glasses, drawn on the mascot's head.
+function granny(tilt, turn = 0, {shades = false} = {}) {
+  onHead(() => {
+    for (const [x, y, r] of [[-60, -176, 58], [10, -196, 66], [80, -184, 58]]) oval(x, y + 6, r, r * .74, '#dfe4ee', C.ink, 10);
+    oval(18, -262, 74, 62, radial(0, -280, 100, '#ffffff', '#d5dbe8', '#a3adc2'), C.ink, 11); line('M-20 -270 Q18 -304 56 -268 M-14 -244 Q20 -270 52 -242', '#97a2ba', 7);
+    line('M-60 -304 L104 -214', C.ink, 20); line('M-60 -304 L104 -214', C.red, 9); oval(-62, -306, 15, 15, C.red, C.ink, 7);
+    const lens = (x, y, r) => shades ? path(`M${x - r * 1.15} ${y - r * .7} H${x + r * 1.15} L${x + r * .8} ${y + r * .8} H${x - r * .8}Z`, '#0b0f20', C.ink, 12) : oval(x, y, r * 1.14, r * 1.1, '#dff4ff38', C.ink, 13);
+    layer(0, 0, () => { lens(-57, 26, 62); lens(100, 20, 58); line('M8 22 H42', C.ink, 13); if (shades) line('M-96 2 L-70 26 M62 -4 L88 20', '#ffffffa0', 10); });
+  }, tilt, turn);
+}

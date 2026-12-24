@@ -35,12 +35,24 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [143](../../videos/143-appen-er-slettet/) | Appen er slettet, men abonnementet kommer opp av søpla | Lagring og følgere | 2,62 |
 | [144](../../videos/144-hvor-er-du/) | Helikopteret finner ikke riktig hytte | Deling | 1,90 |
 | [145](../../videos/145-i-am-full-of-fart/) | «I am full of fart!» | Novakid (annonse) | 2,00 |
+| [146](../../videos/146-pinlig-epost/) | Sjefen leser bollemus92 høyt på jobbintervjuet | Epost.no (annonse) | 2,25 |
+| [147](../../videos/147-passordtyven/) | Tyven åpner hvelvet med 123456 | NordPass (annonse) | 2,65 |
+| [148](../../videos/148-klem-mobilregningen/) | En hydraulisk presse klemmer mobilregningen flat | Lyca Mobile (annonse) | 2,30 |
+| [149](../../videos/149-vottene-rommer/) | Vottene rømmer fra barnehagen | Smartlapper (annonse) | 1,00 |
+| [150](../../videos/150-skoytebane/) | Quokkaen sklir gjennom byen, mens mormor går helt fint | Fotakutten (annonse) | 0,55 |
+| [151](../../videos/151-sinte-sokker/) | Sokkene er rasende og banner | My Angry Socks (annonse) | 1,20 |
+| [152](../../videos/152-stovmonsteret/) | Det bor et støvmonster i ventilasjonen | Filterhuset (annonse) | 3,30 |
+| [153](../../videos/153-frossen-stue/) | Quokkaen er frosset fast i sin egen stue | Klimatime (annonse) | 2,70 |
+| [154](../../videos/154-sneglelopet/) | Tre cashbacksider kjører snegleløp | Cashback Norge (annonse) | 0,40 |
+| [155](../../videos/155-skattespaakonen/) | Spåkonen gjetter lønna di i en krystallkule | Deling | 2,50 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
 123 gjelder romjula. 124 viser prisene til [Talkmore](https://talkmore.no/privat/abonnement/mobil/enkelt) 24. desember 2026. Sjekk dem samme dag som filmen publiseres. 122 følger dagens [EU-regler](https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm), og de nye reglene gjelder etter planen fra 23. oktober 2027. Bytt «januar» i 125 hvis den skal brukes en annen måned.
 
 126–130 og 132–135 viser priser og satser fra 24. desember 2026. Kildene står i `script.json` i hver mappe. Sjekk dem samme dag som filmen publiseres. Det samme gjelder 136–142 og 145, der flere av satsene er tidsbegrensede kampanjer. 139 gjelder til 14. februar 2027 og passer best fra midten av januar. 134 gjelder til 17. januar 2027. Prisene i 130 er oppdiktet, og det står i bildet. 126 og 132 er ettårige medlemskap: behold vilkårene i både film og tekst.
+
+146–154 viser også priser og satser fra 24. desember 2026. Satsene i 146, 147, 150, 151 og 152 er tidsbegrensede, og 154 viser tre satser side om side: sjekk dem samme dag. 148 regner snittet for tre runder: behold prisen fra fjerde runde i både film og tekst. 153 skal bare friste folk som faktisk vurderer varmepumpe. 155 passer best før første lønning i januar 2027.
 
 ## Bygg
 
@@ -59,7 +71,7 @@ node render.mjs 117-prisboksing --workers 10
 - `turbo.js` har kamera, bevegelsesuskarphet, titler (`slam`), merkelapper (`pill`), partikler (`spray`), smell (`bang`), stemmestyrt teksting og figuren (`hero`). `hero` kan sperre opp øynene (`bulge`), bli sint (`mad`), få boksehansker (`hands: 'glove'`) og strekke armene dit de trengs. `run(t)` gir føtter som løper.
 - `at('one', 2)` er tidspunktet for tredje ord i replikken `one`. Legg slag, lyd og titler på ordet de hører til. Sjekk ordnumrene når manuset endres.
 - Første bilde skal vise problemet og kroken uten lyd. Hold titler mellom y 230 og 700, teksting rundt y 1300 og viktig innhold over y 1500.
-- `props.js` (fra 126) har bakgrunner (`stage`), scenebytter (`cut`), kort, prisrader, stempel, mobil, bærbar PC (`laptop`), kalender (`almanac`), øyne til ting (`eyes`), bøker, lupe og sluttplakat (`outro`). Navn i `scene.js` kan ikke være like funksjoner i de delte filene.
+- `props.js` (fra 126) har bakgrunner (`stage`), scenebytter (`cut`), kort, prisrader, stempel, mobil, bærbar PC (`laptop`), kalender (`almanac`), øyne til ting (`eyes`), bøker, lupe, mormor (`granny`) og sluttplakat (`outro`). Navn i `scene.js` kan ikke være like funksjoner i de delte filene.
 - `sound.py` lager lydeffekter og fire låter. Velg låt med `score: 'turbo-0'` til `turbo-3`. `turbo-3` er detektivlåta.
 
 ## Kredittkort og finans

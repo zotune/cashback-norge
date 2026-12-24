@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://fotakutten.no/kategorie/stotte-og-hjelpemidler/sklisikring/pigger, lest 24.12.2026: brodder fra 179 kr. Gratis frakt fra 499 kr eller 5 produkter.",
+    "cashback": "https://spareborsen.no/partnere/fotakutten, lest 24.12.2026: 19 % (vanlig sats 16 %, tidsbegrenset)."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Hvem la skøytebane på fortauet?"
+    },
+    {
+      "id": "gran",
+      "line": "Mormor? Hun går helt fint. Hun har brodder!"
+    },
+    {
+      "id": "price",
+      "line": "Fotakutten har brodder fra {179 kr.|ett hundre og syttini kroner.}"
+    },
+    {
+      "id": "cash",
+      "line": "Akkurat nå kan du få {19 %|nitten prosent} tilbake. Vanligvis er det {16.|seksten.}"
+    },
+    {
+      "id": "tip",
+      "line": "Bestill sammen med naboen. Fra {499 kr|fire hundre og nittini kroner} er frakten gratis."
+    },
+    {
+      "id": "end",
+      "line": "Kom deg hel hjem! Lenken ligger i bio."
+    }
+  ]
+}

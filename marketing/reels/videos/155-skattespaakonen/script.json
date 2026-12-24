@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "card": "https://www.skatteetaten.no/presse/nyhetsrommet/na-kommer-skattekortet-for-2027-dette-bestemmer-hvor-mye-skatt-du-trekkes-neste-ar/, 15.12.2026: skattekortet bygger på anslag, rundt 700 000 sjekker det ikke, og feil tall kan gi restskatt.",
+    "scam": "https://www.skatteetaten.no/presse/nyhetsrommet/slik-prover-svindlere-a-lure-deg-nar-skattekortet-sendes-ut/, 16.12.2026: Skatteetaten sender aldri lenker uoppfordret i e-post eller SMS."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Skatteetaten har gjettet hva du tjener i {2027!|tjue tjuesju!}"
+    },
+    {
+      "id": "wrong",
+      "line": "Gjetter de for lavt, kan du få baksmell."
+    },
+    {
+      "id": "many",
+      "line": "Rundt {700 000|sju hundre tusen} sjekker ikke skattekortet sitt."
+    },
+    {
+      "id": "how",
+      "line": "Logg inn på {skatteetaten.no,|skatteetaten punktum no,} og sjekk lønn, lån og renter."
+    },
+    {
+      "id": "scam",
+      "line": "Får du en lenke på SMS? Den er falsk!"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som har byttet jobb!"
+    }
+  ]
+}

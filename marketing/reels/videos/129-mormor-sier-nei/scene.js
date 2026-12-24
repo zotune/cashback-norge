@@ -1,14 +1,4 @@
 // 129 · Grandma refuses the pendant but keeps the watch. Price and functions are Sensorem's own (script.json).
-function granny(tilt, turn = 0, {shades = false} = {}) {
-  // Behind: the bun. Front: glasses. Drawn on the mascot's head.
-  onHead(() => {
-    for (const [x, y, r] of [[-60, -176, 58], [10, -196, 66], [80, -184, 58]]) oval(x, y + 6, r, r * .74, '#dfe4ee', C.ink, 10);
-    oval(18, -262, 74, 62, radial(0, -280, 100, '#ffffff', '#d5dbe8', '#a3adc2'), C.ink, 11); line('M-20 -270 Q18 -304 56 -268 M-14 -244 Q20 -270 52 -242', '#97a2ba', 7);
-    line('M-60 -304 L104 -214', C.ink, 20); line('M-60 -304 L104 -214', C.red, 9); oval(-62, -306, 15, 15, C.red, C.ink, 7);
-    const lens = (x, y, r) => shades ? path(`M${x - r * 1.15} ${y - r * .7} H${x + r * 1.15} L${x + r * .8} ${y + r * .8} H${x - r * .8}Z`, '#0b0f20', C.ink, 12) : oval(x, y, r * 1.14, r * 1.1, '#dff4ff38', C.ink, 13);
-    layer(0, 0, () => { lens(-57, 26, 62); lens(100, 20, 58); line('M8 22 H42', C.ink, 13); if (shades) line('M-96 2 L-70 26 M62 -4 L88 20', '#ffffffa0', 10); });
-  }, tilt, turn);
-}
 function watch(x, y, s, rot, t, draw) {
   layer(x, y, () => {
     for (const side of [-1, 1]) path(`M-130 ${side * 170} H130 L104 ${side * 470} H-104Z`, linear(-130, 0, 130, 0, '#2a3358', '#161d3a'), C.ink, 14);

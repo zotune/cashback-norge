@@ -169,11 +169,35 @@ def rotor():
     air = _noise(len(t), 18, 60, 900) + .4 * _sweep(np.full(len(t), 84.))
     return air * (.18 + chop) * np.clip(t / .12, 0, 1) * np.clip((1.2 - t) / .3, 0, 1) * .5
 
+
+def growl():
+    """A dusty monster clearing its throat."""
+    t = _t(.95)
+    f = 74 + 20 * np.sin(2 * np.pi * 1.4 * t) - 24 * t
+    voice = np.tanh(3 * _sweep(f)) * (.55 + .45 * np.sin(2 * np.pi * 23 * t))
+    return (.8 * voice + .5 * _noise(len(t), 19, 90, 1100)) * np.clip(t / .06, 0, 1) * np.clip((.95 - t) / .3, 0, 1) * .4
+
+
+def press():
+    """A hydraulic press: hiss, then metal on metal."""
+    t = _t(.95)
+    hiss = _noise(len(t), 20, 1500, 9000) * np.clip(t / .03, 0, 1) * np.clip((.36 - t) / .08, 0, 1) * .26
+    u = np.maximum(0, t - .34)
+    hit = (t > .34) * (np.tanh(2 * _sweep(40 + 80 * np.exp(-u * 18))) * np.exp(-u * 6) + .3 * np.sin(2 * np.pi * 611 * u) * np.exp(-u * 9))
+    return hiss + .55 * hit
+
+
+def slide():
+    """Shoes with no grip on ice."""
+    t = _t(.8)
+    scrape = _noise(len(t), 21, 1800, 7500) * (.6 + .4 * np.sin(2 * np.pi * 5 * t))
+    return (scrape * .26 + .1 * _sweep(1500 - 800 * t)) * np.sin(np.pi * t / .8) ** .6
+
 # Impacts land on the word they illustrate, so keep them below the narrator.
 EFFECT_LEVEL = .62
 SOUNDS = {f.__name__: (lambda f=f: EFFECT_LEVEL * f())
           for f in (punch, boom, swing, pump, boing, bell, coins, riser, scratch, buzz, hose, splash, horn,
-                    bubbles, mosquito, slurp, thunder, saw, ufo, rotor)}
+                    bubbles, mosquito, slurp, thunder, saw, ufo, rotor, growl, press, slide)}
 
 # (beats per minute, root note, bass steps, chord offsets per bar, lead pattern, level)
 # Track 2 is for credit advertising: quiet, so the price example is easy to hear. Track 3 is a slow detective walk.

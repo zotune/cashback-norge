@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://smartlapper.no/navnelapper/prisoversikt-navnelapper/, lest 24.12.2026: 42 klistrelapper i svart/hvitt 99 kr, gratis frakt. Til klær (på vaskeanvisningen) og utstyr, tåler 60 °C og oppvask.",
+    "cashback": "https://spareborsen.no/partnere/smartlapper, lest 24.12.2026: 48 kr, fast sum. 99 − 48 = 51 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp dem! Vottene rømmer fra barnehagen!"
+    },
+    {
+      "id": "why",
+      "line": "Uten navn finner de aldri hjem igjen."
+    },
+    {
+      "id": "price",
+      "line": "{42|Førtito} navnelapper koster {99 kr,|nittini kroner,} og frakten er gratis."
+    },
+    {
+      "id": "cash",
+      "line": "Så kan du få {48 kr|førtiåtte kroner} tilbake. Det er nesten halvparten!"
+    },
+    {
+      "id": "where",
+      "line": "Merk klær, flasker og matbokser på én kveld."
+    },
+    {
+      "id": "end",
+      "line": "Redd vottene! Lenken ligger i bio."
+    }
+  ]
+}

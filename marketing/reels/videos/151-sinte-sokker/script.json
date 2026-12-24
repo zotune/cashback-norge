@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "offer": "https://myangrysocks.com/no, lest 24.12.2026: «Buy 5 pairs of socks – pay for 4». Svensk butikk med priser i svenske kroner.",
+    "cashback": "https://spareborsen.no/partnere/my-angry-socks, lest 24.12.2026: 19 % (vanlig sats 16 %, tidsbegrenset). Sparebørsen skriver at cashbacken kommer på toppen av salg og kampanjer."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Au! Sokkene mine er rasende!"
+    },
+    {
+      "id": "why",
+      "line": "De er lei av å ligge alene i skuffen."
+    },
+    {
+      "id": "shop",
+      "line": "{My|Mai} {Angry|Ængri} {Socks|sokks} lager sokker som sier akkurat det du tenker."
+    },
+    {
+      "id": "offer",
+      "line": "Kjøp fem par, og betal for fire."
+    },
+    {
+      "id": "cash",
+      "line": "I tillegg kan du få {19 %|nitten prosent} tilbake."
+    },
+    {
+      "id": "end",
+      "line": "Perfekt til den sure kollegaen. Lenken ligger i bio."
+    }
+  ]
+}
