@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.15,
+  "tail": 1.3,
+  "sources": {
+    "service": "https://tjenestetorget.no/eiendom/, lest 24.12.2026: tilbud fra opptil 5 meglere, gratis og uforpliktende.",
+    "cashback": "Sparebørsen 243,6 kr. Indeksen til Cashback Norge, 24.12.2026."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Huset mitt er på speeddate!"
+    },
+    {
+      "id": "what",
+      "line": "Opptil fem eiendomsmeglere kan gi deg tilbud på salget."
+    },
+    {
+      "id": "free",
+      "line": "Hos Tjenestetorget er det gratis, og du binder deg ikke til noe."
+    },
+    {
+      "id": "back",
+      "line": "Via Sparebørsen kan du få {243 kr|to hundre og førtitre kroner} tilbake."
+    },
+    {
+      "id": "tip",
+      "line": "Spør alltid om totalprisen, ikke bare provisjonen!"
+    },
+    {
+      "id": "end",
+      "line": "Skal du selge? Lenken ligger i bio."
+    }
+  ]
+}

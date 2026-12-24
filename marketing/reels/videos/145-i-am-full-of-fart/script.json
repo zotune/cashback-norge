@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "lessons": "https://www.novakidenglish.com/no/, lest 24.12.2026: barn 4–12 år, individuelle leksjoner på 25 minutter, gratis prøvetime, PC eller nettbrett anbefales. Etterpå fra 8 euro per time i pakker på 6 eller 12 måneder."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "{Hello! I am full of fart!|Hello! Ai am full av fart!}"
+    },
+    {
+      "id": "oops",
+      "line": "Oi. Kanskje ungene bør lære engelsk av noen andre?"
+    },
+    {
+      "id": "what",
+      "line": "Novakid har engelsktimer på nett for barn fra fire til tolv år."
+    },
+    {
+      "id": "how",
+      "line": "Det er én lærer, ett barn og {25 minutter|tjuefem minutter} om gangen."
+    },
+    {
+      "id": "free",
+      "line": "Og den første prøvetimen er gratis!"
+    },
+    {
+      "id": "end",
+      "line": "Test en time. Lenken ligger i bio."
+    }
+  ]
+}

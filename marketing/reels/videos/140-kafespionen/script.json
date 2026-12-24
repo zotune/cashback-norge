@@ -1,0 +1,34 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "vpn": "https://nettvett.no/vpn-virtuelt-privat-nettverk/: «all datatrafikken din krypteres før den forlater din PC/mobil».",
+    "cashback": "Sparebørsen 38 %, tidsbegrenset kampanje, vanlig sats 32 %. Indeksen til Cashback Norge, 24.12.2026.",
+    "student": "Studentkortet 70 % og UNiDAYS opptil 79 %. Indeksen til Cashback Norge, 24.12.2026."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Psst! Hvem andre er på kafénettet ditt?"
+    },
+    {
+      "id": "what",
+      "line": "En VPN krypterer trafikken din, så naboen ikke kan lese den."
+    },
+    {
+      "id": "offer",
+      "line": "Akkurat nå får du {38 %|trettiåtte prosent} tilbake på NordVPN via Sparebørsen."
+    },
+    {
+      "id": "student",
+      "line": "Er du student? Da finnes det rabatter på {70 %|sytti prosent} og mer."
+    },
+    {
+      "id": "end",
+      "line": "Sjekk lista før du kjøper. Lenken ligger i bio."
+    }
+  ]
+}

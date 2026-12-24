@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "apple": "https://support.apple.com/no-no/118428: Innstillinger, navnet ditt, Abonnementer.",
+    "google": "https://support.google.com/googleplay/answer/7018481?hl=no: «Abonnementet sies ikke opp selv om du avinstallerer en app».",
+    "sum": "99 × 12 = 1 188 kr. Prisen er et eksempel."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Du slettet appen. Men abonnementet lever!"
+    },
+    {
+      "id": "sum",
+      "line": "{99 kr|Nittini kroner} i måneden er nesten {1 200|tolv hundre} i året."
+    },
+    {
+      "id": "iphone",
+      "line": "På iPhone: Åpne Innstillinger, trykk på navnet ditt, og så Abonnementer."
+    },
+    {
+      "id": "android",
+      "line": "På Android: Åpne Google Play, og finn abonnementene dine der."
+    },
+    {
+      "id": "kill",
+      "line": "Si opp alt du ikke bruker!"
+    },
+    {
+      "id": "end",
+      "line": "Lagre denne, og sjekk mobilen i kveld."
+    }
+  ]
+}

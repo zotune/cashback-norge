@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://posterbox.no/, lest 24.12.2026: plakater «Fra 118,15 kr», vanlig pris 139 kr. Levering på 2–4 virkedager.",
+    "cashback": "Sparebørsen 38 %, tidsbegrenset kampanje, vanlig sats 32 %. Indeksen til Cashback Norge, 24.12.2026."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Veggen er naken!"
+    },
+    {
+      "id": "fix",
+      "line": "Posterbox har plakater fra {118 kr.|hundre og atten kroner.}"
+    },
+    {
+      "id": "back",
+      "line": "Og via Sparebørsen får du {38 %|trettiåtte prosent} tilbake."
+    },
+    {
+      "id": "usual",
+      "line": "Vanligvis er det {32,|trettito,} så satsen er høyere nå."
+    },
+    {
+      "id": "tip",
+      "line": "Tips: Legg plakatene på gulvet først, så slipper du feil hull i veggen."
+    },
+    {
+      "id": "end",
+      "line": "Kle på veggen! Lenken ligger i bio."
+    }
+  ]
+}

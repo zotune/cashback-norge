@@ -1,0 +1,40 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "offer": "https://www.kinoklubb.no/ og /artikkel/medlemsfordeler, lest 24.12.2026: minst 12 utvalgte filmer i året til halv pris, hver film én gang, 179 kr i året, over 120 kinoer.",
+    "friend": "https://www.kinoklubb.no/artikkel/2-medlemskap-for-prisen-av-1: nye medlemmer får en kode som gir en venn det første året gratis. Tidsbegrenset kampanje.",
+    "renewal": "https://www.kinoklubb.no/artikkel/medlemsvilkar: «Abonnementet fornyes automatisk».",
+    "cashback": "Sparebørsen 40 kr. Indeksen til Cashback Norge, 24.12.2026.",
+    "sum": "179 − 40 = 139 kr for to personer, 69,50 kr på hver det første året."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg sager kinobilletten i to!"
+    },
+    {
+      "id": "what",
+      "line": "Kinoklubben gir deg minst tolv filmer i året til halv pris."
+    },
+    {
+      "id": "price",
+      "line": "Det koster {179 kr|hundre og syttini kroner} i året, og du får med en venn gratis."
+    },
+    {
+      "id": "back",
+      "line": "Via Sparebørsen får du {40 kr|førti kroner} tilbake. Da blir det under {70 kr|sytti kroner} på hver!"
+    },
+    {
+      "id": "catch",
+      "line": "Husk at det fornyes av seg selv."
+    },
+    {
+      "id": "end",
+      "line": "Finn en kinovenn! Lenken ligger i bio."
+    }
+  ]
+}

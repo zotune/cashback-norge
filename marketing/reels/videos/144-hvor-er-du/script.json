@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.15,
+  "tail": 1.3,
+  "sources": {
+    "symptoms": "Eksempler. https://www.helsenorge.no/sykdom/hjerte-og-kar/hjerteinfarkt/ nevner brystsmerter og uforklarlig kortpustethet, og ber deg ringe 113 straks.",
+    "poster": "https://norskluftambulanse.no/nodplakat/, lest 24.12.2026: gratis nødplakat med nødnumrene, koordinatene og symptomer du alltid skal ta på alvor. Til hjemmet, hytta og jobben."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelpen er på vei. Men hvor er du?"
+    },
+    {
+      "id": "quiz",
+      "line": "Kan du koordinatene til hytta? Ikke jeg heller."
+    },
+    {
+      "id": "what",
+      "line": "Norsk Luftambulanse lar deg lage en gratis nødplakat."
+    },
+    {
+      "id": "list",
+      "line": "Der står nødnumrene, koordinatene og symptomene du må ta på alvor."
+    },
+    {
+      "id": "hang",
+      "line": "Skriv den ut, og heng den på kjøleskapet."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som har hytte!"
+    }
+  ]
+}

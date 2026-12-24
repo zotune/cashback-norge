@@ -1,0 +1,39 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.15,
+  "tail": 1.3,
+  "sources": {
+    "bookbeat": "https://www.bookbeat.com/no/sekstidager, lest 24.12.2026: 60 dager og 40 timer gratis for nye kunder med koden sekstidager, deretter fra 99 kr/måned.",
+    "fabel": "https://fabel.no/ via https://gratis.no/tilbud/fabel-lydboker-gratis-i-6-uker, lest 24.12.2026: «Prøv 6 uker gratis».",
+    "sum": "60 + 42 = 102 dager når den andre startes etter den første.",
+    "list": "https://cashbacknorge.no/?tema=gratis viser begge."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "{102 dager|Hundre og to dager} med gratis lydbøker!"
+    },
+    {
+      "id": "one",
+      "line": "Først BookBeat. Nye kunder får {60 dager|seksti dager} og førti timer gratis."
+    },
+    {
+      "id": "two",
+      "line": "Så Fabel. Der får du seks uker til."
+    },
+    {
+      "id": "trick",
+      "line": "Trikset er å starte den andre når den første er ferdig."
+    },
+    {
+      "id": "stop",
+      "line": "Og si opp før du må betale!"
+    },
+    {
+      "id": "end",
+      "line": "Begge ligger på gratislista vår. Lenken er i bio."
+    }
+  ]
+}

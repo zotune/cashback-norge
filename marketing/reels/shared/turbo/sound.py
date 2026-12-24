@@ -143,11 +143,37 @@ def thunder():
     roll = _noise(len(t), 16, 28, 260) * np.exp(-t * 2.2) * (.7 + .3 * np.sin(2 * np.pi * 3.1 * t))
     return np.tanh(1.5 * (.6 * crack + roll)) * .55
 
+
+def saw():
+    """A chainsaw that revs and settles."""
+    t = _t(1)
+    f = 62 + 58 * np.clip(t / .12, 0, 1) - 26 * np.clip((t - .55) / .4, 0, 1) + 5 * np.sin(2 * np.pi * 7 * t)
+    phase = np.cumsum(f) / SR
+    engine = 2 * (phase % 1) - 1 + .6 * np.sign(np.sin(4 * np.pi * phase))
+    engine = np.convolve(engine, np.ones(10) / 10, 'same')
+    env = np.clip(t / .02, 0, 1) * np.clip((1 - t) / .15, 0, 1)
+    return np.tanh(1.3 * (engine + .5 * _noise(len(t), 17, 1200, 7000))) * env * .24
+
+
+def ufo():
+    """A wobbling theremin."""
+    t = _t(1.2)
+    f = 520 + 240 * np.sin(2 * np.pi * .8 * t) + 34 * np.sin(2 * np.pi * 6.5 * t)
+    return (_sweep(f) + .3 * _sweep(2 * f)) * np.clip(t / .1, 0, 1) * np.clip((1.2 - t) / .25, 0, 1) * .2
+
+
+def rotor():
+    """Helicopter blades passing overhead."""
+    t = _t(1.2)
+    chop = np.maximum(0, np.sin(2 * np.pi * 12 * t)) ** 3
+    air = _noise(len(t), 18, 60, 900) + .4 * _sweep(np.full(len(t), 84.))
+    return air * (.18 + chop) * np.clip(t / .12, 0, 1) * np.clip((1.2 - t) / .3, 0, 1) * .5
+
 # Impacts land on the word they illustrate, so keep them below the narrator.
 EFFECT_LEVEL = .62
 SOUNDS = {f.__name__: (lambda f=f: EFFECT_LEVEL * f())
           for f in (punch, boom, swing, pump, boing, bell, coins, riser, scratch, buzz, hose, splash, horn,
-                    bubbles, mosquito, slurp, thunder)}
+                    bubbles, mosquito, slurp, thunder, saw, ufo, rotor)}
 
 # (beats per minute, root note, bass steps, chord offsets per bar, lead pattern, level)
 # Track 2 is for credit advertising: quiet, so the price example is easy to hear. Track 3 is a slow detective walk.

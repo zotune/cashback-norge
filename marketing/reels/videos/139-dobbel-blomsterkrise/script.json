@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-PernilleNeural",
+  "rate": "+12%",
+  "leadIn": 0.06,
+  "gap": 0.15,
+  "tail": 1.3,
+  "sources": {
+    "date": "Morsdag er andre søndag i februar. I 2027 er det 14. februar: https://www.officeholidays.com/holidays/norway/mothers-day",
+    "price": "https://www.euroflorist.no/, lest 24.12.2026: buketter fra 379 kr.",
+    "cashback": "Sparebørsen 9,5 %, tidsbegrenset kampanje, vanlig sats 8 %. Indeksen til Cashback Norge, 24.12.2026."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Krise! Morsdag og valentinsdagen er på samme dag!"
+    },
+    {
+      "id": "when",
+      "line": "Søndag {14. februar|fjortende februar} må du huske begge to."
+    },
+    {
+      "id": "offer",
+      "line": "Euroflorist har buketter fra {379 kr,|tre hundre og syttini kroner,}"
+    },
+    {
+      "id": "back",
+      "line": "og via Sparebørsen får du {9,5 %|ni og en halv prosent} tilbake."
+    },
+    {
+      "id": "swap",
+      "line": "Men ikke bytt om kortene!"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som glemmer. Lenken ligger i bio."
+    }
+  ]
+}

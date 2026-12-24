@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "offer": "https://spareborsen.no/partnere/wolt, lest 24.12.2026: 82,8 kr, fast sum, bare for den som registrerer seg hos Wolt for aller første gang via lenken. Andre koder kan annullere cashbacken."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! En UFO kommer med pizza!"
+    },
+    {
+      "id": "offer",
+      "line": "Er du helt ny hos Wolt, kan du få {82,80 kr|åttito kroner og åtti øre} tilbake."
+    },
+    {
+      "id": "any",
+      "line": "Summen er lik, uansett om du bestiller sushi eller pizza."
+    },
+    {
+      "id": "how",
+      "line": "Gå via Sparebørsen, og lag Wolt-brukeren din derfra."
+    },
+    {
+      "id": "code",
+      "line": "Men dropp andre rabattkoder. De kan stoppe pengene!"
+    },
+    {
+      "id": "end",
+      "line": "Sulten? Lenken ligger i bio."
+    }
+  ]
+}

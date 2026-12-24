@@ -89,6 +89,40 @@ function parcel(x, y, s, open = 0, {col = '#d59a5b', dark = '#a86b30', text = ''
     if (text) card(0, -130, 420, 130, () => flat(text, 0, 4, 60, C.ink, {width: 370}), {r: 18});
   }, 0, s);
 }
+// A tear-off calendar. ring: 0 to 1 draws a red circle around the day.
+function almanac(x, y, s, rot, month, day, ring = 0) {
+  layer(x, y, () => {
+    box(-216, -250, 450, 520, 34, '#02051255'); box(-228, -264, 456, 520, 34, C.paper, C.ink, 14);
+    box(-221, -257, 442, 136, [27, 27, 0, 0], C.red); flat(month, 0, -186, 82, '#fff', {width: 400});
+    for (const u of [-120, 120]) box(u - 14, -304, 28, 80, 12, '#8c9bbd', C.ink, 9);
+    flat(String(day), 0, 70, 270, C.ink, {width: 390});
+    if (ring > 0) { ctx.save(); ctx.setLineDash([1100 * ring, 2000]); oval(0, 62, 200, 146, null, C.red, 20); ctx.restore(); }
+  }, rot, s);
+}
+// An open laptop. The screen is 600 by 380 with its middle at the origin.
+function laptop(x, y, s, rot, draw, {screen = '#eef2fb', lid = '#c9d2e6'} = {}) {
+  layer(x, y, () => {
+    box(-330, -220, 660, 440, 34, lid, C.ink, 14);
+    ctx.save(); const p = new Path2D(); p.roundRect(-300, -190, 600, 380, 16); ctx.clip(p); box(-300, -190, 600, 380, 0, screen); draw?.(); ctx.restore();
+    path('M-330 220 H330 L420 306 H-420Z', '#e3e8f3', C.ink, 14); line('M-280 262 H280', '#9aa7c2', 16); path('M-420 306 H420 V326 Q420 340 400 340 H-400 Q-420 340 -420 326Z', '#8c9bbd', C.ink, 12);
+  }, rot, s);
+}
+function heart(x, y, s, rot, fill = C.red, draw) {
+  layer(x, y, () => { path('M0 150 C-250 10 -210 -170 -90 -160 Q-20 -154 0 -84 Q20 -154 90 -160 C210 -170 250 10 0 150Z', fill, C.ink, 14); line('M-128 -84 Q-116 -118 -84 -122', '#ffffffb0', 16); draw?.(); }, rot, s);
+}
+// Round price sticker with a wavy edge.
+function badge(x, y, r, rot, fill, draw) {
+  if (r > 0) layer(x, y, () => { let d = ''; for (let i = 0; i <= 96; i++) { const a = i * tau / 96, q = r * (1 + .055 * cos(a * 16)); d += (i ? 'L' : 'M') + q * cos(a) + ' ' + q * sin(a); } path(d + 'Z', fill, C.ink, 14); draw?.(); }, rot);
+}
+// Cartoon eyes on things. look: -1 to 1. shut: 1 is happy, -1 is worn out.
+function eyes(x, y, gap, r, look = 0, {mad = 0, shut = 0, lash = false} = {}) {
+  for (const side of [-1, 1]) layer(x + side * gap, y, () => {
+    if (shut) { path(`M${-r} ${shut * r * .3} Q0 ${-shut * r} ${r} ${shut * r * .3}`, null, C.ink, r * .3); return; }
+    oval(0, 0, r, r * 1.12, '#fff', C.ink, r * .22); oval(look * r * .4, r * .1, r * .46, r * .52, C.ink); oval(look * r * .4 - r * .16, -r * .14, r * .15, r * .15, '#fff');
+    if (mad) line(`M${-side * r * 1.1} ${-r * .55} L${side * r * 1.1} ${-r * 1.35}`, C.ink, r * .36);
+    if (lash) for (const q of [-.5, 0, .5]) line(`M${r * 1.1 * sin(q)} ${-r * 1.2 * cos(q)} L${r * 1.65 * sin(q)} ${-r * 1.7 * cos(q)}`, C.ink, r * .2);
+  });
+}
 function bubble(x, y, r) { oval(x, y, r, r, '#ffffff38', '#ffffffc8', max(3, r * .16)); oval(x - r * .35, y - r * .35, r * .2, r * .2, '#ffffffd8'); }
 function magnifier(x, y, r, rot, inside) {
   layer(x, y, () => {

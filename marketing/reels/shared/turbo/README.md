@@ -25,12 +25,22 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [133](../../videos/133-paslagsmyggen/) | En mygg suger penger ut av stikkontakten | Kilden Kraft (annonse) | 1,55 |
 | [134](../../videos/134-ingen-ror-seg/) | Alle fryser fordi noen mistet en linse | Lenson (annonse) | 1,40 |
 | [135](../../videos/135-bytt-tre-ting/) | Tom lommebok, tre brytere og 880 kr | OneCall, Kilden Kraft og Telia (annonse) | 1,95 |
+| [136](../../videos/136-kino-halv-pris/) | Quokkaen sager en kinobillett i to med motorsag | Kinoklubben (annonse) | 0,90 |
+| [137](../../videos/137-lydbok-102-dager/) | Quokkaen surfer på lydbølger i 102 dager | Gratislista | 1,40 |
+| [138](../../videos/138-naken-vegg/) | Veggen er naken og fryser | Posterbox (annonse) | 0,75 |
+| [139](../../videos/139-dobbel-blomsterkrise/) | Mamma og kjæresten drar i hver sin arm | Euroflorist (annonse) | 1,70 |
+| [140](../../videos/140-kafespionen/) | Spioner med hull i avisa sitter på kafénettet | NordVPN (annonse) | 2,30 |
+| [141](../../videos/141-pizza-ufo/) | En UFO leverer pizza | Wolt (annonse) | 1,30 |
+| [142](../../videos/142-huset-paa-speeddate/) | Huset er på speeddate med fem meglere | Tjenestetorget (annonse) | 1,20 |
+| [143](../../videos/143-appen-er-slettet/) | Appen er slettet, men abonnementet kommer opp av søpla | Lagring og følgere | 2,62 |
+| [144](../../videos/144-hvor-er-du/) | Helikopteret finner ikke riktig hytte | Deling | 1,90 |
+| [145](../../videos/145-i-am-full-of-fart/) | «I am full of fart!» | Novakid (annonse) | 2,00 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
 123 gjelder romjula. 124 viser prisene til [Talkmore](https://talkmore.no/privat/abonnement/mobil/enkelt) 24. desember 2026. Sjekk dem samme dag som filmen publiseres. 122 følger dagens [EU-regler](https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm), og de nye reglene gjelder etter planen fra 23. oktober 2027. Bytt «januar» i 125 hvis den skal brukes en annen måned.
 
-126–130 og 132–135 viser priser og satser fra 24. desember 2026. Kildene står i `script.json` i hver mappe. Sjekk dem samme dag som filmen publiseres. 134 gjelder til 17. januar 2027. Prisene i 130 er oppdiktet, og det står i bildet. 126 og 132 er ettårige medlemskap: behold vilkårene i både film og tekst.
+126–130 og 132–135 viser priser og satser fra 24. desember 2026. Kildene står i `script.json` i hver mappe. Sjekk dem samme dag som filmen publiseres. Det samme gjelder 136–142 og 145, der flere av satsene er tidsbegrensede kampanjer. 139 gjelder til 14. februar 2027 og passer best fra midten av januar. 134 gjelder til 17. januar 2027. Prisene i 130 er oppdiktet, og det står i bildet. 126 og 132 er ettårige medlemskap: behold vilkårene i både film og tekst.
 
 ## Bygg
 
@@ -49,7 +59,7 @@ node render.mjs 117-prisboksing --workers 10
 - `turbo.js` har kamera, bevegelsesuskarphet, titler (`slam`), merkelapper (`pill`), partikler (`spray`), smell (`bang`), stemmestyrt teksting og figuren (`hero`). `hero` kan sperre opp øynene (`bulge`), bli sint (`mad`), få boksehansker (`hands: 'glove'`) og strekke armene dit de trengs. `run(t)` gir føtter som løper.
 - `at('one', 2)` er tidspunktet for tredje ord i replikken `one`. Legg slag, lyd og titler på ordet de hører til. Sjekk ordnumrene når manuset endres.
 - Første bilde skal vise problemet og kroken uten lyd. Hold titler mellom y 230 og 700, teksting rundt y 1300 og viktig innhold over y 1500.
-- `props.js` (fra 126) har bakgrunner (`stage`), scenebytter (`cut`), kort, prisrader, stempel, mobil, bøker, lupe og sluttplakat (`outro`). Navn i `scene.js` kan ikke være like funksjoner i de delte filene.
+- `props.js` (fra 126) har bakgrunner (`stage`), scenebytter (`cut`), kort, prisrader, stempel, mobil, bærbar PC (`laptop`), kalender (`almanac`), øyne til ting (`eyes`), bøker, lupe og sluttplakat (`outro`). Navn i `scene.js` kan ikke være like funksjoner i de delte filene.
 - `sound.py` lager lydeffekter og fire låter. Velg låt med `score: 'turbo-0'` til `turbo-3`. `turbo-3` er detektivlåta.
 
 ## Kredittkort og finans
