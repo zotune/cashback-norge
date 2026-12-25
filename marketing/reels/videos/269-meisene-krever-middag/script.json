@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/utefugl-no-fuglemat-og-utstyr-for-hage, lest 25.12.2026: 5,6 %. Sats bekreftet 25. desember 2026.",
+    "feed": "https://www.nibio.no/tema/landskap/fugleturisme, faktaark lest 25.12.2026: alle meisene spiser solsikkefrø. Legger du ut mat jevnlig hele vinteren, er det nesten alltid fugl på fôringsplassen.",
+    "sum": "5,6 % av 500 kr = 28 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Meisene har omringet huset!"
+    },
+    {
+      "id": "krav",
+      "line": "De vil ha solsikkefrø! Nå med en gang!"
+    },
+    {
+      "id": "tip",
+      "line": "Legg ut mat hele vinteren, så kommer de tilbake."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Utefugl kan du få {5,6 %|fem komma seks prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Fuglemat til {500 kr?|fem hundre kroner?} Da er det {28 kr.|tjueåtte kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Nå er de mette! Nei! De vil ha dessert! Lenken ligger i bio."
+    }
+  ]
+}

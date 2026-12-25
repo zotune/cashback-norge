@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/didriksons, lest 25.12.2026: 4 %. Sats bekreftet 25. desember 2026.",
+    "wash": "https://www.didriksons.com/en/contact-us/care-advice, lest 25.12.2026: ikke bruk skyllemiddel, for det kan gjøre at plagget avviser vann dårligere.",
+    "sum": "4 % av 1 500 kr = 60 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Det regner fra siden!"
+    },
+    {
+      "id": "par",
+      "line": "Og paraplyen min flyttet til Sverige!"
+    },
+    {
+      "id": "tip",
+      "line": "Dropp skyllemiddel når du vasker regntøyet."
+    },
+    {
+      "id": "why",
+      "line": "Ellers preller vannet dårligere av."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Didriksons kan du få {4 %|fire prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Regntøy til {1 500 kr?|femten hundre kroner?} Da er det {60 kr.|seksti kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Se! Sola! Nei, det var en buss! Lenken ligger i bio."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://cashbacknorge.no/tilbud/?q=popcornmaker og product-deals.json, lest 25.12.2026: OBH Nordica Big Popper kostet 399 kr hos Komplett, 23 % under Prisradars sammenligningspris på 519 kr. Frakt 0 kr ifølge Prisradar."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Jeg glemte lokket på popcornmaskinen!"
+    },
+    {
+      "id": "full",
+      "line": "Hele stua er full! Hvor er bestefar?"
+    },
+    {
+      "id": "deal",
+      "line": "Denne maskinen kostet {399 kr.|tre hundre og nittini kroner.}"
+    },
+    {
+      "id": "ned",
+      "line": "Det er {23 %|tjuetre prosent} under vanlig pris."
+    },
+    {
+      "id": "tool",
+      "line": "Flere tilbud finner du på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "Der er han! Han har spist seg ut! Lenken ligger i bio."
+    }
+  ]
+}

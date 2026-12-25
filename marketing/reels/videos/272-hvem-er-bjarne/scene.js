@@ -1,0 +1,38 @@
+// 272 · The wrong name on everything. The law on personal goods is quoted in script.json.
+const kopp = (x, y, s, rot, navn, col = C.paper) => layer(x, y, () => { path('M120 -80 Q250 -90 236 20 Q222 110 104 96', null, C.ink, 46); path('M120 -80 Q250 -90 236 20 Q222 110 104 96', null, col, 20); path('M-150 -160 H150 L132 150 Q128 176 100 176 H-100 Q-128 176 -132 150Z', col, C.ink, 17); oval(0, -160, 150, 30, '#5b2a10', C.ink, 14); flat(navn, 0, 0, 92, C.red, {width: 250}); heart(0, 100, .17); }, rot, s);
+const pute = (x, y, s, rot, navn) => layer(x, y, () => { path('M-220 -140 Q0 -104 220 -140 Q184 0 220 140 Q0 104 -220 140 Q-184 0 -220 -140Z', '#ff9ccd', C.ink, 17); path('M-180 -108 Q0 -80 180 -108', null, '#ffffffb0', 13); flat(navn, 0, 4, 104, C.ink, {width: 340}); }, rot, s);
+const sokk = (x, y, s, rot, navn) => layer(x, y, () => { path('M-70 -190 H60 V20 Q64 60 120 76 Q190 100 180 150 Q170 190 100 190 H-10 Q-80 180 -76 90Z', '#2f73ff', C.ink, 16); box(-82, -206, 154, 62, 18, '#fff', C.ink, 13); layer(-6, -40, () => flat(navn, 0, 0, 46, '#fff', {width: 170}), -PI / 2); path('M112 78 Q190 100 180 150 Q172 184 120 190 Q96 130 112 78Z', C.yellow, C.ink, 11); }, rot, s);
+const lue = (tilt, navn) => onHead(() => { path('M-160 -76 C-180 -260 220 -270 200 -80 Q20 -140 -160 -76Z', '#0fae6b', C.ink, 14); path('M-172 -110 Q20 -176 212 -112 V-50 Q20 -116 -172 -44Z', '#fff', C.ink, 13); layer(20, -96, () => flat(navn, 0, 0, 58, C.red, {width: 280}), .01); oval(20, -254, 44, 44, '#fff', C.ink, 12); }, tilt);
+const stue = (t, tone) => { stage(t, tone, {floor: 1490}); };
+turbo({score: 'turbo-0', build({at, duration}) {
+  const bj = at('hook', 2), jeg = at('hook', 3), kaa = at('hook', 6), alt = at('alt'), pu = at('alt', 4), tip = at('tip'), tre = at('tip', 2), lov = at('lov'), ikke = at('lov', 8), cash = at('cash'), pct = at('cash', 5), sum = at('sum'), got = at('sum', 6), fin = at('end'), byt = at('end', 2), hil = at('end', 4), bio = at('end', 6);
+  return {
+    captionY: 1560, captionHide: [[0, alt], [fin, duration]],
+    hits: [{t: .02, power: 56, flash: .8}, {t: bj, power: 56, flash: .4}, {t: kaa, power: 50, flash: .2}, ...cuts(alt, tip, lov, cash, sum), {t: pu, power: 50, flash: .3}, {t: tre, power: 34}, {t: tre + .22, power: 34}, {t: tre + .44, power: 40}, {t: ikke, power: 60, flash: .4}, {t: pct, power: 60, flash: .6}, {t: got, power: 56, flash: .5}, {t: fin, power: 24, flash: .5}, {t: hil, power: 50, flash: .4}],
+    sfx: [[0, 'horn', 1], [0, 'punch', 1], [bj, 'boing', 1.2], [kaa, 'press', 1], ...swings(alt, tip, lov, cash, sum), [pu, 'boom', 1], [pu + .1, 'boing', 1], [tre, 'click', 1.2], [tre + .22, 'click', 1.2], [tre + .44, 'ding', 1.1], [ikke, 'press', 1.2], [ikke, 'buzz', 1], [pct, 'kaching', 1.2], [pct + .08, 'coins', .9], [got, 'kaching', 1.1], [got, 'punch', .8], [fin, 'swing', .7], [byt, 'scratch', 1], [hil, 'press', 1.2], [bio, 'ding', .9]],
+    camera: t => t < alt ? {zoom: 1.03 + .16 * exp(-6 * t) + .12 * exp(-6 * abs(t - bj)), rot: .012 * sin(t * 7)} : {},
+    paint(t) {
+      cut(t, [
+        [-1, () => { stue(t, 'pink'); const a = .05 * sin(t * 12); parcel(330, 1590, .9, 1); hero({t, x: 330, y: 1110, s: 1.1, bulge: t < kaa ? 1 : 0, mad: t > kaa ? 1 : 0, look: .8, tilt: a - .06, left: [-160, 80, -.2], right: [220, -20, .4]}); kopp(740, 1070, 1.36 + .12 * exp(-6 * abs(t - bj)), .06 * sin(t * 9), 'BJARNE'); if (t > kaa) card(330, 1400, 420, 150, () => { box(-204, -69, 408, 44, 0, C.blue); flat('Hei, jeg heter', 0, -46, 32, '#fff'); flat('KÅRE', 0, 26, 86, C.ink); }, {s: rise(t, kaa), rot: -.05, r: 18}); vignette(.35); }],
+        [alt, () => { const on = t > pu; stue(t, 'orange'); couch(720, 1510, 1.46, 0, {col: '#7434e6', hi: '#9a68f5'}); if (on) pute(730, 1130, 1.24 * rise(t, pu), .05 * sin(t * 9), 'BJARNE'); kopp(900, 860, .62, .1, 'BJARNE'); sokk(560, 850, .7, -.12 + .08 * sin(t * 8), 'BJARNE'); const a = sway(t); buddy(t, 1e9, {bulge: 1, look: .8, left: [-180, -120 + 20 * sin(t * 14), -.7], right: [206, -120 - 20 * sin(t * 14), .7], front: () => lue(a, 'BJARNE')}); vignette(.35); }],
+        [tip, () => { const n = t < tre ? 0 : min(3, 1 + Math.floor((t - tre) / .22)); stue(t, n === 3 ? 'green' : 'blue'); phone(740, 1080, .98, .02 * sin(t * 4), () => { flat('Navn på kopp', 0, -270, 60, '#4b5670'); box(-216, -210, 432, 140, 26, '#fff', C.ink, 11); flat(n === 3 ? 'KÅRE' : 'BJARNE', 0, -136, 92, n === 3 ? C.green : C.ink); for (let i = 0; i < 3; i++) { const y = 20 + i * 122; box(-196, y - 44, 92, 92, 20, i < n ? C.mint : '#fff', C.ink, 11); if (i < n) line(`M-176 ${y} L-154 ${y + 24} L-116 ${y - 24}`, C.ink, 17); flat(['Lest én gang', 'To ganger', 'Tre ganger'][i], -76, y + 4, 46, C.ink, {align: 'left', width: 300}); } }); if (n < 3) magnifier(740 + 90 * sin(t * 7), 950, 108, -.4, () => layer(-90 * sin(t * 7), 0, () => flat('BJARNE', 0, 4, 128, C.red, {width: 420}), .4)); buddy(t, tre + .44, {wink: tre + .8, look: .8}); vignette(.35); }],
+        [lov, () => { const on = t > ikke; stue(t, on ? 'red' : 'violet'); card(735, 1080, 600, 660, () => { flat('Angrer du?', 0, -238, 82, C.ink); kopp(-14, -10, .86, 0, 'BJARNE'); }, {s: rise(t, lov), rot: .012 * sin(t * 5)}); if (on) stamp(t, ikke, 'Som regel ikke', 735, 1290, 76, {width: 520}); buddy(t, 1e9, {look: .8, bulge: on ? 1 : 0, left: [-150, 70, -.2], right: [214, on ? 60 : -80, .5]}); vignette(.35); }],
+        [cash, () => rateShot(t, cash, pct, 'teal', '6,4 %', (inn, on) => { if (on) kopp(735, 1370 + inn, .62, .05 * sin(t * 8), 'KÅRE'); else { pute(740, 1330 + inn, 1.02, .04, 'KÅRE'); kopp(740, 1000 + inn, 1, .05 * sin(t * 8), 'KÅRE'); } }, {y: 830, r: 236})],
+        [sum, () => sumShot(t, sum, got, 'violet', 'Gaver', '500 kr', '32 kr')],
+        [fin, () => { const on = t > hil, inn = 500 * (1 - rise(t, fin)), a = .06 * sin(t * 8); stue(t, on ? 'green' : 'blue'); card(780, 1130 + inn, 460, 560, () => { flat('Nytt navn', 0, -176, 70, '#4b5670'); flat('KÅRE', 0, -50, 110, C.ink); const k = ease(t, byt - .05, byt + .2); if (k > 0) line(`M-170 -40 L${mix(-170, 170, k)} -64`, C.red, 24); if (on) layer(0, 90, () => flat('BJARNE', 0, 0, 104, C.green, {width: 400}), -.06, rise(t, hil)); line('M-170 190 H170', '#8c9bbd', 9); }, {rot: .02 * sin(t * 4), r: 26}); hero({t, x: 270, y: 1160 + inn, s: 1.04, tilt: a, look: .8, blink: t < byt ? .6 : 0, wink: pulse(t, hil + .4, .22), feet: stand(), ...(on ? cheer(t, 200, 206) : {left: [-150, 100, -.2], right: [214, -10 + 30 * sin(t * 18) * (t > byt), .4]}), front: () => { if (on) lue(a, 'BJARNE'); }}); vignette(.35); }],
+      ]);
+    },
+    overlay(t) {
+      ad('YourSurprise via Sparebørsen');
+      cut(t, [
+        [-1, () => { slam(t, -.4, 'HVEM ER BJARNE?', 540, 350, 112, {fill: C.yellow, rot: -.03}); slam(t, .06, 'Jeg heter Kåre', 540, 472, 96); }],
+        [alt, () => { slam(t, alt, 'BJARNE!', 540, 370, 176, {fill: C.yellow}); slam(t, pu, 'På puta også!', 540, 504, 96); }],
+        [tip, () => { slam(t, tip, 'LES NAVNET', 540, 370, 146, {fill: C.yellow}); slam(t, tre, 'tre ganger', 540, 500, 104); }],
+        [lov, () => { slam(t, lov, 'NAVN PÅ TINGEN?', 540, 370, 112, {fill: C.yellow}); slam(t, ikke, 'Vanskelig å angre', 540, 492, 86); note('Angrerettloven § 22'); }],
+        [cash, () => { slam(t, cash, 'YOURSURPRISE', 540, 370, 124, {fill: C.yellow}); slam(t, pct, '6,4 % tilbake', 540, 498, 94); note('Via Sparebørsen, når kjøpet er godkjent'); }],
+        [sum, () => { slam(t, sum, 'SE HER!', 540, 380, 164, {fill: C.yellow}); slam(t, got, '32 kr til deg', 540, 510, 90); note('Regneeksempel med 6,4 %'); }],
+        [fin, () => outro(t, fin, bio, 'JEG BYTTER NAVN', t < hil ? 'Det er enklest' : 'Hilsen Bjarne', {size: 104, small: 88})],
+      ]);
+    },
+  };
+}});

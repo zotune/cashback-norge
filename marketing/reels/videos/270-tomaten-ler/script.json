@@ -1,0 +1,39 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/kokkeglede, lest 25.12.2026: 9,6 %. Sats bekreftet 25. desember 2026.",
+    "what": "data/cashback-index.json 25.12.2026: Kokkeglede selger kniver, kokekar, bestikk og kaffeutstyr (Rabble).",
+    "knife": "https://godpris.no/artikler/137, funnet 25.12.2026: en sløv kniv krever mer kraft og glipper lettere.",
+    "sum": "9,6 % av 1 000 kr = 96 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Kniven min er så sløv at tomaten ler!"
+    },
+    {
+      "id": "tom",
+      "line": "Jeg har skåret siden klokka fire!"
+    },
+    {
+      "id": "tip",
+      "line": "En sløv kniv glipper lettere. Så hold den skarp!"
+    },
+    {
+      "id": "cash",
+      "line": "Hos Kokkeglede kan du få {9,6 %|ni komma seks prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Utstyr til {1 000 kr?|tusen kroner?} Da er det {96 kr.|nittiseks kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Hvem ler nå? Løken! Og jeg gråter! Lenken ligger i bio."
+    }
+  ]
+}

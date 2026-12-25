@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "rule": "https://www.ung.no/oss/w76EFFSHRyFlgT9PHVq8XG, lest 25.12.2026: prisen på hylla skal være lik prisen i kassa, og butikken har ansvaret for feil. Sier du fra, retter butikken det vanligvis opp og gir deg den annonserte prisen."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hylla sier {30!|tretti!} Kassa sier {40!|førti!}"
+    },
+    {
+      "id": "slag",
+      "line": "Nå slåss de! Hvem har rett?"
+    },
+    {
+      "id": "lov",
+      "line": "Butikken har ansvaret for at prisene stemmer."
+    },
+    {
+      "id": "gjor",
+      "line": "Ta bilde av prislappen, og si fra i kassa."
+    },
+    {
+      "id": "van",
+      "line": "Da får du vanligvis prisen på hylla."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som alltid sjekker kvitteringen!"
+    }
+  ]
+}

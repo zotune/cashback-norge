@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "drop": "https://www.dnb.no/dnbnyheter/no/samfunn/forbrukerradet-advarer-mot--dropshipping--i-november, lest 25.12.2026: noen norske nettbutikker har ikke eget lager, men bestiller varen fra en utenlandsk leverandør som sender den rett til deg.",
+    "price": "Prisene på lampa er et oppdiktet eksempel.",
+    "tool": "data/cashback-index.json 25.12.2026: Rabble gir opptil 4 % hos AliExpress. Elektronikk gir 1,3 %."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg betalte {799 kr|sju hundre og nittini kroner} for denne lampa!"
+    },
+    {
+      "id": "nabo",
+      "line": "Naboen har den samme! Til {89 kr!|åttini kroner!}"
+    },
+    {
+      "id": "why",
+      "line": "Noen nettbutikker har ikke lager. De bestiller fra utlandet."
+    },
+    {
+      "id": "tip",
+      "line": "Så ta et bilde av varen, og søk med bildet."
+    },
+    {
+      "id": "tool",
+      "line": "Og sjekk AliExpress på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "Nå låner jeg lampa til naboen! Lenken ligger i bio."
+    }
+  ]
+}

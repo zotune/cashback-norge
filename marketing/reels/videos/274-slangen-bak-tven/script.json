@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/elektroimportoren-no, lest 25.12.2026: 4 % på kjøpet. Sats bekreftet 25. desember 2026.",
+    "fire": "https://www.nbbl.no/aktuelt/15-02-2018-brannfarlige-skjoteledninger, lest 25.12.2026: ikke koble skjøteledninger sammen. Produkter over 1000 watt, som panelovner, skal ikke gå via skjøteledning. Feil bruk kan gi varmgang og brann.",
+    "sum": "4 % av 1 000 kr = 40 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Det bor en slange bak {TV-en!|teveen!}"
+    },
+    {
+      "id": "lang",
+      "line": "Skjøteledning i skjøteledning i skjøteledning!"
+    },
+    {
+      "id": "tip",
+      "line": "Ikke koble dem sammen. Det kan begynne å brenne!"
+    },
+    {
+      "id": "ovn",
+      "line": "Og panelovnen skal rett i veggen."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Elektroimportøren kan du få {4 %|fire prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Handler du for {1 000 kr,|tusen kroner,} er det {40 kr.|førti kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Slangen er temmet! Men hvem tok fjernkontrollen? Lenken ligger i bio."
+    }
+  ]
+}

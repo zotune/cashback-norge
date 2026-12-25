@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/yoursurprise-no, lest 25.12.2026: 6,4 %. Sats bekreftet 25. desember 2026.",
+    "law": "https://lovdata.no/dokument/NL/lov/2014-06-20-27 § 22 bokstav e, lest 25.12.2026: angreretten gjelder ikke varer som er laget etter kundens ønsker, eller som har fått et tydelig personlig preg.",
+    "sum": "6,4 % av 500 kr = 32 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hvem er Bjarne? Jeg heter jo Kåre!"
+    },
+    {
+      "id": "alt",
+      "line": "Det står Bjarne på puta også!"
+    },
+    {
+      "id": "tip",
+      "line": "Les navnet tre ganger før du bestiller."
+    },
+    {
+      "id": "lov",
+      "line": "Ting med navn på kan du som regel ikke angre på."
+    },
+    {
+      "id": "cash",
+      "line": "Hos {YourSurprise|Jor Sørprais} kan du få {6,4 %|seks komma fire prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Gaver til {500 kr?|fem hundre kroner?} Da er det {32 kr.|trettito kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Greit! Jeg bytter navn! Hilsen Bjarne! Lenken ligger i bio."
+    }
+  ]
+}

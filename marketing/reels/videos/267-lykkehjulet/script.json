@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "wheel": "https://storage02.forbrukerradet.no/media/2026/08/rapport-2024-handling-og-holdning-til-billige-utenlandske-nettbutikker.pdf, lest 25.12.2026: kunder forteller at Temu gir rabatt når du spinner et hjul, og kaller tilbud med nedtelling manipulerende.",
+    "complaint": "https://www.beuc.eu/enforcement/taming-temu, funnet 25.12.2026: europeiske forbrukerorganisasjoner klaget på at Temu bruker design som får folk til å bruke mer enn de hadde tenkt. Forbrukerrådet støttet saken.",
+    "tool": "data/cashback-index.json 25.12.2026: indeksen viser fordeler hos Temu fra flere kilder."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg vant! For tiende gang i dag!"
+    },
+    {
+      "id": "hjul",
+      "line": "Hjulet er der for at du skal handle mer!"
+    },
+    {
+      "id": "vent",
+      "line": "Legg varen i kurven, og vent til i morgen."
+    },
+    {
+      "id": "lyst",
+      "line": "Vil du fortsatt ha den? Sjekk prisen et annet sted."
+    },
+    {
+      "id": "tool",
+      "line": "Cashback Norge viser rabatter hos Temu også."
+    },
+    {
+      "id": "end",
+      "line": "Slutt å snurre! Lenken ligger i bio."
+    }
+  ]
+}

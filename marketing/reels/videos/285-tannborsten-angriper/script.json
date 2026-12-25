@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://cashbacknorge.no/tilbud/?q=oral-b og product-deals.json, lest 25.12.2026: Oral-B iO Series 3S kostet 599 kr hos Elkjøp. Førprisen i butikken var 999 kr. Frakt ukjent."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Tannbørsten min angriper!"
+    },
+    {
+      "id": "sprut",
+      "line": "Det er tannkrem på speilet! Og i taket!"
+    },
+    {
+      "id": "tip",
+      "line": "Skru den på inni munnen. Ikke før!"
+    },
+    {
+      "id": "deal",
+      "line": "Denne kostet {599 kr,|fem hundre og nittini kroner,} ned fra {999 kr.|ni hundre og nittini kroner.}"
+    },
+    {
+      "id": "tool",
+      "line": "Flere tilbud finner du på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "Rene tenner! Skittent bad! Lenken ligger i bio."
+    }
+  ]
+}

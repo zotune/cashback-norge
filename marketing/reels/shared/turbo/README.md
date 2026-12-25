@@ -155,6 +155,26 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [263](../../videos/263-banken-svetter/) | Banken svetter når du spør om renta | Deling | 1,17 |
 | [264](../../videos/264-billetthaien/) | En hai selger konsertbilletter | Deling | 1,33 |
 | [265](../../videos/265-terminalen-blunker/) | Betalingsterminalen blunker og vil ha tips | Deling | 1,83 |
+| [266](../../videos/266-disko-i-stua/) | Ungen har gjort stua til disko klokka tre | Philips Hue via Sparebørsen og Studentkortet (annonse) | 1,83 |
+| [267](../../videos/267-lykkehjulet/) | Quokkaen vinner på hjulet for tiende gang | Fordeler hos Temu | 1,83 |
+| [268](../../videos/268-bestemors-mynter/) | Bestemor betaler sofaen med mynter | Deling | 2,00 |
+| [269](../../videos/269-meisene-krever-middag/) | Sinte meiser omringer huset | Utefugl via Sparebørsen (annonse) | 2,17 |
+| [270](../../videos/270-tomaten-ler/) | Tomaten ler av den sløve kniven | Kokkeglede via Sparebørsen (annonse) | 1,67 |
+| [271](../../videos/271-popcorn-i-taket/) | Lokket er av, og stua fylles med popcorn | Tilbud-siden | 2,00 |
+| [272](../../videos/272-hvem-er-bjarne/) | Gaven til Kåre har fått navnet Bjarne | YourSurprise via Sparebørsen (annonse) | 1,67 |
+| [273](../../videos/273-fem-pa-sparkesykkel/) | Hele familien står på én sparkesykkel | Deling | 1,83 |
+| [274](../../videos/274-slangen-bak-tven/) | Kablene bak TV-en er blitt en slange | Elektroimportøren via Sparebørsen (annonse) | 2,17 |
+| [275](../../videos/275-samme-lampe/) | Naboen har den samme lampa til 89 kr | Satser hos AliExpress | 1,83 |
+| [276](../../videos/276-strommen-gikk/) | Kald lapskaus uten strøm og boksåpner | Dagligvarer-siden | 1,67 |
+| [277](../../videos/277-saft-pa-sofaen/) | Hunden får skylda for saften | Bemz via Sparebørsen (annonse) | 1,00 |
+| [278](../../videos/278-kjoperen-fisker/) | Den falske kjøperen har fiskestang | Deling | 1,50 |
+| [279](../../videos/279-noen-pa-vinduet/) | Noen ser inn i fjerde etasje | Tilbud-siden | 1,67 |
+| [280](../../videos/280-tolv-tusen-bilder/) | 12 000 bilder, og alle er av katta | Fotoknudsen via Sparebørsen (annonse) | 1,33 |
+| [281](../../videos/281-hylla-mot-kassa/) | Hylla og kassa slåss om prisen | Deling | 2,40 |
+| [282](../../videos/282-drukner-i-faner/) | Quokkaen drukner i faner med flybilletter | Utvidelsen | 1,17 |
+| [283](../../videos/283-regn-fra-siden/) | Regnet kommer fra siden, og paraplyen flytter | Didriksons via Sparebørsen (annonse) | 1,33 |
+| [284](../../videos/284-stopp-kofferten/) | Nødladeren ligger i den innsjekkede kofferten | Deling | 2,00 |
+| [285](../../videos/285-tannborsten-angriper/) | Tannbørsten spruter tannkrem i taket | Tilbud-siden | 1,17 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
@@ -179,6 +199,8 @@ Sparebørsens julekampanje varer [ut 24. desember 2026](https://spareborsen.no/)
 226–245 viser satser, regler og priser fra 25. desember 2026. Kildene står i `script.json`. Tilbudet i 233 gjelder bare ut 26. desember hos REMA 1000 og 27. desember hos KIWI. Prisen er datert i bildet og teksten, men filmen virker best mens pizza er på tilbud. Sjekk prisene i 228 og 244 samme dag som filmene publiseres. Antallet i 245 er datert i bildet. Prisene i 241 og 243 er eksempler, og reiseruten i 236 er en spøk. I 232 og 242 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
 
 246–265 viser satser, regler og priser fra 25. desember 2026. Kildene står i `script.json`. Prisene i 253, 254 og 255 er datert i bildet eller teksten. Sjekk dem samme dag som filmene publiseres. Studentrabatten hos Temu i 258 gjelder nye kunder i en begrenset periode. Tilbudet er ikke vårt, så filmen er ikke merket som annonse. Prisene i 256 og 264 er eksempler, og nettbutikken i 262 er oppdiktet. I 246 og 252 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
+
+266–285 viser satser, regler og priser fra 25. desember 2026. Kildene står i `script.json`. Prisene i 271, 279 og 285 er datert i bildet. Sjekk dem samme dag som filmene publiseres. Prisene i 267, 275 og 281 er eksempler. Kildene i 278 og knivrådet i 270 er bare sett i søketreff, fordi sidene ikke lot seg åpne. I 266, 269, 272, 274, 277 og 280 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
 
 ## Bygg
 

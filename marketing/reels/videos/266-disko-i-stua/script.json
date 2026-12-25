@@ -1,0 +1,43 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/philips-hue-no-aff, lest 25.12.2026: 5,6 % på kjøpet. Sats bekreftet 25. desember 2026.",
+    "auto": "https://www.philips-hue.com/no-no/explore-hue/blog/home-automation, funnet 25.12.2026: lysene kan slås av og på etter en fast tidsplan i appen.",
+    "student": "data/cashback-index.json 25.12.2026: Studentkortet gir 15–25 % hos Philips Hue. 25 % gjelder startsett sammen med minst ett produkt til.",
+    "sum": "5,6 % av 1 000 kr = 56 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Det er disko i stua! Klokka tre!"
+    },
+    {
+      "id": "kid",
+      "line": "Ungen fant lysene på mobilen min!"
+    },
+    {
+      "id": "tip",
+      "line": "Still inn at lyset slukker av seg selv om natta."
+    },
+    {
+      "id": "cash",
+      "line": "Hos {Philips Hue|Filips Hju} kan du få {5,6 %|fem komma seks prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Lys til {1 000 kr?|tusen kroner?} Da er det {56 kr.|femtiseks kroner.}"
+    },
+    {
+      "id": "stud",
+      "line": "Er du student, kan du få opptil {25 %|tjuefem prosent} rabatt i stedet."
+    },
+    {
+      "id": "end",
+      "line": "Endelig mørkt! Nei! Nå er alt rosa! Lenken ligger i bio."
+    }
+  ]
+}

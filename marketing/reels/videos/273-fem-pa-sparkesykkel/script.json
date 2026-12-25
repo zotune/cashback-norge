@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "rules": "https://www.vegvesen.no/trafikkinformasjon/trafikksikkerhet/sikker-pa-elsparkesykkel/trafikkregler/, lest 25.12.2026: passasjer er ikke tillatt. Barn under 15 år må ha hjelm. Promillegrensen er 0,2. Feilparkering kan gi et gebyr på 900 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hele familien på én sparkesykkel! Genialt!"
+    },
+    {
+      "id": "stopp",
+      "line": "Nei! Stopp! Det er bare lov med én!"
+    },
+    {
+      "id": "hjelm",
+      "line": "Er du under femten, må du ha hjelm."
+    },
+    {
+      "id": "fest",
+      "line": "Har du drukket? Da er grensa lik som i bil."
+    },
+    {
+      "id": "park",
+      "line": "Og står den i veien, kan det koste {900 kr.|ni hundre kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som alltid tar med passasjer!"
+    }
+  ]
+}

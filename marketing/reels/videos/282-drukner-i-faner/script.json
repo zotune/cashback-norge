@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "src/extension/content.ts og src/shared/flight-search.ts, lest 25.12.2026: panelet på PanFlights og FINN viser prisene fra flere søkesider for samme reise. Utvidelsen er gratis."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Jeg drukner i faner!"
+    },
+    {
+      "id": "fly",
+      "line": "Førtisju stykker! Alle med flybilletter!"
+    },
+    {
+      "id": "tool",
+      "line": "Cashback Norge henter prisene for deg."
+    },
+    {
+      "id": "ett",
+      "line": "Da ser du flere søkesider på ett sted."
+    },
+    {
+      "id": "sjekk",
+      "line": "Sjekk kofferten og byttene før du bestiller."
+    },
+    {
+      "id": "end",
+      "line": "Endelig ferie! Men hvor er passet? Lenken ligger i bio."
+    }
+  ]
+}

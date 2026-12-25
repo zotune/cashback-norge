@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "fiks": "https://hjelpesenter.finn.no/hc/no/articles/22646382309010-Svindel-med-falsk-Fiks-ferdig, funnet 25.12.2026: FINN bruker ikke e-post i forbindelse med Fiks ferdig. Alt skjer i meldingstjenesten til FINN. Ikke trykk på lenker i slike e-poster.",
+    "bank": "https://www.dnb.no/dnbnyheter/no/din-okonomi/unngaa-svindel-paa-finn, funnet 25.12.2026: ikke gi fra deg kortnummer eller BankID. Sperr kortet og kontakt banken hvis du mistenker svindel."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Kjøperen på {FINN|Finn} prøver å fiske meg!"
+    },
+    {
+      "id": "mail",
+      "line": "Han sendte en lenke på e-post. Ikke trykk!"
+    },
+    {
+      "id": "fiks",
+      "line": "Fiks ferdig skjer bare inne på {FINN.|Finn.}"
+    },
+    {
+      "id": "kode",
+      "line": "Og ingen trenger BankID-en din for å betale deg!"
+    },
+    {
+      "id": "bank",
+      "line": "Har du gitt den fra deg? Ring banken nå!"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som selger ting på nett!"
+    }
+  ]
+}

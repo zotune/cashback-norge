@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "rule": "https://avinor.no/praktisk-info/bagasjeregler/, lest 25.12.2026: nødladere og reservebatterier med litium er forbudt i innsjekket bagasje og må ligge i håndbagasjen. En brann kan ikke slukkes i lasterommet. Det er også grenser for størrelse og antall."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp kofferten! Nødladeren min er inni!"
+    },
+    {
+      "id": "aldri",
+      "line": "Den skal aldri i innsjekket bagasje!"
+    },
+    {
+      "id": "why",
+      "line": "Batteriet kan begynne å brenne. Nede i lasterommet!"
+    },
+    {
+      "id": "gjor",
+      "line": "Ta den med i håndbagasjen i stedet."
+    },
+    {
+      "id": "sjekk",
+      "line": "Og spør flyselskapet hvor stor den kan være."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som skal ut og fly!"
+    }
+  ]
+}

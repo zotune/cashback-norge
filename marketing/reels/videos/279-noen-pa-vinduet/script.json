@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://cashbacknorge.no/tilbud/?q=winbot og product-deals.json, lest 25.12.2026: Ecovacs Winbot Mini kostet 1 999 kr hos WhiteAway. Førprisen i butikken var 3 499 kr. 1 999 kr er den laveste prisen i historikken, som starter 6. april 2025. Frakt ukjent."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Det er noen på vinduet! Vi bor i fjerde etasje!"
+    },
+    {
+      "id": "rob",
+      "line": "Å! Det er bare vaskeroboten!"
+    },
+    {
+      "id": "deal",
+      "line": "Denne kostet {1 999 kr.|nitten hundre og nittini kroner.}"
+    },
+    {
+      "id": "low",
+      "line": "Det er den laveste prisen vi har sett!"
+    },
+    {
+      "id": "tool",
+      "line": "Flere tilbud ligger på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "Nå vinker den til naboen! Lenken ligger i bio."
+    }
+  ]
+}

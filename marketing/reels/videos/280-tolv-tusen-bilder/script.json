@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/fotoknudsen, lest 25.12.2026: 4,2 % for nye kunder, 2,1 % for eksisterende kunder, 0,7 % ellers. Sats bekreftet 25. desember 2026.",
+    "sum": "4,2 % av 500 kr = 21 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg har tolv tusen bilder! Alle er av katta!"
+    },
+    {
+      "id": "full",
+      "line": "Nå er mobilen så full at den raper!"
+    },
+    {
+      "id": "tip",
+      "line": "Ta kopi av bildene, før mobilen havner i do!"
+    },
+    {
+      "id": "cash",
+      "line": "Nye kunder hos Fotoknudsen kan få {4,2 %|fire komma to prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Fotobok til {500 kr?|fem hundre kroner?} Da er det {21 kr.|tjueen kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Boka er ferdig! Hundre sider med katta! Lenken ligger i bio."
+    }
+  ]
+}
