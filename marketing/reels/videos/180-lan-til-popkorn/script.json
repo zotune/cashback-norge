@@ -1,0 +1,39 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "card": "https://kinogavekort.no/Kinogavekortet og https://kinogavekort.no/Artikkel/faq, lest 24.12.2026: gjelder på billetter og kioskvarer på de aller fleste kinoer i Norge, valgfritt beløp, gyldig i 12 måneder.",
+    "cashback": "https://spareborsen.no/partnere/kinogavekort-no, lest 24.12.2026: vanlig sats 6,4 %. Julekampanjen på 7,6 % varer ut 24. desember 2026.",
+    "dnb": "data/cashback-index.json 24.12.2026 (DNB): 10 % rabatt på kinogavekort når du betaler med DNB-kort. Også 10 % hos blant andre Pensjonistforbundet, Tekna og YS, og 8 % med Studentkortet.",
+    "sum": "10 % av 500 kr = 50 kr. 6,4 % = 32 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Må jeg ta opp lån for å kjøpe popkorn?"
+    },
+    {
+      "id": "idea",
+      "line": "Nei! Gi deg selv et gavekort først."
+    },
+    {
+      "id": "works",
+      "line": "Kinogavekortet gjelder både billetter og popkorn."
+    },
+    {
+      "id": "cash",
+      "line": "Du kan få {6,4 %|seks komma fire prosent} tilbake."
+    },
+    {
+      "id": "dnb",
+      "line": "Og har du kort fra DNB, kan du få {10 %|ti prosent} rabatt i stedet."
+    },
+    {
+      "id": "end",
+      "line": "Kos deg i mørket! Lenken ligger i bio."
+    }
+  ]
+}

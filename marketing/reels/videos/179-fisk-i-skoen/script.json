@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/viking-footwear, lest 24.12.2026: vanlig sats 6,4 %. Julekampanjen på 7,6 % varer ut 24. desember 2026.",
+    "shop": "https://vikingfootwear.com/no-NO, lest 24.12.2026: medlemmer får gratis frakt. Lageret er stengt fra 31. desember 2026 til 15. januar 2027.",
+    "sum": "6,4 % av 1 500 kr = 96 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Det er en fisk i skoen min!"
+    },
+    {
+      "id": "why",
+      "line": "Jeg tråkka i en dam. Den var ganske dyp."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Viking kan du få {6,4 %|seks komma fire prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Koster støvlene {1 500 kr,|femten hundre kroner,} er det {96 kr.|nittiseks kroner.}"
+    },
+    {
+      "id": "ship",
+      "line": "Og medlemmer får gratis frakt."
+    },
+    {
+      "id": "end",
+      "line": "Fisken har flytta ut! Lenken ligger i bio."
+    }
+  ]
+}

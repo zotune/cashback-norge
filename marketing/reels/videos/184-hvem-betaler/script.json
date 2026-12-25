@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "how": "https://spareborsen.no/spar/hva-er-cashback, lest 24.12.2026: butikkene betaler provisjon for å få nye kunder, og Sparebørsen deler mesteparten med deg. Du betaler samme pris som andre, og det er gratis.",
+    "wait": "https://spareborsen.no/partnere/viking-footwear, lest 24.12.2026: kjøpet godkjennes vanligvis innen 4–8 uker, maks 90 dager.",
+    "bonus": "Sparebørsens vilkår punkt 5, lest 24.12.2026: vervebonusen godskrives etter registrering med Vipps og minst ett godkjent kjøp."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Noen gir meg penger! Er det svindel?"
+    },
+    {
+      "id": "how",
+      "line": "Nei. Butikken betaler Sparebørsen for å få kunder."
+    },
+    {
+      "id": "split",
+      "line": "Og så deler de pengene med deg."
+    },
+    {
+      "id": "price",
+      "line": "Du betaler vanlig pris. Det er gratis å være med."
+    },
+    {
+      "id": "wait",
+      "line": "Men du må vente. Ofte fire til åtte uker."
+    },
+    {
+      "id": "bonus",
+      "line": "Er du ny? Bruk lenken vår og Vipps, så får du {50 kr|femti kroner} ekstra."
+    },
+    {
+      "id": "end",
+      "line": "Saken er løst! Lenken ligger i bio."
+    }
+  ]
+}

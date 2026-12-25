@@ -1,6 +1,6 @@
 # Reels for cashbacknorge.no
 
-**[Turbo 115–175](shared/turbo/README.md)** er korte filmer med høyt tempo, der quokkaen gjør noe fysisk med problemet: bokser ned en prislapp, river maska av et salg eller fôrer rabattkodefeltet. Der står også reglene for finansreklame.
+**[Turbo 115–185](shared/turbo/README.md)** er korte filmer med høyt tempo, der quokkaen gjør noe fysisk med problemet: bokser ned en prislapp, river maska av et salg eller fôrer rabattkodefeltet. Der står også reglene for finansreklame.
 
 **[Julefilmene 97–109](shared/jul/README.md)** bruker originalansiktet fra avataren og tretten musikkarrangementer. I episode 102–106 kjører quokkaen slede, sjekker inn på fjellhotell, tar julevasken, handler klementiner og står på ski. Episode 107–109 viser Sum på mobil og Rabattkoder og Prismatch i utvidelsen på PC. Prisene og rabattene i filmene er regneeksempler.
 

@@ -234,11 +234,32 @@ def rocket():
     t = _t(1.1)
     return (_sweep(700 + 1900 * (t / 1.1) ** 1.5) * .2 + _noise(len(t), 24, 900, 6000) * .28) * np.clip(t / .06, 0, 1) * np.clip((1.1 - t) / .2, 0, 1)
 
+
+def cluck():
+    """A hen with an opinion: three short clucks and one long."""
+    t = _t(.95)
+    out = np.zeros(len(t))
+    for start, length, f in ((0, .09, 430), (.17, .08, 460), (.33, .09, 440), (.5, .4, 520)):
+        u = np.clip((t - start) / length, 0, 1)
+        phase = 2 * np.pi * np.cumsum(f + 330 * np.sin(np.pi * u) ** 2) / SR
+        out += sum(np.sin(k * phase) / k ** .8 for k in range(1, 7)) * np.sin(np.pi * u) ** .7 * (t >= start)
+    return out * .15
+
+
+def chirp():
+    """A small cheerful bird."""
+    t = _t(.6)
+    out = np.zeros(len(t))
+    for start in (0, .13, .26, .42):
+        u = np.clip((t - start) / .1, 0, 1)
+        out += _sweep(2700 + 1500 * np.sin(np.pi * u)) * np.sin(np.pi * u) * (t >= start)
+    return out * .2
+
 # Impacts land on the word they illustrate, so keep them below the narrator.
 EFFECT_LEVEL = .62
 SOUNDS = {f.__name__: (lambda f=f: EFFECT_LEVEL * f())
           for f in (punch, boom, swing, pump, boing, bell, coins, riser, scratch, buzz, hose, splash, horn,
-                    bubbles, mosquito, slurp, thunder, saw, ufo, rotor, growl, press, slide, meow, baa, piano, shatter, rocket)}
+                    bubbles, mosquito, slurp, thunder, saw, ufo, rotor, growl, press, slide, meow, baa, piano, shatter, rocket, cluck, chirp)}
 
 # (beats per minute, root note, bass steps, chord offsets per bar, lead pattern, level)
 # Track 2 is for credit advertising: quiet, so the price example is easy to hear. Track 3 is a slow detective walk.

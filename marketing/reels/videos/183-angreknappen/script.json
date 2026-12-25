@@ -1,0 +1,40 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "law": "https://lovdata.no/dokument/NL/lov/2014-06-20-27, lest 24.12.2026: angrerettloven § 21 (14 dager fra du får varen, 12 måneder ekstra uten opplysninger om angreretten), § 22 (unntak for blant annet varer laget etter dine ønsker og forseglede hygienevarer med brutt forsegling), § 24 (pengene tilbake innen 14 dager) og § 25 (du betaler returen, med mindre butikken har tatt på seg det eller ikke opplyste om det)."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Ikke trykk på den røde knappen!"
+    },
+    {
+      "id": "press",
+      "line": "Oi! Nå angrer jeg på alt!"
+    },
+    {
+      "id": "rule",
+      "line": "Handler du på nett, kan du angre i {14|fjorten} dager."
+    },
+    {
+      "id": "start",
+      "line": "De starter først når pakka kommer."
+    },
+    {
+      "id": "extra",
+      "line": "Sa ikke butikken fra om det? Da får du tolv måneder ekstra!"
+    },
+    {
+      "id": "but",
+      "line": "Men returfrakten må du ofte betale selv."
+    },
+    {
+      "id": "end",
+      "line": "Lagre denne før du angrer!"
+    }
+  ]
+}

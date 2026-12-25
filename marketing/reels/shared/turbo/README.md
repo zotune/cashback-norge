@@ -65,6 +65,16 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [173](../../videos/173-forsettet-stakk/) | Joggeskoene løper fra nyttårsforsettet | Adidas via Sparebørsen (annonse) | 1,30 |
 | [174](../../videos/174-passet-i-gaar/) | Genseren som passet i går, sprekker | Lindex via Sparebørsen (annonse) | 1,30 |
 | [175](../../videos/175-finn-en-feil/) | Finn én feil på tre sekunder | Prismatch, utvidelsen | 1,90 |
+| [176](../../videos/176-ikea-uhellet/) | Hylla fra IKEA går i tusen knas | Deling | 0,90 |
+| [177](../../videos/177-ikke-handle-i-dag/) | Quokkaen kaster seg foran handlevogna | Deling, Dagligvarer-siden | 0,90 |
+| [178](../../videos/178-kaffemonsteret/) | Morgengretten quokka brøler en fugl ut av vinduet | Nespresso via Sparebørsen (annonse) | 0,55 |
+| [179](../../videos/179-fisk-i-skoen/) | En fisk har flytta inn i støvelen | Viking via Sparebørsen (annonse) | 1,70 |
+| [180](../../videos/180-lan-til-popkorn/) | Banksjefen er et popkornbeger | Kinogavekort via Sparebørsen (annonse) | 1,00 |
+| [181](../../videos/181-gjem-lommeboka/) | Alarm: Tenåringen har funnet Sephora | Sephora via NettBonus (annonse) | 1,50 |
+| [182](../../videos/182-de-magiske-ordene/) | Tryllekunstneren kan ordene som virker i kassa | Prismatch, utvidelsen | 1,60 |
+| [183](../../videos/183-angreknappen/) | Labben klarer ikke å la den røde knappen være | Deling | 1,40 |
+| [184](../../videos/184-hvem-betaler/) | Detektiven undersøker hvem som gir bort penger | Sparebørsen (annonse) | 2,10 |
+| [185](../../videos/185-47-honsehus/) | Det står et hønsehus i stua | vidaXL via Sparebørsen (annonse) | 1,35 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
@@ -79,6 +89,8 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 Sparebørsens julekampanje varer [ut 24. desember 2026](https://spareborsen.no/). Fra 25. desember er satsene lavere enn det som står i teksten til 127 og det som vises i 134, 138, 139, 140, 146, 147, 150, 151, 152, 154, 157, 158, 159, 160, 162, 163, 164 og 165. Sjekk satsen samme dag som filmen publiseres.
 
 167, 173 og 174 bruker Sparebørsens vanlige satser, ikke kampanjesatsene. 166 bruker NettBonus. 169, 170, 171 og 175 viser eksempler fra 24. desember 2026, med dato i bildet. FC 27-tilbudet i 169 varer til 10. januar 2027. Regjeringen utreder en norsk lavverditoll: sjekk status før 168 publiseres. 173 passer best rundt nyttår.
+
+178, 179, 180, 184 og 185 bruker Sparebørsens vanlige satser. 181 bruker NettBonus. Lageret til Viking er stengt fra 31. desember 2026 til 15. januar 2027, så 179 bør vente til etterpå. 177 passer best rett før en Trippel-Trumf-torsdag: datoen står på trumf.no. Antallet hønsehus i 185 er telt 24. desember 2026, med dato i bildet. Prisene i 182 er eksempler og merket slik.
 
 ## Bygg
 

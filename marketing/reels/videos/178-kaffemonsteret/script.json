@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/nespresso-nordic, lest 24.12.2026: vanlig sats 8,4 %. Julekampanjen på 11,4 % varer ut 24. desember 2026.",
+    "student": "data/cashback-index.json 24.12.2026 (Studentkortet): 25 % på Vertuo POP og 30 % på Vertuo Next, bare på ordinære priser og ikke på maskinsett eller pakker.",
+    "sum": "8,4 % av 2 000 kr = 168 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Ikke snakk til meg! Jeg har ikke fått kaffe!"
+    },
+    {
+      "id": "sip",
+      "line": "Ah! Nå elsker jeg alle sammen."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Nespresso kan du få {8,4 %|åtte komma fire prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Maskin og kapsler til {2 000 kr?|to tusen kroner?} Da er det {168 kr.|hundre og sekstiåtte kroner.}"
+    },
+    {
+      "id": "stud",
+      "line": "Studenter kan få opptil {30 %|tretti prosent} rabatt på noen av maskinene."
+    },
+    {
+      "id": "end",
+      "line": "God morgen, verden! Lenken ligger i bio."
+    }
+  ]
+}

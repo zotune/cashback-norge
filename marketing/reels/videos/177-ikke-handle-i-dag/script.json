@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "trumf": "https://www.trumf.no/trippel-trumf, lest 24.12.2026: 3 % Trumf-bonus på Trippel-Trumf-torsdag hos KIWI, MENY, Joker, SPAR, Gigaboks, CC Mat, Jacobs, Mester Grønn, Lerøy Mat og Nærbutikken. 4 % med Trumf Pay på dagligvarer. Ikke på pant, spill, gavekort eller post i butikk. Datoene annonseres på trumf.no, i nyhetsbrev og i appen.",
+    "normal": "https://www.trumf.no/om-trumf, lest 24.12.2026: 1 % Trumf-bonus på alle dagligvarer, 3 % på Trippel-Trumf.",
+    "sum": "3 % av 1 000 kr = 30 kr. 1 % = 10 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp! Ikke handle mat i dag!"
+    },
+    {
+      "id": "day",
+      "line": "Vent til Trippel-Trumf-torsdag. Da får du {3 %|tre prosent} bonus, ikke {1.|én.}"
+    },
+    {
+      "id": "sum",
+      "line": "Handler du for {1 000 kr,|tusen kroner,} er det {30 kr.|tretti kroner.}"
+    },
+    {
+      "id": "pay",
+      "line": "Med Trumf Pay får du {4 %!|fire prosent!}"
+    },
+    {
+      "id": "shops",
+      "line": "Det gjelder KIWI, MENY, SPAR og Joker."
+    },
+    {
+      "id": "date",
+      "line": "Men det er ikke hver torsdag. Datoen står på {trumf.no.|trumf punktum no.}"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til den som handler hjemme!"
+    }
+  ]
+}

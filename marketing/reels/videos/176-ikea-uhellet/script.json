@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "oops": "https://www.ikea.com/no/no/ikea-family/oops-forsikring-ikea-family-pubb35d2d11/, lest 24.12.2026: skader du produktet under transport eller montering innen 14 dager, gir IKEA deg en ny del eller vare gratis. Du må registrere IKEA Family-kortet da du betaler, vise kvitteringen og ta med den skadede delen. Gjelder ikke Gjenbruksbutikken eller målbestilte benke- og veggplater.",
+    "bday": "data/cashback-index.json 24.12.2026 (gratisbursdag.no): gratis middag på bursdagen hos IKEA. Sist kontrollert av kilden 22.08.2026. Bare i teksten, ikke i filmen."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Krasj! Jeg ødela hylla fra IKEA!"
+    },
+    {
+      "id": "why",
+      "line": "Den kom ikke engang inn døra."
+    },
+    {
+      "id": "oops",
+      "line": "Men IKEA Family har en gratis Oops-forsikring."
+    },
+    {
+      "id": "rule",
+      "line": "Knekker du noe på vei hjem eller når du skrur, får du nytt. Gratis!"
+    },
+    {
+      "id": "card",
+      "line": "Du må bruke medlemskortet når du betaler. Så har du {14|fjorten} dager."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som alltid mister skruene!"
+    }
+  ]
+}

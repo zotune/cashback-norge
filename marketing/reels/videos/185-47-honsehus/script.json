@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "shop": "https://www.vidaxl.no/catalogsearch/result?q=hønsehus, lest 24.12.2026: 47 resultater. https://www.vidaxl.no/: gratis frakt over 1 149 kr.",
+    "cashback": "https://spareborsen.no/partnere/vidaxl, lest 24.12.2026: vanlig sats 5,6 %, på alle kjøp. Julekampanjen på 6,7 % varer ut 24. desember 2026.",
+    "sum": "5,6 % av 2 500 kr = 140 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hvorfor står det et hønsehus i stua?"
+    },
+    {
+      "id": "why",
+      "line": "Jeg var bare innom vidaXL. De har {47|førtisju} hønsehus!"
+    },
+    {
+      "id": "cash",
+      "line": "Og du kan få {5,6 %|fem komma seks prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Hønsehus til {2 500 kr?|to tusen fem hundre kroner?} Da er det {140 kr.|hundre og førti kroner.}"
+    },
+    {
+      "id": "ship",
+      "line": "Så dyre varer får du også gratis levert."
+    },
+    {
+      "id": "end",
+      "line": "Nå mangler jeg bare høner! Lenken ligger i bio."
+    }
+  ]
+}
