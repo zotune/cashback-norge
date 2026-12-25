@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/apotekhjem-no, lest 25.12.2026: 5,6 %, sats bekreftet 25. desember 2026.",
+    "obos": "data/cashback-index.json 24.12.2026: OBOS gir 20 % på ordinære varer hos Farmasiet, ikke på legemidler, nedsatte varer og fast lavpris.",
+    "sum": "5,6 % av 500 kr = 28 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg har mannefluensa! Skriv testamentet!"
+    },
+    {
+      "id": "temp",
+      "line": "Febermåleren viser {37,2.|trettisju komma to.}"
+    },
+    {
+      "id": "doc",
+      "line": "Legen sier at jeg overlever. Kanskje."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Apotekhjem kan du få {5,6 %|fem komma seks prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Handler du for {500 kr,|fem hundre kroner,} er det {28 kr.|tjueåtte kroner.}"
+    },
+    {
+      "id": "obos",
+      "line": "Medlem i OBOS? Da kan du få {20 %|tjue prosent} rabatt hos Farmasiet."
+    },
+    {
+      "id": "end",
+      "line": "Kan noen hente saft? Lenken ligger i bio."
+    }
+  ]
+}

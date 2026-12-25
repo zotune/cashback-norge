@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "https://cashbacknorge.no/tilbud/?q=robotst%C3%B8vsuger, lest 25.12.2026 (oppdatert 24. desember): 18 robotstøvsugere på tilbud og ett sett med tilbehør. Den billigste var iRobot Roomba 115 Combo til 1 999 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp! Robotstøvsugeren kjørte i bikkjebæsjen!"
+    },
+    {
+      "id": "art",
+      "line": "Nå er det brune striper i hele stua!"
+    },
+    {
+      "id": "find",
+      "line": "Jeg fant {18|atten} robotstøvsugere på tilbud hos Cashback Norge."
+    },
+    {
+      "id": "low",
+      "line": "Den billigste kostet {1 999 kr.|nitten hundre og nittini kroner.}"
+    },
+    {
+      "id": "tip",
+      "line": "Velg en som styrer unna ting på gulvet!"
+    },
+    {
+      "id": "end",
+      "line": "Og luft bikkja først! Lenken ligger i bio."
+    }
+  ]
+}

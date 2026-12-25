@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "naf": "https://www.naf.no/trafikksikkerhet/lover-regler/alt-du-trenger-a-vite-om-parkering, lest 25.12.2026: kontrollsanksjon kan gis tidligst fem minutter etter at parkeringstiden er utløpt. Klagefristen er tre uker. Deretter kan du klage til Parkeringsklagenemnda."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Ikke snu deg! Han sitter i busken!"
+    },
+    {
+      "id": "who",
+      "line": "Det er parkeringsvakta."
+    },
+    {
+      "id": "five",
+      "line": "Når tiden går ut, må han vente i fem minutter."
+    },
+    {
+      "id": "klag",
+      "line": "Er boten feil? Du har tre uker på å klage."
+    },
+    {
+      "id": "pic",
+      "line": "Ta bilde av skiltet, bilen og billetten."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som alltid får bot!"
+    }
+  ]
+}

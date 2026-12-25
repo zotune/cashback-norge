@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/stille, lest 25.12.2026: 8 %, sats bekreftet 25. desember 2026.",
+    "student": "data/cashback-index.json 24.12.2026: Studentkortet gir 20 % på alle varer hos Stille, også nedsatte.",
+    "sum": "8 % av 1 500 kr = 120 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Noen har stjålet dyna mi!"
+    },
+    {
+      "id": "who",
+      "line": "Det er kjæresten. Hver eneste natt!"
+    },
+    {
+      "id": "fix",
+      "line": "Løsningen? To dyner!"
+    },
+    {
+      "id": "cash",
+      "line": "Hos Stille kan du få {8 %|åtte prosent} tilbake på sengetøy."
+    },
+    {
+      "id": "sum",
+      "line": "Handler du for {1 500 kr,|femten hundre kroner,} er det {120 kr.|hundre og tjue kroner.}"
+    },
+    {
+      "id": "stud",
+      "line": "Er du student, kan du få {20 %|tjue prosent} rabatt i stedet."
+    },
+    {
+      "id": "end",
+      "line": "Gi meg dyna mi! Lenken ligger i bio."
+    }
+  ]
+}

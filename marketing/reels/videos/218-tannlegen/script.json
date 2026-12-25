@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://www.smartepenger.no/forbruker/3025-priser-pa-tannleger, lest 25.12.2026: det er fri prisfastsettelse for tannleger, og stort sprik mellom de dyreste og billigste. Sjekk tannlegen din mot andre i nærheten."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Tannlegen tok en tann. Og hele lønna mi!"
+    },
+    {
+      "id": "free",
+      "line": "Tannleger bestemmer prisen selv."
+    },
+    {
+      "id": "same",
+      "line": "Så det samme hullet kan koste mye mer et annet sted."
+    },
+    {
+      "id": "ask",
+      "line": "Spør hva det koster før du gaper!"
+    },
+    {
+      "id": "two",
+      "line": "Og sjekk to tannleger til i nærheten."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som har vondt i en tann!"
+    }
+  ]
+}

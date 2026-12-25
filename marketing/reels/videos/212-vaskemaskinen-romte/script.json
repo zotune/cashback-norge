@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/electrolux-aftermarket, lest 25.12.2026: reservedeler 8 %, øvrige kjøp 3,2 %. Sats bekreftet 25. desember 2026.",
+    "level": "https://www.siemens-home.bsh-group.com/no/kundeservice/supportsenter/feilsoking/vaskemaskiner/vibrerer-beveger-seg og https://www.beko.com/no-nb/support/help-center/washing-machine/troubleshooting/article/how-to-fix-a-washing-machine-that-s-shaking-or-vibrating, funnet 25.12.2026: en maskin som rister, må stå i vater.",
+    "sum": "8 % av 800 kr = 64 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp den! Vaskemaskinen har rømt!"
+    },
+    {
+      "id": "why",
+      "line": "Den ristet seg ut av badet."
+    },
+    {
+      "id": "level",
+      "line": "Sjekk først at den står i vater."
+    },
+    {
+      "id": "part",
+      "line": "Er noe ødelagt, kan en ny del være nok."
+    },
+    {
+      "id": "cash",
+      "line": "På reservedeler fra Electrolux kan du få {8 %|åtte prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Koster delen {800 kr,|åtte hundre kroner,} er det {64 kr.|sekstifire kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Kom hjem! Du har sokkene mine! Lenken ligger i bio."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "thai": "https://www.regjeringen.no/no/tema/utenrikssaker/reiseinformasjon/velg-land/reiseinfo_thailand/id2415097/, lest 25.12.2026: passet må være gyldig i minst seks måneder ved innreise.",
+    "tyrkia": "https://www.regjeringen.no/no/tema/utenrikssaker/reiseinformasjon/velg-land/reiseinfo_tyrkia/id2414945/, lest 25.12.2026: utløpsdatoen må være minst 150 dager etter ankomst.",
+    "price": "https://www.politiet.no/tjenester/pass-og-id-kort/pris-og-betaling, lest 25.12.2026: vanlig pass 840 kr fra 16 år, nødpass 1 320 kr. Prisene gjelder fra 1. januar 2026."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Å nei! Passet mitt er en mumie!"
+    },
+    {
+      "id": "check",
+      "line": "Når går ditt ut? Sjekk nå!"
+    },
+    {
+      "id": "thai",
+      "line": "Skal du til Thailand, må det vare i seks måneder til."
+    },
+    {
+      "id": "tyr",
+      "line": "I Tyrkia er det {150 dager.|hundre og femti dager.}"
+    },
+    {
+      "id": "emer",
+      "line": "Og nødpass er mye dyrere enn vanlig pass."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til den du skal reise med!"
+    }
+  ]
+}

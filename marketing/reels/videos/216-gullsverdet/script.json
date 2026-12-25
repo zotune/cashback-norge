@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "dnb": "https://www.dnb.no/dnbnyheter/no/samfunn/google-og-itunes-gjengangere-i-reklamasjonssaker, publisert 20. august 2025, lest 25.12.2026: et barn hadde over tid brukt opptil 140 000 kr på spill. Banken råder foreldre til å slå på passord eller ansiktsgjenkjenning for kjøp og fjerne kortet etter det første kjøpet.",
+    "google": "https://support.google.com/googleplay/answer/2479637?hl=no, lest 25.12.2026: har et familiemedlem kjøpt noe ved en feil, kan du be om refusjon."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Ungen kjøpte et gullsverd. Med kortet mitt!"
+    },
+    {
+      "id": "game",
+      "line": "Og det finnes bare i et spill!"
+    },
+    {
+      "id": "dnb",
+      "line": "Ett barn brukte {140 000 kr|hundre og førti tusen kroner} på spill."
+    },
+    {
+      "id": "lock",
+      "line": "Slå på passord for alle kjøp."
+    },
+    {
+      "id": "card",
+      "line": "Og ta bort kortet etterpå."
+    },
+    {
+      "id": "back",
+      "line": "For sent? Be om pengene tilbake med en gang!"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som har barn med nettbrett!"
+    }
+  ]
+}

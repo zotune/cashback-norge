@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://cashbacknorge.no/tilbud/?q=lego, lest 25.12.2026 (oppdatert 24. desember): LEGO Botanicals 10342 kostet 379 kr hos Elkjøp, ned fra 489 kr. Merket som laveste pris de siste to årene, alle varianter.",
+    "sum": "489 − 379 = 110 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Au! Jeg tråkka på en legokloss!"
+    },
+    {
+      "id": "kid",
+      "line": "Og ungen vil ha flere!"
+    },
+    {
+      "id": "price",
+      "line": "Denne buketten kostet {489 kr.|fire hundre og åttini kroner.} Nå er den {379.|tre hundre og syttini.}"
+    },
+    {
+      "id": "low",
+      "line": "Det er den laveste prisen på to år."
+    },
+    {
+      "id": "tool",
+      "line": "Slikt ser du under Tilbud på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "Men ha på deg sko! Lenken ligger i bio."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "lamps": "https://www.naf.no/bilhold/teknisk/varsellamper-i-bil og https://www.bos.no/guide/bilhold/vedlikehold/varsellamper-i-bilen-hva-betyr-de, funnet 25.12.2026: rødt betyr stopp så snart det er trygt, gult betyr at feilen må sjekkes snart.",
+    "cashback": "https://spareborsen.no/partnere/autodoc, lest 25.12.2026: 6,4 % for nye kunder, 3,2 % for eksisterende kunder og 0,8 % på dekk. Sats bekreftet 25. desember 2026.",
+    "sum": "6,4 % av 1 500 kr = 96 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Hva betyr denne lampa?"
+    },
+    {
+      "id": "red",
+      "line": "Er den rød? Stopp så snart det er trygt!"
+    },
+    {
+      "id": "yel",
+      "line": "Er den gul? Få det sjekket snart."
+    },
+    {
+      "id": "tape",
+      "line": "Nei! Du kan ikke teipe over den!"
+    },
+    {
+      "id": "cash",
+      "line": "Nye kunder hos Autodoc kan få {6,4 %|seks komma fire prosent} tilbake på bildeler."
+    },
+    {
+      "id": "sum",
+      "line": "Deler til {1 500 kr|femten hundre kroner} gir {96 kr.|nittiseks kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Oi. Det var bare radioen! Lenken ligger i bio."
+    }
+  ]
+}

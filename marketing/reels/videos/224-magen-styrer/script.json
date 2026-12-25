@@ -1,0 +1,40 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "https://cashbacknorge.no/dagligvarer/, lest 25.12.2026 (oppdatert 24. desember): 777 tilbud fra kundeavisene."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Magen min har tatt over handlevogna!"
+    },
+    {
+      "id": "buy",
+      "line": "Tre pizzaer. Fem poser chips. Og en hel kake!"
+    },
+    {
+      "id": "rule",
+      "line": "Ikke handle mat når du er sulten!"
+    },
+    {
+      "id": "list",
+      "line": "Spis en brødskive, og skriv en liste."
+    },
+    {
+      "id": "tool",
+      "line": "Så søker du i kundeavisene på Cashback Norge."
+    },
+    {
+      "id": "num",
+      "line": "Da jeg sjekket, lå det {777|sju hundre og syttisju} tilbud der."
+    },
+    {
+      "id": "end",
+      "line": "Magen sier unnskyld. Lenken ligger i bio."
+    }
+  ]
+}

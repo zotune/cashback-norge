@@ -1,0 +1,40 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "https://cashbacknorge.no/, lest 25.12.2026: nettlesertillegget viser cashback, rabatter og prismatch mens du surfer. Listen hadde 1 720 butikker. Gratis."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Det bor noen i PC-en min!"
+    },
+    {
+      "id": "me",
+      "line": "Hei! Det er bare meg. Jeg jobber her."
+    },
+    {
+      "id": "job",
+      "line": "Når du handler på nett, leter jeg etter rabatter."
+    },
+    {
+      "id": "also",
+      "line": "Og jeg sjekker om det er billigere et annet sted."
+    },
+    {
+      "id": "shops",
+      "line": "Jeg passer på {1 720|sytten hundre og tjue} butikker."
+    },
+    {
+      "id": "free",
+      "line": "Og lønna mi? Null kroner. Så det er gratis!"
+    },
+    {
+      "id": "end",
+      "line": "Slipp meg inn! Lenken ligger i bio."
+    }
+  ]
+}

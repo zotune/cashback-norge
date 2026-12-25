@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "dnb": "https://www.dnb.no/dnbnyheter/no/samfunn/hei-mamma-hei-pappa-svindel, publisert 8. juli 2026, lest 25.12.2026: svindlerne skriver fra et ukjent nummer, utgir seg for å være et barn med ny mobil og ber om penger til mobilen eller en regning. Typiske beløp er 15 000 til 20 000 kr per betaling.",
+    "call": "Å ringe det gamle nummeret først er rådet fra svensk politi, https://polisen.se/aktuellt/nyheter/ost/2026/april/narstaendebedragerier/."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hei, mamma! Jeg har fått ny mobil!"
+    },
+    {
+      "id": "wolf",
+      "line": "Stopp! Det er ikke ungen din. Det er en ulv!"
+    },
+    {
+      "id": "ask",
+      "line": "Den vil ha penger til en regning."
+    },
+    {
+      "id": "much",
+      "line": "Mange blir lurt for {15 000 kr|femten tusen kroner} eller mer!"
+    },
+    {
+      "id": "call",
+      "line": "Så ring det gamle nummeret først. Alltid!"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til mamma. Fra det vanlige nummeret ditt!"
+    }
+  ]
+}

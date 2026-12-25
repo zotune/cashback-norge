@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "student": "data/cashback-index.json 24.12.2026: Studentkortet gir 15 % på hele ordren hos Bubbleroom, én gang per kunde. Noen merker er unntatt.",
+    "cashback": "https://spareborsen.no/partnere/bubbleroom, lest 25.12.2026: 3,2 %, sats bekreftet 25. desember 2026.",
+    "sum": "15 % av 1 500 kr = 225 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg har ingenting å ha på meg!"
+    },
+    {
+      "id": "open",
+      "line": "Vent! Ikke åpne skapet!"
+    },
+    {
+      "id": "rule",
+      "line": "Prøv det du har først. Så kan du handle."
+    },
+    {
+      "id": "stud",
+      "line": "Er du student, kan du få {15 %|femten prosent} rabatt hos Bubbleroom."
+    },
+    {
+      "id": "sum",
+      "line": "På {1 500 kr|femten hundre kroner} sparer du {225 kr.|to hundre og tjuefem kroner.}"
+    },
+    {
+      "id": "cash",
+      "line": "Alle andre kan få {3,2 %|tre komma to prosent} tilbake."
+    },
+    {
+      "id": "end",
+      "line": "Jeg går i pysj! Lenken ligger i bio."
+    }
+  ]
+}

@@ -173,3 +173,27 @@ function couch(x, y, s, rot = 0, {col = '#7434e6', hi = '#9a68f5', face} = {}) {
     box(-210, -20, 206, 110, 26, hi, C.ink, 13); box(4, -20, 206, 110, 26, hi, C.ink, 13); box(-230, 70, 460, 66, 18, col, C.ink, 14); for (const m of [-1, 1]) box(m * 236 - 44, -90, 88, 226, 36, col, C.ink, 14);
   }, rot, s);
 }
+// The tilt buddy() uses, for things worn on its head.
+const sway = t => .07 * sin(t * 8);
+// The money shots most ad reels share: a prop beside the mascot, then the rate on a sticker.
+function rateShot(t, from, won, tone, rate, prop, {small = 'tilbake', top, y = 850, r = 256, ...more} = {}) {
+  const on = t > won, inn = 500 * (1 - rise(t, from));
+  stage(t, on ? 'green' : tone, {floor: 1490}); prop(inn, on);
+  if (on) {
+    badge(735, y, r * rise(t, won), .05 * sin(t * 4), C.yellow, () => { if (top) flat(top, 0, -.4 * r, .22 * r, C.ink); flat(rate, 0, top ? .03 * r : -.11 * r, .62 * r, C.ink, {width: 1.64 * r}); flat(small, 0, (top ? .45 : .36) * r, .27 * r, C.ink); });
+    coins(t - won, 735, 1200, 34, {up: 1300});
+  }
+  buddy(t, won, {inn, wink: won + .8, ...more}); vignette(.35);
+}
+// What it costs, then what comes back.
+function sumShot(t, from, got, tone, buy, price, back, {name = 'Du får tilbake', ...more} = {}) {
+  stage(t, tone, {floor: 1490}); row(t, from, 735, 850, buy, price, {w: 570, size: 118}); row(t, got, 735, 1130, name, back, {on: true, w: 570, size: 138});
+  buddy(t, got, {wink: got + .6, ...more}); coins(t - got, 735, 1100, 34); vignette(.35);
+}
+// The site on a phone, with the open tab underlined.
+function sitePhone(t, x, y, s, tabs, open, draw) {
+  phone(x, y, s, .02 * sin(t * 4), () => { box(-254, -340, 508, 96, 0, '#fff'); tabs.forEach((w, i) => { const mid = tabs.length > 1 ? -120 + i * 244 : 0; flat(w, mid, -292, 48, open === i ? C.ink : '#8c9bbd', {width: 220 + 200 * (tabs.length < 2)}); if (open === i) box(mid - 100, -254, 200, 12, 6, C.green); }); draw?.(); });
+}
+// A student's cap and a child's propeller cap, both for onHead's place on the head.
+const gradCap = tilt => onHead(() => { path('M-120 -120 Q20 -196 164 -124 L156 -74 Q20 -140 -112 -72Z', '#1b2140', C.ink, 12); path('M-190 -176 L20 -252 L236 -180 L28 -104Z', '#1b2140', C.ink, 13); line('M28 -178 Q150 -170 176 -146 V-84', C.yellow, 10); oval(176, -72, 15, 22, C.yellow, C.ink, 7); }, tilt);
+const kidCap = (t, tilt = 0) => onHead(() => { path('M-140 -112 C-140 -260 180 -264 180 -112 Q20 -170 -140 -112Z', C.red, C.ink, 14); path('M-30 -148 C-20 -230 60 -230 70 -148 Q20 -158 -30 -148Z', C.yellow, C.ink, 9); path('M130 -128 Q290 -132 290 -84 Q210 -104 140 -92Z', C.blue, C.ink, 12); line('M20 -226 V-262', C.ink, 13); const w = 92 * cos(t * 26); path(`M20 -262 Q${20 + w / 2} -296 ${20 + w} -262 Q${20 + w / 2} -240 20 -262 Q${20 - w / 2} -296 ${20 - w} -262 Q${20 - w / 2} -240 20 -262Z`, C.mint, C.ink, 9); }, tilt);

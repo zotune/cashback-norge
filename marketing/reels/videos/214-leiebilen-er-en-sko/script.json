@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "naf": "data/cashback-index.json 24.12.2026: NAF gir opptil 20 % på personbiler i Norge hos Avis.",
+    "obos": "data/cashback-index.json 24.12.2026: OBOS gir inntil 30 % på leie av personbiler og varebiler i Norge hos Avis. Gjelder ikke forsikring, gebyrer, helgepriser og månedsleie."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg leide en bil. Jeg fikk en sko!"
+    },
+    {
+      "id": "small",
+      "line": "Kofferten må ligge på taket."
+    },
+    {
+      "id": "naf",
+      "line": "Medlem i NAF? Da kan du få opptil {20 %|tjue prosent} rabatt hos Avis."
+    },
+    {
+      "id": "obos",
+      "line": "Med OBOS kan du få opptil {30 %.|tretti prosent.}"
+    },
+    {
+      "id": "pic",
+      "line": "Og ta bilde av ripene før du kjører!"
+    },
+    {
+      "id": "end",
+      "line": "Har noen et skohorn? Lenken ligger i bio."
+    }
+  ]
+}

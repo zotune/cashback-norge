@@ -95,6 +95,26 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [203](../../videos/203-bare-sofaen-svetter/) | Sofaen løper på tredemølla | SATS-rabattene | 2,60 |
 | [204](../../videos/204-hotellfrokosten/) | Quokkaen spiser hotellfrokost for hele uka | Strawberry (annonse) | 1,70 |
 | [205](../../videos/205-hemmelig-knapp/) | iPhonen har en hemmelig knapp | Utvidelsen på iPhone og Android | 1,60 |
+| [206](../../videos/206-dynetyven/) | Kjæresten ruller seg inn i hele dyna | Stille via Sparebørsen (annonse) | 1,70 |
+| [207](../../videos/207-mannefluensa/) | Quokkaen har 37,2 og skriver testamentet | Apotekhjem via Sparebørsen (annonse) | 1,90 |
+| [208](../../videos/208-padel-pappa/) | Pappa bryter gjennom glassveggen med en padelracket | Racketspesialisten via Sparebørsen (annonse) | 2,10 |
+| [209](../../videos/209-flygende-teppe/) | Teppet kan fly, og det sto ikke på nettsiden | Trendcarpet via Sparebørsen (annonse) | 1,00 |
+| [210](../../videos/210-hvem-slo-av-lyset/) | Bare øynene synes i mørket | Lampegiganten via Sparebørsen (annonse) | 2,00 |
+| [211](../../videos/211-ingenting-a-ha-pa-meg/) | Klesskapet er så fullt at det eksploderer | Bubbleroom via Sparebørsen og Studentkortet (annonse) | 1,00 |
+| [212](../../videos/212-vaskemaskinen-romte/) | Vaskemaskinen løper nedover gata med sokkene | Electrolux reservedeler via Sparebørsen (annonse) | 1,00 |
+| [213](../../videos/213-lampa-i-bilen/) | En lampe i bilen som ingen har sett før | Autodoc via Sparebørsen (annonse) | 1,00 |
+| [214](../../videos/214-leiebilen-er-en-sko/) | Leiebilen er en joggesko på hjul | Avis-rabattene fra NAF og OBOS | 2,00 |
+| [215](../../videos/215-ulven-i-mobilen/) | En ulv skriver «Hei, mamma!» | Deling | 2,10 |
+| [216](../../videos/216-gullsverdet/) | Ungen kjøper et gullsverd med feil kort | Deling | 2,50 |
+| [217](../../videos/217-parkeringsninjaen/) | Parkeringsvakta sitter i busken | Deling | 2,00 |
+| [218](../../videos/218-tannlegen/) | Tannlegen tar en tann og hele lønna | Deling | 1,80 |
+| [219](../../videos/219-passet-er-en-mumie/) | Passet stiger opp av skuffen som en mumie | Deling | 1,00 |
+| [220](../../videos/220-bilen-er-full-av-bacon/) | Tollen stopper en bil full av bacon | Deling, Dagligvarer-siden | 1,00 |
+| [221](../../videos/221-gratis-frakt/) | Quokkaen kjøper en kano for å få gratis frakt | Prismatch | 1,00 |
+| [222](../../videos/222-robotstovsugeren/) | Robotstøvsugeren kjører i bikkjebæsjen | Tilbud-siden | 2,60 |
+| [223](../../videos/223-jeg-trakka-pa-lego/) | Quokkaen tråkker på en legokloss | Tilbud-siden | 1,20 |
+| [224](../../videos/224-magen-styrer/) | Magen har fått armer og tar over handlevogna | Dagligvarer-siden | 1,90 |
+| [225](../../videos/225-noen-bor-i-pcen/) | To øyne ser ut av PC-en | Utvidelsen | 1,80 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
@@ -114,6 +134,8 @@ Sparebørsens julekampanje varer [ut 24. desember 2026](https://spareborsen.no/)
 
 186–205 viser satser og priser fra 25. desember 2026, etter at Sparebørsens julekampanje var over. Kildene står i `script.json`. Sjekk disse samme dag som filmen publiseres: prisen på klokka i 193, minicruiset i 198 (249 kr gjelder januar og februar 2027), airfryeren i 202 og satsene for drivstoff i 199. Rabattene i 203 krever medlemskap, og flere av dem har 12 måneders binding. 190, 191, 200 og 205 viser eksempler og er merket slik i bildet eller teksten.
 
+206–225 viser satser, regler og priser fra 24. og 25. desember 2026. Kildene står i `script.json`. Sjekk disse samme dag som filmen publiseres: prisen i 223 (379 kr) og prisen og antallet i 222. Antallet tilbud i 222 og 224 og antallet butikker i 225 er datert i bildet. Kontroller gebyrene i 219 etter nyttår. 218, 221, 224 og 225 viser prisene som eksempler. I 210, 212 og 213 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
+
 ## Bygg
 
 Følg [oppsettet](../../README.md#oppsett) og kjør fra `marketing/reels`:
@@ -131,7 +153,7 @@ node render.mjs 117-prisboksing --workers 10
 - `turbo.js` har kamera, bevegelsesuskarphet, titler (`slam`), merkelapper (`pill`), partikler (`spray`), smell (`bang`), stemmestyrt teksting og figuren (`hero`). `hero` kan sperre opp øynene (`bulge`), bli sint (`mad`), få boksehansker (`hands: 'glove'`) og strekke armene dit de trengs. `run(t)` gir føtter som løper.
 - `at('one', 2)` er tidspunktet for tredje ord i replikken `one`. Legg slag, lyd og titler på ordet de hører til. Sjekk ordnumrene når manuset endres.
 - Første bilde skal vise problemet og kroken uten lyd. Hold titler mellom y 230 og 700, teksting rundt y 1300 og viktig innhold over y 1500.
-- `props.js` (fra 126) har bakgrunner (`stage`), scenebytter (`cut`), kort, prisrader, stempel, mobil, bærbar PC (`laptop`), kalender (`almanac`), øyne til ting (`eyes`), bøker, lupe, mormor (`granny`) og sluttplakat (`outro`). Fra 186 har den også quokkaen til venstre som jubler på et gitt tidspunkt (`buddy`), bil (`car`), sofa (`couch`), skjelving (`wobble`) og lyd til scenebytter (`cuts`, `swings`). Navn i `scene.js` kan ikke være like funksjoner i de delte filene.
+- `props.js` (fra 126) har bakgrunner (`stage`), scenebytter (`cut`), kort, prisrader, stempel, mobil, bærbar PC (`laptop`), kalender (`almanac`), øyne til ting (`eyes`), bøker, lupe, mormor (`granny`) og sluttplakat (`outro`). Fra 186 har den også quokkaen til venstre som jubler på et gitt tidspunkt (`buddy`), bil (`car`), sofa (`couch`), skjelving (`wobble`) og lyd til scenebytter (`cuts`, `swings`). Fra 206 har den også scenene for sats og regnestykke (`rateShot`, `sumShot`), nettsiden på mobil (`sitePhone`), studentlue (`gradCap`) og barnelue (`kidCap`). Navn i `scene.js` kan ikke være like funksjoner i de delte filene.
 - `sound.py` lager lydeffekter og fire låter. Velg låt med `score: 'turbo-0'` til `turbo-3`. `turbo-3` er detektivlåta.
 
 ## Kredittkort og finans
