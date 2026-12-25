@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "fee": "https://lovdata.no/dokument/SF/forskrift/1989-07-14-562 §§ 1-1 til 1-3, lest 25.12.2026: gebyr for skriftlig purring som er sendt tidligst 14 dager etter forfall, er en tjuedel av inkassosatsen på 750 kr.",
+    "y27": "https://www.virke.no/bransjeomrade/tjenester/finans/inkasso/nokkelsatser-for-salarer-og-gebyrer-i-inkassobransjen/, lest 25.12.2026: purregebyret er 38 kr også fra 1. januar 2027."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Regninga har fått barn!"
+    },
+    {
+      "id": "why",
+      "line": "Glemmer du å betale, kommer gebyrene."
+    },
+    {
+      "id": "fee",
+      "line": "Men et purregebyr kan bare være på {38 kr.|trettiåtte kroner.}"
+    },
+    {
+      "id": "days",
+      "line": "Og det kan først komme to uker etter fristen."
+    },
+    {
+      "id": "more",
+      "line": "Er gebyret høyere? Da kan du klage!"
+    },
+    {
+      "id": "end",
+      "line": "Hysj! Nå sover de. Send til en som glemmer!"
+    }
+  ]
+}

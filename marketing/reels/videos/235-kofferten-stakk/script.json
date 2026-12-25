@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "report": "https://www.avinor.no/praktisk-info/rettigheter-for-flypassasjerer/, lest 25.12.2026: meld fra så snart som mulig, helst før du forlater flyplassen.",
+    "receipts": "https://www.smartepenger.no/reiseokonomi/557-bagasje-pa-fly, lest 25.12.2026: nødvendige klær og toalettsaker kan dekkes innenfor rimelige grenser. Ta vare på kvitteringene. Gjelder vanligvis ikke på hjemreisen.",
+    "damage": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_da.htm, lest 25.12.2026: skriftlig krav innen sju dager ved skade, og innen 21 dager etter at forsinket bagasje kom."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Kofferten min dro til Bali uten meg!"
+    },
+    {
+      "id": "beach",
+      "line": "Se! Den ligger på stranda!"
+    },
+    {
+      "id": "first",
+      "line": "Meld fra før du går fra flyplassen."
+    },
+    {
+      "id": "buy",
+      "line": "Kjøp det du trenger, og ta vare på kvitteringene."
+    },
+    {
+      "id": "damage",
+      "line": "Er kofferten ødelagt? Klag innen sju dager!"
+    },
+    {
+      "id": "end",
+      "line": "Kom hjem! Du har tannbørsten min!"
+    }
+  ]
+}

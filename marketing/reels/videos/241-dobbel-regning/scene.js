@@ -1,0 +1,46 @@
+// 241 · The bill that grew through the floor. The Act's limits are in script.json.
+const hjelm = tilt => onHead(() => { path('M-140 -84 C-140 -286 184 -300 186 -98Z', C.yellow, C.ink, 14); path('M-176 -72 Q20 -150 232 -88 Q240 -60 214 -58 Q20 -112 -160 -44 Q-186 -46 -176 -72Z', '#ffb11c', C.ink, 13); line('M22 -254 V-140', '#e08a00', 24); path('M20 90 C-6 60 -70 64 -100 112 C-60 126 -16 122 20 102 C56 122 100 126 134 104 C108 60 46 58 20 90Z', '#6d3a1a', C.ink, 10); }, tilt);
+const hammer = (x, y, s, rot) => layer(x, y, () => { box(-20, -40, 40, 250, 16, '#a86b30', C.ink, 13); path('M-110 -110 H70 Q120 -100 130 -60 Q90 -60 70 -36 H-110Z', '#8c9bbd', C.ink, 14); }, rot, s);
+// A paper strip hanging from y, h long.
+const lapp = (x, y, w, h, t, rows, rot = 0) => layer(x, y, () => { const b = 10 * sin(t * 7); path(`M${-w / 2} 0 H${w / 2} V${h} q${-w / 8} ${26 + b} ${-w / 4} 0 t${-w / 4} 0 t${-w / 4} 0 t${-w / 4} 0Z`, '#fff', C.ink, 16); rows(); }, rot);
+const pris = (y, text, size, col = C.ink) => flat(text, 0, y, size, col, {width: 380});
+const takskinne = y => { box(400, y - 40, 760, 80, 0, C.red, C.ink, 16); for (let i = 0; i < 9; i++) path(`M${400 + i * 90} ${y + 34} l46 -68 h44 l-46 68Z`, '#fff'); box(400, y - 40, 760, 80, 0, null, C.ink, 16); };
+turbo({score: 'turbo-3', build({at, duration}) {
+  const ti = at('hook', 2), reg = at('hook', 4), tretti = at('hook', 6), law = at('law'), pct = at('law', 6), sum = at('sum'), ti2 = at('sum', 2), tak = at('sum', 4), elleve = at('sum', 5), extra = at('extra'), bes = at('extra', 4), kost = at('extra', 6), write = at('write'), skr = at('write', 3), all = at('write', 4), fin = at('end'), puss = at('end', 6);
+  return {
+    captionY: 1560, captionHide: [[0, law], [fin, duration]],
+    hits: [{t: .02, power: 50, flash: .8}, {t: reg, power: 50, flash: .3}, {t: tretti, power: 90, flash: .7}, ...cuts(law, sum, extra, write), {t: pct, power: 76, flash: .5}, {t: ti2, power: 34}, {t: tak, power: 40}, {t: elleve, power: 64, flash: .6}, {t: bes, power: 40}, {t: kost, power: 50, flash: .3}, {t: skr, power: 30}, {t: all, power: 60, flash: .5}, {t: fin, power: 24, flash: .5}, {t: puss, power: 40}],
+    sfx: [[0, 'press', 1.1], [0, 'horn', .9], [.2, 'slide', 1], [reg, 'slide', 1.2], [tretti, 'boom', 1.3], [tretti, 'shatter', .9], ...swings(law, sum, extra, write), [law + .2, 'riser', .5], [pct, 'press', 1.2], [pct, 'boing', 1], [ti2, 'ding', .9], [elleve, 'kaching', 1.1], [elleve, 'punch', 1], [extra + .2, 'splash', .8], [bes, 'pop', 1], [kost, 'kaching', 1], [write + .15, 'scratch', .5], [skr, 'scratch', .5], [all, 'press', 1.3], [all, 'ding', 1], [fin, 'saw', .7], [puss, 'boing', 1]],
+    camera: t => t < law ? {x: 540 + (t > tretti ? 14 * exp(-5 * (t - tretti)) * sin(t * 70) : 0), zoom: 1.03 + .16 * exp(-6 * t) + .16 * exp(-6 * abs(t - tretti)), rot: .012 * sin(t * 7)} : {},
+    paint(t) {
+      cut(t, [
+        [-1, () => {
+          // Ten thousand at the top, thirty at the bottom, and a hole in the floor.
+          const k = ease(t, reg - .1, tretti), on = t > tretti, v = Math.round(mix(10000, 30000, k) / 100) * 100, h = mix(420, 940, k); stage(t, 'red', {floor: 1450}); if (on) { path('M430 1460 L500 1420 L560 1470 L640 1410 L720 1466 L810 1414 L890 1470 L980 1440 L1040 1520 L960 1590 L860 1560 L740 1610 L620 1560 L520 1600 L440 1540Z', '#0b0f20', C.ink, 16); } lapp(735, 640, 470, h, t, () => { flat('REGNING', 0, 70, 78, C.red); for (let i = 0; i < Math.floor((h - 330) / 62); i++) { line(`M-180 ${150 + i * 62} H${20 + 90 * hash(i)}`, '#c9d2e6', 15); line(`M140 ${150 + i * 62} H185`, C.ink, 15); } box(-215, h - 170, 430, 140, 16, '#ffe1ea', C.ink, 9); pris(h - 98, kr(v), 104 + 14 * k, C.red); }, .02 * sin(t * 6)); if (on) { box(420, 1530, 640, 700, 0, '#6d0a22'); for (let i = 0; i < 10; i++) { const u = t - tretti, a = -PI * (i + .5) / 10, q = 900 * u; if (u < 1) layer(735 + q * cos(a), 1470 + q * sin(a) + 1300 * u * u, () => box(-46, -14, 92, 28, 5, '#a86b30', C.ink, 9), i + t * 8); } } const tl = .07 * sin(t * 18); hero({t, x: 200, y: 1160, s: 1.04, bulge: 1, look: .8, tilt: tl, feet: stand(), left: [-190, -170 + 20 * sin(t * 18), -.8], right: [190, -170 - 20 * sin(t * 18), .7]}); vignette(.35);
+        }],
+        [law, () => {
+          // The price can jump, but not through the roof.
+          const on = t > pct, y = on ? 960 + 12 * exp(-5 * (t - pct)) * sin(t * 50) : 1380 - 300 * abs(sin((t - law) * 5.4)); stage(t, on ? 'green' : 'violet', {floor: 1490}); takskinne(790); pill('TAK', 735, 700, 60, {bg: '#fff'}); if (on) bang(t - pct, 735, 850, 260, C.yellow); layer(735, y, () => { for (const m of [-1, 1]) path(`M${m * 70} 100 q${m * 40} 50 ${m * (20 + 20 * sin(t * 14))} 90`, null, C.ink, 22); box(-210, -110, 420, 230, 40, C.yellow, C.ink, 17); eyes(0, -40, 70, 36, 0, {shut: on ? -1 : 0}); flat(on ? '+15 %' : 'PRIS', 0, 58, 92, C.ink, {width: 370}); }, .03 * sin(t * 12), 1, on ? .86 + .14 * min(1, (t - pct) * 4) : 1); if (on) for (let i = 0; i < 3; i++) star(600 + 135 * i, 1190 + 14 * sin(t * 8 + i), 26, C.yellow, t * 3 + i); buddy(t, pct, {wink: pct + .7}); vignette(.35);
+        }],
+        [sum, () => { const on = t > elleve; stage(t, on ? 'green' : 'blue', {floor: 1490}); row(t, sum + .1, 735, 800, 'Prisoverslag', '10 000 kr', {w: 570, size: 108}); if (t > tak - .2) row(t, tak - .2, 735, 1060, '+ 15 prosent', '1 500 kr', {w: 570, size: 108}); row(t, elleve, 735, 1330, 'Høyst', '11 500 kr', {on: true, w: 580, size: 122}); buddy(t, elleve, {wink: elleve + .5}); vignette(.35); }],
+        [extra, () => {
+          const on = t > bes, dyr = t > kost; stage(t, 'orange', {floor: 1490}); layer(730, 1490, () => { path('M-300 -60 H300 L250 0 H-250Z', '#5d6a8c', C.ink, 15); path('M-320 -210 H320 Q300 -40 180 -40 H-180 Q-300 -40 -320 -210Z', C.yellow, C.ink, 17); oval(0, -210, 320, 46, '#8fdcff', C.ink, 15); for (let i = 0; i < 8; i++) bubble(-220 + i * 62, -236 - 24 * abs(sin(t * 3 + i)), 28 + 14 * hash(i)); for (const m of [-190, 0, 190]) star(m, -120, 30, '#fff', t); }, 0, rise(t, extra + .1)); if (on) card(735, 830, 560, 230, () => { flat('EKSTRA', 0, -52, 80, C.ink); flat(dyr ? 'koster ekstra' : 'gullbadekar', 0, 38, 72, dyr ? C.red : '#4b5670', {width: 500}); }, {s: rise(t, dyr ? kost : bes), rot: -.03}); const tl = sway(t); buddy(t, 1e9, {left: [-150, 60, -.2], right: [220, on ? -60 : -120, .5], wink: kost + .2, front: () => hjelm(tl)}); vignette(.35);
+        }],
+        [write, () => { const on = t > all, k = ease(t, skr - .2, all - .1); stage(t, on ? 'green' : 'teal', {floor: 1490}); card(735, 1010 + 500 * (1 - rise(t, write)), 560, 700, () => { flat('AVTALE', 0, -260, 100, C.blue); for (const [i, n] of ['Jobb: bad', 'Pris: 10 000 kr', 'Ferdig: mai'].entries()) flat(n, -220, -140 + i * 84, 56, C.ink, {align: 'left', width: 440}); line('M-220 230 H220', '#8c9bbd', 9); ctx.save(); const p = new Path2D(); p.rect(-230, 90, 460 * k, 160); ctx.clip(p); path('M-200 210 q40 -110 70 -30 t60 0 t60 -30 t60 40 t110 -30', null, C.blue, 15); ctx.restore(); if (!on) layer(-210 + 420 * k, 170 + 20 * sin(t * 26), () => { path('M0 0 L30 -50 L190 -230 L230 -196 L66 -16Z', C.red, C.ink, 12); path('M0 0 L30 -50 L66 -16Z', '#ffd3a0', C.ink, 9); }); }, {rot: .012 * sin(t * 4)}); stamp(t, all, 'SKRIFTLIG', 735, 1240, 96, {width: 500, col: '#0a7a48', bg: '#eafff2'}); buddy(t, all, {bulge: 0, wink: all + .4}); vignette(.35); }],
+        [fin, () => {
+          const inn = 500 * (1 - rise(t, fin)), a = .07 * sin(t * 8), hh = 40 * abs(sin(t * 5)); stage(t, 'pink', {floor: 1490}); layer(560, 1490 + inn, () => { for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) if (!(j > 2 && i % 3 === 0)) box(-500 + i * 200 - (j % 2) * 90, -80 - j * 76, 190, 70, 8, ['#c9674a', '#d97a5a', '#b85a40'][(i + j) % 3], C.ink, 10); }); hero({t, x: 300, y: 1080 + inn, s: .96, tilt: a, look: .7, wink: pulse(t, puss + .5, .2), left: [-180, 90, -.3], right: [210, -140 - hh, .5]}); hero({t, x: 790, y: 1080 + inn, s: .96, flip: -1, tilt: -a, look: .7, left: [-190, -60, -.4], right: [210, -140 - hh, .5], front: () => { hjelm(-a); hammer(-190, -90, .7, -.3 + .2 * sin(t * 9)); }}); for (let i = 0; i < 6; i++) { const q = i * tau / 6 + t * 2; line(`M${545 + 60 * cos(q)} ${930 - hh + inn + 60 * sin(q)} l${46 * cos(q)} ${46 * sin(q)}`, C.yellow, 14); } vignette(.3);
+        }],
+      ]);
+    },
+    overlay(t) {
+      cut(t, [
+        [-1, () => { slam(t, -.4, 'TRE GANGER SÅ MYE', 540, 350, 98, {fill: C.yellow, rot: -.02}); slam(t, .06, 'som han sa', 540, 464, 90); }],
+        [law, () => { slam(t, law, 'IKKE SÅ FORT!', 540, 370, 128, {fill: C.yellow}); slam(t, pct, 'Høyst 15 % mer', 540, 494, 90); note('Håndverkertjenesteloven § 32'); }],
+        [sum, () => { slam(t, sum, 'HER ER TAKET', 540, 370, 134, {fill: C.yellow}); slam(t, elleve, 'Ikke 30 000!', 540, 498, 90); note('Hvis dere ikke har avtalt en annen grense'); }],
+        [extra, () => { slam(t, extra, 'ØNSKER DU MER?', 540, 370, 116, {fill: C.yellow}); slam(t, kost, 'Da øker prisen', 540, 490, 88); }],
+        [write, () => { slam(t, write, 'SKRIV DET NED', 540, 370, 126, {fill: C.yellow}); slam(t, all, 'Alltid!', 540, 494, 98); }],
+        [fin, () => outro(t, fin, 1e9, 'SKAL DU PUSSE OPP?', 'Send til den andre også', {size: 92, small: 74})],
+      ]);
+    },
+  };
+}});

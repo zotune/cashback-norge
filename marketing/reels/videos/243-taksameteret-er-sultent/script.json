@@ -1,0 +1,33 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "offer": "https://lovdata.no/dokument/SF/forskrift/2012-11-14-1066 § 25d, lest 25.12.2026: oppgir du hvor du skal, må sjåføren uoppfordret gi deg et pristilbud før dere avtaler turen. Du skal betale den laveste av pristilbudet, en eventuell fastpris og parallelltaksten med tillegg.",
+    "choose": "https://www.regjeringen.no/no/aktuelt/unnga-prissjokk-i-julebordsesongen/id3079122/, lest 25.12.2026 (publisert 13.12.2024): du velger selv hvilken bil i køen du vil ha, og i en app ser du prisen først."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Taksameteret spiser pengene mine!"
+    },
+    {
+      "id": "offer",
+      "line": "Si hvor du skal. Da må du få en pris først!"
+    },
+    {
+      "id": "low",
+      "line": "Viser taksameteret mindre? Da betaler du det."
+    },
+    {
+      "id": "pick",
+      "line": "Og du velger selv hvilken bil du vil ha."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som skal på fest!"
+    }
+  ]
+}

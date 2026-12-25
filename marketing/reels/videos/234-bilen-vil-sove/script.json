@@ -1,0 +1,44 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "battery": "https://www.naf.no/bilhold/bilpleie/rad-til-batterivedlikehold, lest 25.12.2026: svakt batteri er en vanlig årsak til bilstans, særlig når det blir kaldt. Er batteriet fem til sju år, bør det kontrolleres før vinteren.",
+    "cashback": "https://spareborsen.no/partnere/bildeler-no, lest 25.12.2026: 6,4 %. Sats bekreftet 25. desember 2026.",
+    "naf": "data/cashback-index.json 25.12.2026: NAF-medlemmer får 15 % på bildeler hos Bildeler.no, ikke på nedsatte varer.",
+    "price": "https://www.bildeler.no/bilbatteri/g/1167, lest 25.12.2026: bilbatterier fra under 1 000 kr til nesten 4 000 kr.",
+    "sum": "6,4 % av 2 000 kr = 128 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Bilen min vil ikke stå opp!"
+    },
+    {
+      "id": "cold",
+      "line": "Gamle batterier hater kulde."
+    },
+    {
+      "id": "age",
+      "line": "Er det over fem år? Få det sjekket!"
+    },
+    {
+      "id": "cash",
+      "line": "Hos {Bildeler.no|bildeler punktum no} kan du få {6,4 %|seks komma fire prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Batteri til {2 000 kr?|to tusen kroner?} Da er det {128 kr.|hundre og tjueåtte kroner.}"
+    },
+    {
+      "id": "naf",
+      "line": "Medlem i NAF? Da kan du få {15 %|femten prosent} rabatt i stedet."
+    },
+    {
+      "id": "end",
+      "line": "Fem minutter til, sier bilen. Lenken ligger i bio."
+    }
+  ]
+}

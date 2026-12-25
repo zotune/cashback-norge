@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "refund": "https://www.vy.no/kundeservice/prisavslag-og-erstatning, lest 25.12.2026: 50 % av billettprisen ved forsinkelse på over 30 minutter med Vy-tog, og over én time på Oslo–Bergen og Flåm–Myrdal. Ikke hvis du ble varslet før kjøpet. Skriftlig krav innen tre måneder."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hysj! Toget sover fortsatt!"
+    },
+    {
+      "id": "late",
+      "line": "Er Vy-toget over en halvtime for sent?"
+    },
+    {
+      "id": "half",
+      "line": "Da kan du få tilbake halve billetten!"
+    },
+    {
+      "id": "berg",
+      "line": "Mellom Oslo og Bergen må det være over en time."
+    },
+    {
+      "id": "time",
+      "line": "Søk innen tre måneder."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som venter på toget!"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+// 245 · Day forty-seven. The student offers and the count are in script.json.
+const nudel = '#ffd76a';
+// Noodles for hair. lang: how far they hang.
+const manke = (t, tilt, lang = 1, turn = 0) => onHead(() => { for (let i = 0; i < 13; i++) { const a = -PI + .1 + i * (PI - .2) / 12, x0 = 20 + 168 * cos(a), y0 = -60 + 150 * sin(a), side = cos(a), L = lang * (150 + 60 * hash(i) + 120 * abs(side)); let d = `M${20 + 40 * cos(a)} ${-150 + 30 * sin(a)} Q${x0} ${y0 - 60} ${x0 + side * 34} ${y0}`; for (let j = 1; j < 7; j++) d += ` q${(j % 2 ? 26 : -26) + 5 * sin(t * 6 + i + j)} ${L / 14} ${side * 5} ${L / 7}`; line(d, C.ink, 34); line(d, i % 2 ? nudel : '#ffe59a', 20); } for (const [a, b, c] of [[-50, -190, C.red], [90, -196, C.green], [24, -224, '#ff9ccd']]) { oval(a, b, 26, 20, c, C.ink, 8); } }, tilt, turn);
+const pinner = (x, y, rot, s = 1) => layer(x, y, () => { for (const m of [-1, 1]) layer(0, 0, () => { box(-11, -330, 22, 340, 9, '#e0914a', C.ink, 9); box(-11, -330, 22, 60, 9, C.red, C.ink, 7); }, m * .09); }, rot, s);
+const kopp = (x, y, s, rot, t, damp = 1) => layer(x, y, () => { if (damp) for (const m of [-50, 0, 50]) path(`M${m} -230 q-24 -30 0 -56 t0 -56`, null, '#ffffffb0', 12); path('M-120 -190 H120 L88 0 H-88Z', '#fff', C.ink, 14); path('M-114 -146 H114 L98 -56 H-98Z', C.red); flat('NUDLER', 0, -100, 46, '#fff', {width: 176}); box(-132, -212, 264, 38, 14, '#ffe59a', C.ink, 12); }, rot, s);
+const hybel = (t, tone = 'orange') => { stage(t, tone, {floor: 1490}); };
+const pizzabit = (x, y, s, rot, t) => layer(x, y, () => { path('M-190 -150 Q0 -210 190 -150 L0 230Z', '#ffd24a', C.ink, 16); path('M-206 -140 Q0 -210 206 -140 Q214 -190 180 -204 Q0 -260 -180 -204 Q-214 -190 -206 -140Z', '#e0914a', C.ink, 15); for (const [a, b] of [[-80, -90], [60, -100], [-10, 0], [16, 110]]) oval(a, b, 32, 32, C.red, C.ink, 9); for (const m of [-60, 40]) path(`M${m} ${-20 + 60 * (m > 0)} v${70 + 24 * sin(t * 5 + m)} q12 18 24 0 v-70`, '#ffe59a', C.ink, 8); }, rot, s);
+const kjele = (x, y, s, t) => layer(x, y, () => { for (const m of [-90, 0, 90]) path(`M${m} -250 q-30 -40 0 -74 t0 -74`, null, '#ffffffb0', 14); for (const m of [-1, 1]) path(`M${m * 200} -160 q${m * 80} 0 ${m * 60} 50 q${m * -10} 30 ${m * -60} 26`, null, C.ink, 26); box(-210, -210, 420, 210, [10, 10, 50, 50], C.red, C.ink, 17); oval(0, -210, 210, 40, '#a8602c', C.ink, 15); for (const [a, b] of [[-100, -214], [10, -226], [100, -208]]) oval(a, b, 44, 24, '#7a3a14', C.ink, 9); flat('MIDDAG', 0, -96, 72, '#fff'); }, 0, s);
+const krollerpa = tilt => onHead(() => { for (const [x, y, c] of [[-92, -168, '#ff6fa8'], [8, -200, '#ffd83b'], [108, -168, '#ff6fa8']]) { box(x - 60, y - 40, 120, 80, 34, c, C.ink, 11); for (const m of [-26, 0, 26]) line(`M${x + m} ${y - 34} V${y + 34}`, '#ffffff90', 8); } }, tilt);
+turbo({score: 'turbo-2', build({at, duration}) {
+  const har = at('hook', 1), nud = at('hook', 6), day = at('day'), num = at('day', 3), deal = at('deal'), p20 = at('deal', 4), piz = at('deal', 6), ph = at('phone'), p30 = at('phone', 1), tool = at('tool'), cnt = at('tool', 4), fin = at('end'), mid = at('end', 5), bio = at('end', 9);
+  return {
+    captionY: 1560, captionHide: [[0, day], [fin, duration]],
+    hits: [{t: .02, power: 46, flash: .8}, {t: har, power: 30}, {t: nud, power: 56, flash: .4}, ...cuts(day, deal, ph, tool), {t: num, power: 56, flash: .4}, {t: p20, power: 60, flash: .6}, {t: p30, power: 60, flash: .6}, {t: cnt, power: 50, flash: .5}, {t: fin, power: 24, flash: .5}, {t: mid, power: 40}],
+    sfx: [[0, 'boing', 1.2], [0, 'horn', .9], [.35, 'slurp', 1.1], [har, 'slurp', .9], [nud, 'slurp', 1.3], [nud, 'boing', .9], ...swings(day, deal, ph, tool), [day + .15, 'pop', 1], [day + .3, 'pop', 1], [num, 'punch', 1], [num, 'ding', .9], [p20, 'ding', 1.2], [p20, 'punch', 1], [piz, 'boing', .8], [p30, 'ding', 1.2], [p30, 'punch', 1], [cnt, 'kaching', 1], [cnt + .12, 'pop', 1], [fin, 'bell', 1], [mid, 'slurp', 1.1], [bio, 'ding', .9]],
+    camera: t => t < day ? {zoom: 1.03 + .16 * exp(-6 * t) + .14 * exp(-6 * abs(t - nud)), rot: .012 * sin(t * 7)} : {},
+    paint(t) {
+      cut(t, [
+        [-1, () => {
+          // The flatmate has noticed.
+          const tl = .06 * sin(t * 10), a = .07 * sin(t * 12), d = 14 * sin(t * 14); hybel(t); hero({t, x: 860, y: 1200, s: .9, flip: -1, tilt: a, mad: 0, blink: .5 + .5 * sin(t * 9) > .8 ? 1 : 0, look: .9, feet: stand(), left: [-150, 90, -.2], right: [190, -60 + d, .3], front: () => { gradCap(a); }}); let s2 = `M700 ${1130}`; for (let i = 1; i < 9; i++) s2 += ` q${-14 - 2 * i} ${i % 2 ? 26 : -26} -34 ${-8 + 4 * sin(t * 12 + i)}`; line(s2, C.ink, 32); line(s2, nudel, 18); hero({t, x: 330, y: 1180, s: 1.22, bulge: 1, look: .7 * sin(t * 5), tilt: tl, feet: stand(-30), left: [-190, -120 + 24 * sin(t * 17), -.8], right: [170, -90 - 24 * sin(t * 17), .6], front: () => manke(t, tl, 1 + .1 * sin(t * 5))}); pinner(668, 1150 + d, -.95, .62); vignette(.35);
+        }],
+        [day, () => {
+          const on = t > num, n = on ? 47 : Math.floor(mix(1, 46, ease(t, day, num))), tl = sway(t); hybel(t, 'violet'); almanac(480, 750, .58 * rise(t, day), -.04 + .03 * sin(t * 5), 'DAG', String(n), on ? 1 : 0); for (let i = 0; i < 9; i++) { const k = rise(t, day + .1 + i * .07), c = i % 3, r = (i / 3) | 0; if (k > .02) kopp(640 + c * 164 + (r % 2) * 16, 1490 - r * 194, .75 * k, .03 * sin(t * 6 + i), t, r === 2 ? 1 : 0); } buddy(t, 1e9, {left: [-160, 80, -.2], right: [170, 20, .3], bulge: on && t < num + .5 ? 1 : 0, front: () => manke(t, tl, .9)}); vignette(.35);
+        }],
+        [deal, () => { const on = t > p20, tl = sway(t); hybel(t, on ? 'green' : 'red'); pizzabit(735, 1190 + 500 * (1 - rise(t, deal)), 1.12, .06 * sin(t * 7), t); if (on) badge(850, 800, 190 * rise(t, p20), .06 * sin(t * 5), C.yellow, () => { flat('20 %', 0, -14, 122, C.ink, {width: 310}); flat('rabatt', 0, 72, 56); }); buddy(t, p20, {wink: p20 + .7, front: () => { manke(t, tl, .7); }}); vignette(.35); }],
+        [ph, () => { const on = t > p30, tl = sway(t); hybel(t, on ? 'green' : 'blue'); phone(735, 1060 + 600 * (1 - rise(t, ph)), .98, on ? .03 * sin(t * 8) : .05 * sin(t * 40), () => { box(-254, -406, 508, 828, 0, on ? '#c9f7dc' : '#eef2fb'); flat('Mobilregning', 0, -276, 62, '#4b5670'); eyes(0, 180, 80, 46, 0, {shut: on ? 1 : -1}); path(on ? 'M-60 270 Q0 330 60 270' : 'M-50 296 Q0 262 50 296', null, C.ink, 14); if (on) badge(0, -40, 170 * rise(t, p30), 0, C.yellow, () => { flat('30 %', 0, -14, 112, C.ink, {width: 280}); flat('rabatt', 0, 66, 52); }); else flat('kr kr kr', 0, -40, 96, C.red, {width: 420}); }); buddy(t, p30, {wink: p30 + .6, front: () => manke(t, tl, .5)}); vignette(.35); }],
+        [tool, () => { const on = t > cnt, tl = sway(t); hybel(t, on ? 'green' : 'violet'); sitePhone(t, 735, 1020 + 600 * (1 - rise(t, tool)), .98, ['Forside', 'Student'], 1, () => { for (const [i, [n, c]] of [['Mat', C.red], ['Klær', C.blue], ['Trening', C.orange], ['Kultur', '#ff9ccd']].entries()) { const y = -214 + i * 154; layer(0, y + 68, () => { box(-226, -66, 452, 132, 24, '#fff', C.ink, 8); oval(-160, 0, 42, 42, c, C.ink, 9); flat(n, -96, 2, 58, C.ink, {align: 'left', width: 200}); flat('%', 170, 2, 74, C.red); }, 0, .92 + .08 * (on ? rise(t, cnt + i * .07) : 1)); } }); if (on) badge(480, 790, 108 * rise(t, cnt), .1, C.yellow, () => { flat('400+', 0, 2, 78, C.ink, {width: 190}); }); buddy(t, cnt, {wink: cnt + .5, front: () => { manke(t, tl, .3); gradCap(tl); }}); vignette(.35); }],
+        [fin, () => {
+          // Mum has a pot on. Mum always has a pot on.
+          const inn = 500 * (1 - rise(t, fin)), on = t > mid, tl = .06 * sin(t * 8), b = .05 * sin(t * 6); hybel(t, 'pink'); layer(0, inn, () => { hero({t, x: 790, y: 1090, s: .92, flip: -1, tilt: b, look: .7, left: [-150, 90, -.2], right: [190, -100 + 20 * sin(t * 10), .5], front: () => krollerpa(b)}); kjele(760, 1500, 1.06, t); hero({t, x: 250, y: 1180, s: .96, tilt: tl, bulge: on && t < mid + .7 ? 1 : 0, look: .8, wink: pulse(t, bio + .4, .2), feet: stand(), left: [-190, -130 + 20 * sin(t * 13), -.7], right: [180, -40, .4], front: () => { manke(t, tl, .8); if (on) layer(200, -60, () => { box(-14, -170, 28, 190, 10, '#c9d2e6', C.ink, 10); for (const m of [-24, 0, 24]) box(m - 8, -240, 16, 80, 6, '#c9d2e6', C.ink, 7); }, .2 * sin(t * 12)); }}); for (let i = 0; i < 4; i++) heart(480 + 60 * i, 960 - 160 * ((t * .8 + i * .25) % 1), .2); }); vignette(.3);
+        }],
+      ]);
+    },
+    overlay(t) {
+      cut(t, [
+        [-1, () => { slam(t, -.4, 'NUDELHÅR!', 540, 350, 164, {fill: C.yellow, rot: -.03}); slam(t, .06, 'Hjelp! Han spiser det!', 540, 484, 78); }],
+        [day, () => { slam(t, day, 'NUDLER IGJEN', 540, 370, 134, {fill: C.yellow}); slam(t, num, 'Dag 47 på rad', 540, 498, 88); }],
+        [deal, () => { slam(t, deal, 'ER DU STUDENT?', 540, 370, 120, {fill: C.yellow}); slam(t, piz, 'Ta en pizza!', 540, 494, 92); note('Pizzabakeren, med gyldig studentbevis'); }],
+        [ph, () => { slam(t, ph, 'MOBIL OGSÅ', 540, 370, 146, {fill: C.yellow}); slam(t, p30, 'hos Talkmore', 540, 498, 90); note('Via Studentkortet. Rabatter sett 25.12.2026'); }],
+        [tool, () => { slam(t, tool, 'ALT PÅ ETT STED', 540, 370, 116, {fill: C.yellow}); slam(t, cnt, 'Trykk på Student', 540, 490, 84); note('488 oppføringer den 25.12.2026'); }],
+        [fin, () => outro(t, fin, bio, 'MAMMA?', 'Hva er det til middag?', {size: 156, small: 78})],
+      ]);
+    },
+  };
+}});

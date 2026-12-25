@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "dcc": "https://www.dnb.no/kort/valutapaslag, lest 25.12.2026: velg alltid lokal valuta eller «No conversion» på terminaler og i minibanker. Velger du norske kroner, bestemmer brukerstedet kursen, og den er ofte dårligere. Nordea skriver det samme: https://www.nordea.no/privat/vare-produkter/kredittkort/velg-riktig-valuta-i-utlandet.html."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp! Ikke velg norske kroner!"
+    },
+    {
+      "id": "trick",
+      "line": "Minibanken i Syden er en luring!"
+    },
+    {
+      "id": "why",
+      "line": "Velger du kroner, bestemmer den kursen selv."
+    },
+    {
+      "id": "right",
+      "line": "Velg alltid pengene i landet du er i."
+    },
+    {
+      "id": "card",
+      "line": "Det samme gjelder når du betaler med kort."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som skal til Syden!"
+    }
+  ]
+}

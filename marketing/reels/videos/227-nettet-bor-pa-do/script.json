@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "router": "https://www.tek.no/nyheter/guide/i/b5vzol/dette-boer-du-gjoere-for-aa-faa-bedre-wi-fi-hjemme og https://www.tek.no/nyheter/nyhet/i/16vPJQ/ruter-skam-det-verste-stedet-du-kan-putte-den, lest 25.12.2026: sett ruteren omtrent midt i boligen, høyt og fritt. Metall, tv og betongvegger svekker signalet."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Nettet virker bare på do!"
+    },
+    {
+      "id": "fam",
+      "line": "Nå bor hele familien her!"
+    },
+    {
+      "id": "why",
+      "line": "Ruteren hater vegger, skap og tv-er."
+    },
+    {
+      "id": "fix",
+      "line": "Sett den høyt og fritt, midt i huset."
+    },
+    {
+      "id": "wait",
+      "line": "Flytt den før du kjøper dyrere nett!"
+    },
+    {
+      "id": "end",
+      "line": "Er det noen som har mer dopapir?"
+    }
+  ]
+}

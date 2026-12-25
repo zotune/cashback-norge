@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/batteriexperten, lest 25.12.2026: 8 % på kjøpet. Sats bekreftet 25. desember 2026.",
+    "recycle": "https://sortere.no/avfallstype/batterier, lest 25.12.2026: batterier leveres gratis til alle butikker som selger samme type batteri.",
+    "sum": "8 % av 400 kr = 32 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Fjernkontrollen er død!"
+    },
+    {
+      "id": "turn",
+      "line": "Vri på batteriene! Alle gjør det!"
+    },
+    {
+      "id": "cash",
+      "line": "Hos Batteriexperten kan du få {8 %|åtte prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Batterier til {400 kr?|fire hundre kroner?} Da er det {32 kr.|trettito kroner.}"
+    },
+    {
+      "id": "old",
+      "line": "De gamle kan du levere gratis i butikken."
+    },
+    {
+      "id": "end",
+      "line": "Den lever! Men hvem tok den nå? Lenken ligger i bio."
+    }
+  ]
+}

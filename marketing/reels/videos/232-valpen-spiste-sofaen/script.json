@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/hund-i-norge, lest 25.12.2026: 5,6 %. Sats bekreftet 25. desember 2026.",
+    "chew": "https://www.royalcanin.com/no/dogs/puppy/essential-items-for-your-new-puppy, funnet 25.12.2026: leker kan hindre at valpen tygger på møblene. Apotea, som viser til Agria, råder til å bytte til noe den får tygge på: https://www.apotea.se/valpskolan-del-1.",
+    "sum": "5,6 % av 500 kr = 28 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Valpen spiste sofaen!"
+    },
+    {
+      "id": "look",
+      "line": "Se på magen! Den er en toseter!"
+    },
+    {
+      "id": "tip",
+      "line": "Gi valpen noe den får lov til å tygge på."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Hund i Norge kan du få {5,6 %|fem komma seks prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Leker til {500 kr?|fem hundre kroner?} Da er det {28 kr.|tjueåtte kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Nei! Ikke tv-en også! Lenken ligger i bio."
+    }
+  ]
+}

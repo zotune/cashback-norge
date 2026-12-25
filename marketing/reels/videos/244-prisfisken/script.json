@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://cashbacknorge.no/tilbud/?q=garmin, lest 25.12.2026: Garmin Fenix 8 47 mm kostet 5 490 kr hos NetOnNet, ned fra 7 251 kr. Gratis frakt. Merket som laveste pris de siste to årene, alle varianter."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hysj! Jeg fisker etter laveste pris!"
+    },
+    {
+      "id": "boot",
+      "line": "Nei! Bare en gammel støvel!"
+    },
+    {
+      "id": "bite",
+      "line": "Vent! Der er den! En Garmin til {5 490!|fem tusen fire hundre og nitti!}"
+    },
+    {
+      "id": "low",
+      "line": "Det er den laveste prisen på to år."
+    },
+    {
+      "id": "tool",
+      "line": "Slikt ser du under Tilbud på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "Den var så stor! Jeg lover! Lenken ligger i bio."
+    }
+  ]
+}

@@ -115,6 +115,26 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [223](../../videos/223-jeg-trakka-pa-lego/) | Quokkaen tråkker på en legokloss | Tilbud-siden | 1,20 |
 | [224](../../videos/224-magen-styrer/) | Magen har fått armer og tar over handlevogna | Dagligvarer-siden | 1,90 |
 | [225](../../videos/225-noen-bor-i-pcen/) | To øyne ser ut av PC-en | Utvidelsen | 1,80 |
+| [226](../../videos/226-sauen-vil-ha-ulla/) | En naken sau vil ha tilbake ulla si | Devold via Sparebørsen (annonse) | 1,20 |
+| [227](../../videos/227-nettet-bor-pa-do/) | Hele familien bor på do, for der virker nettet | Deling | 1,00 |
+| [228](../../videos/228-for-stor-tv/) | Tv-en er større enn huset | Tilbud-siden | 1,00 |
+| [229](../../videos/229-feil-bjorn/) | Quokkaen vippser en bjørn i stedet for Bjørn | Deling | 1,20 |
+| [230](../../videos/230-gammel-underbukse/) | Underbuksa er blitt pensjonist | Björn Borg via Sparebørsen og Studentkortet (annonse) | 1,90 |
+| [231](../../videos/231-minibanken-lurer/) | Minibanken i Syden er en svindler med flosshatt | Deling | 1,20 |
+| [232](../../videos/232-valpen-spiste-sofaen/) | Valpen har spist sofaen og er formet som en | Hund i Norge via Sparebørsen (annonse) | 1,20 |
+| [233](../../videos/233-siste-pizzaen/) | Mormor slåss om den siste pizzaen | Dagligvarer-siden | 1,00 |
+| [234](../../videos/234-bilen-vil-sove/) | Bilen ligger under dyna og vil ikke stå opp | Bildeler.no via Sparebørsen og NAF (annonse) | 1,00 |
+| [235](../../videos/235-kofferten-stakk/) | Kofferten er på ferie på Bali uten eieren | Deling | 0,80 |
+| [236](../../videos/236-pakka-har-sett-verden/) | Pakka har reist mer enn eieren | AliExpress via Sparebørsen (annonse) | 1,00 |
+| [237](../../videos/237-regninga-har-fatt-barn/) | Regninga har fått en flokk med gebyrunger | Deling | 1,85 |
+| [238](../../videos/238-fjernkontrollen-er-dod/) | Begravelse for en fjernkontroll | Batteriexperten via Sparebørsen (annonse) | 1,00 |
+| [239](../../videos/239-toget-sover/) | Toget sover på stasjonen | Deling | 1,30 |
+| [240](../../videos/240-gjestene-drikker-av-stovler/) | Onkel drikker av en støvel | Christiania Glasmagasin via Sparebørsen (annonse) | 1,00 |
+| [241](../../videos/241-dobbel-regning/) | Håndverkeren sa ti tusen, regninga sier tretti | Deling | 1,90 |
+| [242](../../videos/242-havutsikt/) | Havet er bak blokka og måka | Interhome via Sparebørsen (annonse) | 1,00 |
+| [243](../../videos/243-taksameteret-er-sultent/) | Taksameteret spiser sedler | Deling | 0,90 |
+| [244](../../videos/244-prisfisken/) | Quokkaen isfisker etter laveste pris | Tilbud-siden | 0,80 |
+| [245](../../videos/245-nudelhar/) | Studenten har fått nudler til hår | Student-filteret | 1,00 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
@@ -135,6 +155,8 @@ Sparebørsens julekampanje varer [ut 24. desember 2026](https://spareborsen.no/)
 186–205 viser satser og priser fra 25. desember 2026, etter at Sparebørsens julekampanje var over. Kildene står i `script.json`. Sjekk disse samme dag som filmen publiseres: prisen på klokka i 193, minicruiset i 198 (249 kr gjelder januar og februar 2027), airfryeren i 202 og satsene for drivstoff i 199. Rabattene i 203 krever medlemskap, og flere av dem har 12 måneders binding. 190, 191, 200 og 205 viser eksempler og er merket slik i bildet eller teksten.
 
 206–225 viser satser, regler og priser fra 24. og 25. desember 2026. Kildene står i `script.json`. Sjekk disse samme dag som filmen publiseres: prisen i 223 (379 kr) og prisen og antallet i 222. Antallet tilbud i 222 og 224 og antallet butikker i 225 er datert i bildet. Kontroller gebyrene i 219 etter nyttår. 218, 221, 224 og 225 viser prisene som eksempler. I 210, 212 og 213 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
+
+226–245 viser satser, regler og priser fra 25. desember 2026. Kildene står i `script.json`. Tilbudet i 233 gjelder bare ut 26. desember hos REMA 1000 og 27. desember hos KIWI. Prisen er datert i bildet og teksten, men filmen virker best mens pizza er på tilbud. Sjekk prisene i 228 og 244 samme dag som filmene publiseres. Antallet i 245 er datert i bildet. Prisene i 241 og 243 er eksempler, og reiseruten i 236 er en spøk. I 232 og 242 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
 
 ## Bygg
 

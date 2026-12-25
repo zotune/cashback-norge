@@ -1,0 +1,46 @@
+// 242 · Sea view, in the legal sense. The rate is Sparebørsen's ordinary one (script.json).
+function maake(x, y, s, t, {fly = 0, look = .6, pomfri = 0} = {}) { layer(x, y, () => { if (fly) for (const m of [-1, 1]) path(`M${m * 60} -90 Q${m * 190} ${-210 - 120 * sin(t * 12)} ${m * 340} ${-90 - 140 * sin(t * 12)} Q${m * 180} -60 ${m * 60} -40Z`, '#c9d2e6', C.ink, 14); else { for (const m of [-34, 34]) { line(`M${m} -20 V40`, C.orange, 15); path(`M${m - 34} 50 L${m} 30 L${m + 34} 50Z`, C.orange, C.ink, 8); } } path('M-130 -40 Q-220 -60 -240 -90 Q-160 -130 -100 -110Z', '#5d6a8c', C.ink, 12); oval(0, -80, 140, 96, '#fff', C.ink, 15); if (!fly) path('M-110 -110 Q0 -150 60 -70 Q-20 -10 -120 -50Z', '#c9d2e6', C.ink, 12); layer(90, -190, () => { oval(0, 0, 88, 80, '#fff', C.ink, 15); eyes(10, -16, 32, 24, look, {mad: 1}); path('M60 -6 L184 16 Q180 44 150 40 L60 34Z', C.orange, C.ink, 12); line('M66 16 L150 26', C.ink, 7); oval(140, 34, 12, 9, C.red); if (pomfri) for (const a of [-.2, .1, .4]) layer(150, 24, () => box(0, -8, 90, 16, 4, C.yellow, C.ink, 7), a); }, .06 * sin(t * 6)); }, 0, s); }
+const kikkert = (x, y, s, rot) => layer(x, y, () => { for (const m of [-1, 1]) { path(`M${m * 62 - 44} -80 H${m * 62 + 44} L${m * 62 + 58} 90 H${m * 62 - 58}Z`, '#2b3350', C.ink, 14); oval(m * 62, 92, 58, 24, '#8fdcff', C.ink, 12); box(m * 62 - 50, -100, 100, 36, 12, '#10172e', C.ink, 10); } box(-24, -30, 48, 60, 12, '#39435f', C.ink, 11); }, rot, s);
+// A tower block that fills everything it is given.
+const blokk = (x, y, w, h, t, col = '#8c9bbd') => { box(x, y, w, h, 0, col, C.ink, 17); const n = Math.floor(w / 130), pad = (w - n * 130) / 2; for (let j = 0; j < h / 150 - .5; j++) for (let i = 0; i < n; i++) { box(x + pad + 24 + i * 130, y + 40 + j * 150, 82, 92, 6, hash(i * 7 + j + 3) > .5 ? '#ffe9a8' : '#4b5670', C.ink, 9); } };
+const hytte = (x, y, s, t, {glad = 1, lys = 1} = {}) => layer(x, y, () => { box(-230, -290, 460, 290, 8, '#c50f2f', C.ink, 17); for (const m of [-150, -70, 70, 150]) line(`M${m} -280 V-10`, '#8a0a20', 7); path('M-290 -270 L0 -480 L290 -270Z', '#39435f', C.ink, 17); box(130, -470, 60, 110, 6, '#8c9bbd', C.ink, 12); for (let i = 0; i < 3; i++) { const q = (t * .6 + i / 3) % 1; oval(160 + 50 * q, -490 - 120 * q, 20 + 26 * q, 17 + 20 * q, `rgba(255,255,255,${.8 * (1 - q)})`); } for (const m of [-120, 120]) box(m - 52, -216, 104, 92, 8, lys ? C.yellow : '#4b5670', C.ink, 12); box(-44, -170, 88, 170, 8, '#fff', C.ink, 13); if (glad) { for (const m of [-1, 1]) oval(m * 120, -168, 15, 17, C.ink); path('M-22 -86 Q0 -62 22 -86', null, C.ink, 9); } }, 0, s);
+const sjo = (t, y, n = 5) => { box(-200, y, 1480, 1400, 0, '#0a6cb2'); for (let j = 0; j < n; j++) { let d = `M-100 ${y + 40 + j * 80}`; for (let i = 0; i < 12; i++) d += ` q55 ${-34 + 9 * sin(t * 4 + i + j)} 110 0`; path(d, null, '#ffffffa0', 10); } };
+turbo({score: 'turbo-1', build({at, duration}) {
+  const hav = at('hook', 2), ser = at('hook', 3), there = at('there'), der = at('there', 1), blk = at('there', 3), mk = at('there', 5), tip = at('tip'), kart = at('tip', 2), gj = at('tip', 6), cash = at('cash'), pct = at('cash', 5), sum = at('sum'), got = at('sum', 5), fin = at('end'), mm = at('end', 2), bio = at('end', 6);
+  return {
+    captionY: 1560, captionHide: [[0, there], [fin, duration]],
+    hits: [{t: .02, power: 44, flash: .7}, {t: hav, power: 40}, {t: ser, power: 34}, ...cuts(there, tip, cash, sum), {t: der, power: 34}, {t: blk, power: 44}, {t: mk, power: 80, flash: .6}, {t: kart, power: 34}, {t: gj, power: 40, flash: .3}, {t: pct, power: 60, flash: .6}, {t: got, power: 56, flash: .5}, {t: fin, power: 24, flash: .5}, {t: mm, power: 44}],
+    sfx: [[0, 'horn', .9], [0, 'chirp', .8], [hav, 'boing', 1], [ser, 'slide', .9], ...swings(tip, cash, sum), [there, 'slide', 1], [der, 'ding', .9], [blk, 'press', 1], [mk, 'chirp', 1.3], [mk, 'punch', 1.1], [mk + .15, 'chirp', 1.1], [kart, 'pop', 1], [gj, 'pop', 1.1], [gj + .15, 'ding', .8], [pct, 'kaching', 1.2], [pct + .08, 'coins', .9], [got, 'kaching', 1.1], [got, 'punch', .8], [fin, 'splash', .8], [mm, 'chirp', 1.2], [mm + .1, 'boing', .9], [bio, 'ding', .9]],
+    camera: t => t < there ? {zoom: 1.03 + .16 * exp(-6 * t) + .1 * exp(-6 * abs(t - hav)), rot: .01 * sin(t * 6)} : {},
+    paint(t) {
+      cut(t, [
+        [-1, () => {
+          // The blue sliver on the right is what they charge for.
+          box(-200, -200, 1480, 2320, 0, down(0, 1300, '#2ba4f5', '#d9f3ff')); sjo(t, 1010, 3); blokk(-30, 600, 520, 1100, t, '#b7c3da'); blokk(430, 640, 440, 1100, t); pill('HAVET', 958, 916, 40, {bg: '#fff'}); path('M958 954 v44 m-20 -22 l20 24 l20 -24', null, C.red, 13); const tl = .06 * sin(t * 9); box(-200, 1400, 1480, 60, 0, '#fff', C.ink, 14); hero({t, x: 420, y: 1230, s: 1.08, tilt: tl - .08, look: .8, bulge: t < .5 ? 1 : 0, left: [-20, -100 + 8 * sin(t * 8), .5], right: [190, -120 + 8 * sin(t * 8), -.3], front: () => kikkert(92, -118 + 8 * sin(t * 8), .9, -1.35)}); maake(748, 1392, .72, t, {look: -.8}); for (let i = 0; i < 9; i++) box(-60 + i * 150, 1400, 30, 380, 0, '#fff', C.ink, 12); box(-200, 1386, 1480, 50, 14, '#fff', C.ink, 14); box(-200, 1690, 1480, 600, 0, '#8c9bbd', C.ink, 14); vignette(.3);
+        }],
+        [there, () => {
+          // Through the glasses.
+          const k = t > mk ? rise(t, mk) : 0, z = mix(1, 1.18, ease(t, there, mk)); box(-200, -200, 1480, 2320, 0, '#0b0f20'); for (const x of [330, 750]) oval(x, 1050, 350, 350, '#39435f'); ctx.save(); const p = new Path2D(); p.arc(330, 1050, 330, 0, tau); p.arc(750, 1050, 330, 0, tau); ctx.clip(p); layer(540, 1050, () => { box(-700, -500, 1400, 1100, 0, down(-400, 200, '#2ba4f5', '#d9f3ff')); box(-700, 40, 1400, 60, 0, '#0a6cb2', C.ink, 8); line(`M-60 66 q20 -14 40 0 t40 0 t40 0`, '#fff', 7); blokk(-560, -260, 420, 1000, t, '#b7c3da'); blokk(130, -300, 420, 1000, t); if (t > der && t < mk) { path(`M0 -150 V-20 m-34 -36 l34 40 l34 -40`, null, C.red, 26); } maake(mix(1500, 40, k), 330 + 20 * sin(t * 8), 2.4, t, {look: -.4 + .3 * sin(t * 7)}); }, .01 * sin(t * 5), z); ctx.restore();  vignette(.2);
+        }],
+        [tip, () => { const on = t > gj; stage(t, on ? 'green' : 'violet', {floor: 1490}); phone(735, 1040 + 600 * (1 - rise(t, tip)), 1, .02 * sin(t * 4), () => { box(-254, -406, 508, 400, 0, '#bfe8b8'); path('M40 -406 Q-10 -250 90 -180 Q150 -90 120 0 H254 V-406Z', '#43b0ff', C.ink, 9); line('M-254 -120 Q-60 -160 20 0', '#fff', 26); for (const [a, b] of [[-190, -250], [-110, -300], [-40, -220]]) box(a - 30, b - 30, 60, 60, 6, '#b7c3da', C.ink, 7); if (t > kart) layer(-150, -110, () => { path('M0 0 C-60 -70 -44 -120 0 -120 C44 -120 60 -70 0 0Z', C.red, C.ink, 10); oval(0, -80, 17, 17, '#fff', C.ink, 6); }, 0, rise(t, kart)); flat('800 m', -10, -60, 48, C.ink); box(-254, -6, 508, 430, 0, '#eef2fb', C.ink, 9); flat('Gjestene sier', -220, 44, 48, '#4b5670', {align: 'left'}); if (on) for (const [i, [n, s2]] of [['Jeg så en måke.', 2], ['Hvor er havet?', 1]].entries()) layer(0, 150 + i * 150, () => { box(-226, -60, 452, 132, 24, '#fff', C.ink, 8); for (let j = 0; j < 5; j++) star(-186 + j * 46, -26, 19, j < s2 ? C.yellow : '#c9d2e6'); flat(n, -204, 34, 48, C.ink, {align: 'left', width: 410}); }, 0, rise(t, gj + i * .15)); }); buddy(t, gj, {wink: gj + .5}); vignette(.35); }],
+        [cash, () => rateShot(t, cash, pct, 'orange', '6,4 %', (inn, on) => hytte(735, 1490 + inn, .86, t, {glad: 1}), {y: 780, r: 230})],
+        [sum, () => sumShot(t, sum, got, 'blue', 'Feriehus', '10 000 kr', '640 kr')],
+        [fin, () => {
+          // Finally the sea, and a tenant on top.
+          const inn = 400 * (1 - rise(t, fin)), on = t > mm, tl = .05 * sin(t * 7); box(-200, -200, 1480, 2320, 0, down(0, 1200, '#ff8a5c', '#ffe08a')); oval(800, 1030, 170, 170, C.yellow, C.ink, 14); sjo(t, 1080, 4); path('M-200 1420 Q300 1360 700 1440 T1280 1420 V2200 H-200Z', '#5d6a8c', C.ink, 14); hytte(850, 1470 + inn, .74, t); hero({t, x: 330, y: 1250 + inn, s: .95, mad: on ? 1 : 0, look: on ? 0 : .8, tilt: tl, wink: pulse(t, bio + .5, .2), feet: stand(), left: [-190, on ? -170 : -60, -.8], right: [196, on ? -170 : -60, .8]}); maake(336 + 200 * tl, 985 + inn + 8 * sin(t * 7), .86, t, {look: .8 * sin(t * 3), pomfri: 1}); vignette(.3);
+        }],
+      ]);
+    },
+    overlay(t) {
+      ad('Interhome via Sparebørsen');
+      cut(t, [
+        [-1, () => { slam(t, -.4, 'HAVUTSIKT?', 540, 350, 154, {fill: C.yellow, rot: -.02}); slam(t, .06, 'Ser du havet?', 540, 482, 90); }],
+        [there, () => { slam(t, there, 'JO, DER!', 540, 370, 176, {fill: C.yellow}); if (t > blk) slam(t, t > mk ? mk : blk, t > mk ? 'Bak måka!' : 'Bak blokka!', 540, 506, 94); }],
+        [tip, () => { slam(t, tip, 'SE PÅ KARTET', 540, 370, 134, {fill: C.yellow}); slam(t, gj, 'og les hva folk sier', 540, 496, 78); note('Oppdiktede omtaler'); }],
+        [cash, () => { slam(t, cash, 'LEIE FERIEHUS?', 540, 370, 120, {fill: C.yellow}); slam(t, pct, '6,4 % tilbake', 540, 494, 92); note('Via Sparebørsen, når reisen er betalt og godkjent'); }],
+        [sum, () => { slam(t, sum, 'SE HER!', 540, 380, 164, {fill: C.yellow}); slam(t, got, '640 kr til deg', 540, 510, 90); note('Regneeksempel med 6,4 %'); }],
+        [fin, () => outro(t, fin, bio, 'FLYTT DEG!', 'Endelig ser jeg havet', {size: 146, small: 78})],
+      ]);
+    },
+  };
+}});

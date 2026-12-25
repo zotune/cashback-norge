@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "undo": "https://help.vippsmobilepay.com/da-DK/articles/sent-money-to-wrong-phone-number, lest 25.12.2026: Vipps MobilePay kan ikke trekke tilbake en overføring til feil nummer og anbefaler å kontakte mottakeren. DinSide skriver det samme om Vipps i Norge: https://dinside.dagbladet.no/okonomi/vipps-tabben-det-er-lite-a-gjore-noe-med/70756327."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Å nei! Jeg vippset feil Bjørn!"
+    },
+    {
+      "id": "bear",
+      "line": "Han fikk {5 000 kr!|fem tusen kroner!}"
+    },
+    {
+      "id": "undo",
+      "line": "Vipps kan ikke hente pengene tilbake."
+    },
+    {
+      "id": "ask",
+      "line": "Du må spørre ham selv. Vær hyggelig!"
+    },
+    {
+      "id": "check",
+      "line": "Så les navnet før du betaler. Hver gang!"
+    },
+    {
+      "id": "end",
+      "line": "Han har brukt alt på honning!"
+    }
+  ]
+}

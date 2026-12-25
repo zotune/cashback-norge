@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/ali-express, lest 25.12.2026: 5 % på kjøpet. Samme side: stadig flere varer sendes fra europeiske lagre. Sats bekreftet 25. desember 2026.",
+    "sum": "5 % av 600 kr = 30 kr.",
+    "route": "Reiseruten i filmen er en spøk."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Pakka mi har sett mer av verden enn meg!"
+    },
+    {
+      "id": "trip",
+      "line": "Kina. Belgia. Og så en uke i Sverige?"
+    },
+    {
+      "id": "fast",
+      "line": "Haster det? Se etter varer som sendes fra Europa."
+    },
+    {
+      "id": "cash",
+      "line": "Hos AliExpress kan du få {5 %|fem prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Handler du for {600 kr,|seks hundre kroner,} er det {30 kr.|tretti kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Velkommen hjem! Er du blitt brun? Lenken ligger i bio."
+    }
+  ]
+}

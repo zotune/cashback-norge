@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/devold, lest 25.12.2026: 6,4 % på kjøpet. Sats bekreftet 25. desember 2026.",
+    "wash": "https://www.jeger.no/jaktklaer/raad-omvedlikehold-og-vask-av-ullundertoy og https://devold.com/da-dk/vores-valg/uldguide, funnet 25.12.2026: ull bør oftest luftes i stedet for å vaskes.",
+    "sum": "6,4 % av 1 500 kr = 96 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Sauen vil ha ulla si tilbake!"
+    },
+    {
+      "id": "cold",
+      "line": "Se på ham! Han fryser jo!"
+    },
+    {
+      "id": "wash",
+      "line": "Ull trenger sjelden vask. Heng den ut!"
+    },
+    {
+      "id": "cash",
+      "line": "Hos Devold kan du få {6,4 %|seks komma fire prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Ulltøy til {1 500 kr?|femten hundre kroner?} Da er det {96 kr.|nittiseks kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Greit! Du får genseren min! Lenken ligger i bio."
+    }
+  ]
+}

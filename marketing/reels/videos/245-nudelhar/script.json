@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "https://cashbacknorge.no/?tema=student, lest 25.12.2026: 488 butikker og steder med studentfordel.",
+    "deals": "data/cashback-index.json 25.12.2026: Pizzabakeren 20 % for studenter med gyldig studentbevis. Talkmore 30 % via Studentkortet, som er gratis for studenter."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Håret mitt er blitt til nudler!"
+    },
+    {
+      "id": "day",
+      "line": "Dette er dag {47|førtisju} på rad med nudler."
+    },
+    {
+      "id": "deal",
+      "line": "Men studenter kan få {20 %|tjue prosent} hos Pizzabakeren!"
+    },
+    {
+      "id": "phone",
+      "line": "Og {30 %|tretti prosent} hos Talkmore."
+    },
+    {
+      "id": "tool",
+      "line": "Cashback Norge viser over fire hundre steder med studentrabatt."
+    },
+    {
+      "id": "end",
+      "line": "Mamma? Kan jeg komme på middag? Lenken ligger i bio."
+    }
+  ]
+}

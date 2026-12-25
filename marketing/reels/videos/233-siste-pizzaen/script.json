@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "https://cashbacknorge.no/dagligvarer/?q=grandiosa, lest 25.12.2026: Grandiosa Original kostet 29,90 kr i kundeavisene til REMA 1000 (før 39,90 kr) og KIWI. Tilbudene gjaldt ut 26. og 27. desember."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Slipp pizzaen! Den er min!"
+    },
+    {
+      "id": "gran",
+      "line": "Mormor er sterkere enn hun ser ut!"
+    },
+    {
+      "id": "price",
+      "line": "Grandiosa til {29,90?|tjueni nitti?} Da er det krig!"
+    },
+    {
+      "id": "tool",
+      "line": "Cashback Norge samler tilbudene fra kundeavisene."
+    },
+    {
+      "id": "tip",
+      "line": "Søk på pizza, og se hvem som er billigst."
+    },
+    {
+      "id": "end",
+      "line": "Mormor vant. Igjen! Lenken ligger i bio."
+    }
+  ]
+}
