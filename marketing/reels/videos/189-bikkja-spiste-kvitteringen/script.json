@@ -1,0 +1,41 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "receipt": "https://www.forbrukerradet.no/klageguide/, lest 25.12.2026: det er ikke noe krav i lovverket om original kvittering. Du må sannsynliggjøre at varen er kjøpt hos selgeren, og når. En skjermdump fra nettbanken holder.",
+    "time": "Forbrukerkjøpsloven § 27 (lovdata.no): reklamasjonsfristen er to år, og fem år for ting som skal vare vesentlig lenger."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Bikkja spiste kvitteringen!"
+    },
+    {
+      "id": "calm",
+      "line": "Ingen panikk. Butikken kan ikke kreve den når du klager."
+    },
+    {
+      "id": "bank",
+      "line": "Et skjermbilde fra nettbanken holder."
+    },
+    {
+      "id": "show",
+      "line": "Det må vise hvor du handlet, og når."
+    },
+    {
+      "id": "time",
+      "line": "Du kan klage i to år. Noen ting har fem."
+    },
+    {
+      "id": "tip",
+      "line": "Men ta bilde av kvitteringen neste gang. Før bikkja våkner!"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som har hund!"
+    }
+  ]
+}

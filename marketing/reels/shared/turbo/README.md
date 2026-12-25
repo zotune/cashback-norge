@@ -75,6 +75,26 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [183](../../videos/183-angreknappen/) | Labben klarer ikke å la den røde knappen være | Deling | 1,40 |
 | [184](../../videos/184-hvem-betaler/) | Detektiven undersøker hvem som gir bort penger | Sparebørsen (annonse) | 2,10 |
 | [185](../../videos/185-47-honsehus/) | Det står et hønsehus i stua | vidaXL via Sparebørsen (annonse) | 1,35 |
+| [186](../../videos/186-hei-mamma/) | Quokkaen klemmer en kaktus og tror det er mamma | Brilleland via Sparebørsen (annonse) | 1,90 |
+| [187](../../videos/187-yoghurten-gikk-ut/) | Yoghurten gikk ut i går, og et spøkelse stiger opp av begeret | Deling, Dagligvarer-siden | 2,10 |
+| [188](../../videos/188-den-store-foneren/) | Føneren gjør quokkaen til en stor pelsball | Dyson via Sparebørsen (annonse) | 1,50 |
+| [189](../../videos/189-bikkja-spiste-kvitteringen/) | Hunden spiser kvitteringen | Deling | 1,70 |
+| [190](../../videos/190-ingenting-a-se/) | Fem strømmetjenester og ingenting å se | SkyShowtime via Sparebørsen (annonse) | 2,30 |
+| [191](../../videos/191-tante-fant-gaven/) | Tante finner gaven sin på FINN | Utvidelsen | 1,50 |
+| [192](../../videos/192-bommen-spiser/) | Bommen har tenner og spiser penger | Deling | 1,70 |
+| [193](../../videos/193-ungen-vil-ha-mobil/) | Femåringen vil ha mobil | Xplora via Sparebørsen (annonse) | 1,90 |
+| [194](../../videos/194-gavekortet-har-ratnet/) | Gavekortet har råtnet i skuffen | Deling, Tilbud-siden | 1,40 |
+| [195](../../videos/195-mobilen-kan-fly/) | Mobilen tror den kan fly | iPhonehuset via Sparebørsen (annonse) | 1,95 |
+| [196](../../videos/196-ut-av-dusjen/) | Noen har dusja i førti minutter | Strømsiden | 2,00 |
+| [197](../../videos/197-pantemonsteret/) | Det bor et monster av tomflasker i boden | Deling, Dagligvarer-siden | 1,75 |
+| [198](../../videos/198-kongen-av-danskebaten/) | Kongen av danskebåten får en bølge i hodet | Go Nordic Cruiseline via Sparebørsen (annonse) | 1,35 |
+| [199](../../videos/199-torst-bil/) | Bilen drikker, og sjåføren er sint | Deling, drivstoffrabattene | 2,10 |
+| [200](../../videos/200-tacopolitiet/) | Tacopolitiet rykker ut på en fredag | Dagligvarer-siden | 1,90 |
+| [201](../../videos/201-skjorta-i-tyrkia/) | Ett bilde fra Tyrkia kostet skjorta | Amigo eSIM via Sparebørsen (annonse) | 2,00 |
+| [202](../../videos/202-airfryer-oppror/) | Airfryeren gjør kupp på kjøkkenet | Tilbud-siden | 1,35 |
+| [203](../../videos/203-bare-sofaen-svetter/) | Sofaen løper på tredemølla | SATS-rabattene | 2,60 |
+| [204](../../videos/204-hotellfrokosten/) | Quokkaen spiser hotellfrokost for hele uka | Strawberry (annonse) | 1,70 |
+| [205](../../videos/205-hemmelig-knapp/) | iPhonen har en hemmelig knapp | Utvidelsen på iPhone og Android | 1,60 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
@@ -91,6 +111,8 @@ Sparebørsens julekampanje varer [ut 24. desember 2026](https://spareborsen.no/)
 167, 173 og 174 bruker Sparebørsens vanlige satser, ikke kampanjesatsene. 166 bruker NettBonus. 169, 170, 171 og 175 viser eksempler fra 24. desember 2026, med dato i bildet. FC 27-tilbudet i 169 varer til 10. januar 2027. Regjeringen utreder en norsk lavverditoll: sjekk status før 168 publiseres. 173 passer best rundt nyttår.
 
 178, 179, 180, 184 og 185 bruker Sparebørsens vanlige satser. 181 bruker NettBonus. Lageret til Viking er stengt fra 31. desember 2026 til 15. januar 2027, så 179 bør vente til etterpå. 177 passer best rett før en Trippel-Trumf-torsdag: datoen står på trumf.no. Antallet hønsehus i 185 er telt 24. desember 2026, med dato i bildet. Prisene i 182 er eksempler og merket slik.
+
+186–205 viser satser og priser fra 25. desember 2026, etter at Sparebørsens julekampanje var over. Kildene står i `script.json`. Sjekk disse samme dag som filmen publiseres: prisen på klokka i 193, minicruiset i 198 (249 kr gjelder januar og februar 2027), airfryeren i 202 og satsene for drivstoff i 199. Rabattene i 203 krever medlemskap, og flere av dem har 12 måneders binding. 190, 191, 200 og 205 viser eksempler og er merket slik i bildet eller teksten.
 
 ## Bygg
 
@@ -109,7 +131,7 @@ node render.mjs 117-prisboksing --workers 10
 - `turbo.js` har kamera, bevegelsesuskarphet, titler (`slam`), merkelapper (`pill`), partikler (`spray`), smell (`bang`), stemmestyrt teksting og figuren (`hero`). `hero` kan sperre opp øynene (`bulge`), bli sint (`mad`), få boksehansker (`hands: 'glove'`) og strekke armene dit de trengs. `run(t)` gir føtter som løper.
 - `at('one', 2)` er tidspunktet for tredje ord i replikken `one`. Legg slag, lyd og titler på ordet de hører til. Sjekk ordnumrene når manuset endres.
 - Første bilde skal vise problemet og kroken uten lyd. Hold titler mellom y 230 og 700, teksting rundt y 1300 og viktig innhold over y 1500.
-- `props.js` (fra 126) har bakgrunner (`stage`), scenebytter (`cut`), kort, prisrader, stempel, mobil, bærbar PC (`laptop`), kalender (`almanac`), øyne til ting (`eyes`), bøker, lupe, mormor (`granny`) og sluttplakat (`outro`). Navn i `scene.js` kan ikke være like funksjoner i de delte filene.
+- `props.js` (fra 126) har bakgrunner (`stage`), scenebytter (`cut`), kort, prisrader, stempel, mobil, bærbar PC (`laptop`), kalender (`almanac`), øyne til ting (`eyes`), bøker, lupe, mormor (`granny`) og sluttplakat (`outro`). Fra 186 har den også quokkaen til venstre som jubler på et gitt tidspunkt (`buddy`), bil (`car`), sofa (`couch`), skjelving (`wobble`) og lyd til scenebytter (`cuts`, `swings`). Navn i `scene.js` kan ikke være like funksjoner i de delte filene.
 - `sound.py` lager lydeffekter og fire låter. Velg låt med `score: 'turbo-0'` til `turbo-3`. `turbo-3` er detektivlåta.
 
 ## Kredittkort og finans

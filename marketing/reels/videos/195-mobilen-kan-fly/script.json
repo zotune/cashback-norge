@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/iphonehuset, lest 25.12.2026: 7 %, sats bekreftet 25. desember 2026. Satsen varierer etter varekategori: tilbehør fra Apple gir 2,8 % og brukte telefoner 1,7 %.",
+    "sum": "7 % av 500 kr = 35 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Nei! Mobilen tror den kan fly!"
+    },
+    {
+      "id": "crash",
+      "line": "Det kunne den ikke."
+    },
+    {
+      "id": "case",
+      "line": "Neste gang skal den ha hjelm."
+    },
+    {
+      "id": "cash",
+      "line": "Hos iPhonehuset kan du få {7 %|sju prosent} tilbake på deksler."
+    },
+    {
+      "id": "sum",
+      "line": "Deksel og skjermbeskytter til {500 kr?|fem hundre kroner?} Da er det {35 kr.|trettifem kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Gi mobilen fallskjerm! Lenken ligger i bio."
+    }
+  ]
+}

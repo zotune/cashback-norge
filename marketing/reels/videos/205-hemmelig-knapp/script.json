@@ -1,0 +1,40 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "guide": "https://cashbacknorge.no/iphone/, lest 25.12.2026: fire steg med gratisappen Stay for Safari. Android bruker Firefox (https://cashbacknorge.no/android/)."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "iPhonen din har en hemmelig knapp!"
+    },
+    {
+      "id": "where",
+      "line": "Den gjemmer seg i Safari."
+    },
+    {
+      "id": "what",
+      "line": "Slå på Cashback Norge, så dukker rabatten opp mens du handler."
+    },
+    {
+      "id": "how",
+      "line": "Du trenger en gratis app som heter Stay."
+    },
+    {
+      "id": "four",
+      "line": "Vi viser deg alt i fire steg."
+    },
+    {
+      "id": "andr",
+      "line": "Har du Android? Da bruker du Firefox."
+    },
+    {
+      "id": "end",
+      "line": "Finn knappen! Lenken ligger i bio."
+    }
+  ]
+}

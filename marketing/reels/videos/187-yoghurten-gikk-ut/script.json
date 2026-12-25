@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "rules": "https://mattilsynet.no/mat-og-drikke/merking-av-mat/holdbarhetsmerking-pa-matvarer, lest 25.12.2026: «Best før» betyr ofte god etter, og du kan se, lukte og smake. Yoghurt er et av eksemplene. Mat merket «siste forbruksdag» bør ikke spises etter datoen, for smittestoffene kan ikke alltid ses, luktes eller smakes. Gravide, eldre skrøpelige og folk med nedsatt immunforsvar skal følge kostrådene."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Yoghurten gikk ut i går! Dør jeg nå?"
+    },
+    {
+      "id": "best",
+      "line": "Slapp av! Best før betyr ofte god etter."
+    },
+    {
+      "id": "sense",
+      "line": "Se på den. Lukt på den. Og smak litt."
+    },
+    {
+      "id": "but",
+      "line": "Men står det siste forbruksdag? Da skal du la den være!"
+    },
+    {
+      "id": "sick",
+      "line": "Den kan gjøre deg syk, selv om den lukter godt."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som kaster for mye mat!"
+    }
+  ]
+}

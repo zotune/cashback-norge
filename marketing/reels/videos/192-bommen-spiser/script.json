@@ -1,0 +1,44 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "rate": "https://www.fjellinjen.no/bompenger, lest 25.12.2026: bilister med AutoPASS-avtale får automatisk 20 % rabatt på takstene.",
+    "ferry": "https://skyttelpass.no/, lest 25.12.2026: 20 % rabatt i alle AutoPASS-bomstasjoner for biler inntil 3 500 kg, og 10 % på ferjesambandene i AutoPASS for ferje.",
+    "ev": "https://www.naf.no/elbil/bruke-elbil/elbil-og-bombrikke: elbiler uten brikke blir fakturert uten rabatter flere steder.",
+    "scam": "https://www.autopass.no/, lest 25.12.2026: AutoPASS sender ikke SMS eller e-post med betalingskrav. Alle pengekrav med avsender AutoPASS er svindel.",
+    "sum": "20 % av 1 000 kr = 200 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Bommen spiser pengene mine!"
+    },
+    {
+      "id": "why",
+      "line": "Uten bombrikke betaler du full pris."
+    },
+    {
+      "id": "cut",
+      "line": "Med brikke og avtale får du {20 %|tjue prosent} rabatt."
+    },
+    {
+      "id": "sum",
+      "line": "Bruker du {1 000 kr|tusen kroner} i måneden, sparer du {200!|to hundre!}"
+    },
+    {
+      "id": "ferry",
+      "line": "Og på mange ferjer får du {10 %.|ti prosent.}"
+    },
+    {
+      "id": "scam",
+      "line": "Får du et betalingskrav på SMS fra AutoPASS? Det er svindel!"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som kjører uten brikke!"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "rules": "https://www.ung.no/forbruker/3204_Gavekort_og_bytterett_–_dette_bør_du_vite.html, lest 25.12.2026 (kilde: Forbrukerrådet): butikkene bestemmer hvor lenge gavekortet varer. Er ikke noe annet nevnt, skal det være gyldig i tre år. Går det ut, er pengene nesten alltid tapt. Noen butikker fornyer det hvis du spør før fristen."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Æsj! Gavekortet mitt har råtnet!"
+    },
+    {
+      "id": "who",
+      "line": "Butikken bestemmer hvor lenge det varer."
+    },
+    {
+      "id": "three",
+      "line": "Står det ingenting, gjelder det i tre år."
+    },
+    {
+      "id": "late",
+      "line": "Går det ut, er pengene nesten alltid tapt!"
+    },
+    {
+      "id": "tip",
+      "line": "Men spør om ny frist før datoen. Noen butikker sier ja."
+    },
+    {
+      "id": "end",
+      "line": "Sjekk skuffen nå! Og send denne til en som samler."
+    }
+  ]
+}

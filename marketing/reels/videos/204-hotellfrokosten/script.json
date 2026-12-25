@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "member": "data/cashback-index.json 24.12.2026: Strawberry: NAF gir 15 % i Norge, Sverige og Finland. LO-medlemmer får 15 % på én natt og 20 % på to netter eller mer på fleksible priser.",
+    "cashback": "https://spareborsen.no/partnere/strawberry, lest 25.12.2026: 2,4 til 4 %, sats bekreftet 25. desember 2026.",
+    "sum": "15 % av 3 000 kr = 450 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hotellfrokost! Jeg spiser for hele uka!"
+    },
+    {
+      "id": "food",
+      "line": "Tolv pannekaker. Og en vaffel i lomma."
+    },
+    {
+      "id": "deal",
+      "line": "Er du med i LO eller NAF, kan du få {15 %|femten prosent} rabatt hos Strawberry."
+    },
+    {
+      "id": "sum",
+      "line": "Koster helga {3 000 kr,|tre tusen kroner,} sparer du {450.|fire hundre og femti.}"
+    },
+    {
+      "id": "cash",
+      "line": "Ikke medlem? Da kan du få opptil {4 %|fire prosent} tilbake."
+    },
+    {
+      "id": "end",
+      "line": "Rull meg til rommet! Lenken ligger i bio."
+    }
+  ]
+}

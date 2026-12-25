@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "watch": "https://xplora.no/, lest 25.12.2026: bare numre du godkjenner, kan ringe eller sende melding. Du ser hvor barnet er i appen. Ingen åpen internettilgang, ingen sosiale medier og ingen appbutikk. XGO3 fra 1 890 kr. Abonnement kommer i tillegg.",
+    "cashback": "https://spareborsen.no/partnere/xplora, lest 25.12.2026: 8 %, sats bekreftet 25. desember 2026.",
+    "sum": "8 % av 1 890 kr = 151,20 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hun er fem. Og hun vil ha mobil!"
+    },
+    {
+      "id": "idea",
+      "line": "Hva med en klokke i stedet?"
+    },
+    {
+      "id": "safe",
+      "line": "Med Xplora kan bare folk du har godkjent, ringe."
+    },
+    {
+      "id": "gps",
+      "line": "Du ser hvor hun er. Og det er ingen sosiale medier."
+    },
+    {
+      "id": "cash",
+      "line": "Klokka koster {1 890 kr.|atten hundre og nitti kroner.} Du kan få {8 %|åtte prosent} tilbake."
+    },
+    {
+      "id": "abo",
+      "line": "Men husk at den trenger et abonnement."
+    },
+    {
+      "id": "end",
+      "line": "Nå ringer hun hele tiden! Lenken ligger i bio."
+    }
+  ]
+}

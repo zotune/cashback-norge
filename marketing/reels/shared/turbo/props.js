@@ -147,3 +147,29 @@ function granny(tilt, turn = 0, {shades = false} = {}) {
     layer(0, 0, () => { lens(-57, 26, 62); lens(100, 20, 58); line('M8 22 H42', C.ink, 13); if (shades) line('M-96 2 L-70 26 M62 -4 L88 20', '#ffffffa0', 10); });
   }, tilt, turn);
 }
+// The usual companion from 186 on: the quokka to the left, cheering once `won` is reached.
+function buddy(t, won = 1e9, {inn = 0, wink = 1e9, ...more} = {}) {
+  const on = t > won;
+  hero({t, x: 185, y: 1190 + inn, s: .85, turn: .3, look: .8, tilt: .07 * sin(t * 8), bulge: on && t < won + .45 ? 1 : 0, wink: pulse(t, wink, .18), feet: stand(), ...(on ? cheer(t, 200, 206) : {left: [-160, 80, -.2], right: [210, 10, .4]}), ...more});
+}
+// The small bump and flash that go with every change of shot, and the matching sound.
+const cuts = (...times) => times.map(t => ({t, power: 14, flash: .4}));
+const swings = (...times) => times.map(t => [t, 'swing', .6]);
+const wobble = (t, at, size = .1) => t < at ? 0 : size * exp(-5 * (t - at)) * sin((t - at) * 40);
+// A car from the side, nose to the right, with its wheels on y. driver() is clipped to the window.
+function car(x, y, s, rot, t, {col = '#2f73ff', hi = '#7fa9ff', roll = 0, face, driver} = {}) {
+  layer(x, y, () => {
+    path('M-360 -84 Q-372 -210 -300 -226 L-210 -238 L-120 -396 Q-104 -420 -70 -420 H70 Q104 -420 126 -394 L214 -240 L320 -214 Q372 -200 368 -84 Q368 -54 340 -54 H-330 Q-358 -54 -360 -84Z', col, C.ink, 16);
+    const w = 'M-176 -236 L-94 -366 Q-86 -380 -68 -380 H64 Q82 -380 92 -366 L172 -236Z'; path(w, '#d6f1ff'); ctx.save(); ctx.clip(new Path2D(w)); driver?.(); ctx.restore(); path(w, null, C.ink, 13);
+    line('M-330 -186 H190', hi, 13); box(-366, -110, 60, 42, 12, '#c9d2e6', C.ink, 10); box(316, -110, 60, 42, 12, '#c9d2e6', C.ink, 10); box(-362, -190, 30, 46, 10, C.red, C.ink, 8); box(-20, -200, 62, 18, 8, C.ink);
+    for (const m of [-212, 206]) { path(`M${m - 98} -54 A98 98 0 0 1 ${m + 98} -54Z`, C.ink); layer(m, -66, () => { oval(0, 0, 74, 74, '#1b2140', C.ink, 12); oval(0, 0, 40, 40, '#c9d2e6', C.ink, 9); line('M-32 0 H32 M0 -32 V32', C.ink, 9); }, roll); }
+    face?.();
+  }, rot, s);
+}
+// A two-seat sofa standing on y. face() is drawn on the backrest.
+function couch(x, y, s, rot = 0, {col = '#7434e6', hi = '#9a68f5', face} = {}) {
+  layer(x, y - 160 * s, () => {
+    for (const m of [-190, 190]) line(`M${m} 120 V152`, C.ink, 30); path('M-220 20 V-170 Q-220 -220 -170 -220 H170 Q220 -220 220 -170 V20Z', col, C.ink, 15); line('M-190 -186 H-60', '#ffffff70', 13); face?.();
+    box(-210, -20, 206, 110, 26, hi, C.ink, 13); box(4, -20, 206, 110, 26, hi, C.ink, 13); box(-230, 70, 460, 66, 18, col, C.ink, 14); for (const m of [-1, 1]) box(m * 236 - 44, -90, 88, 226, 36, col, C.ink, 14);
+  }, rot, s);
+}

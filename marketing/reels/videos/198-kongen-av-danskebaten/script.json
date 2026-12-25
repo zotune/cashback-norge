@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://www.gonordiccruiseline.no/, lest 25.12.2026: MiniCruise Oslo–København fra 249 kr per person i januar og februar 2027. To kvelder og netter om bord og 6,5 timer i byen.",
+    "cashback": "https://spareborsen.no/partnere/go-nordic-cruiseline, lest 25.12.2026: 4,1 %, sats bekreftet 25. desember 2026.",
+    "naf": "data/cashback-index.json 24.12.2026: NAF gir 10 % på MiniCruise og 15 % på båtreiser med Go Nordic Cruiseline."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg er kongen av danskebåten!"
+    },
+    {
+      "id": "wave",
+      "line": "Oi. Den bølgen så jeg ikke."
+    },
+    {
+      "id": "price",
+      "line": "Minicruise til København koster fra {249 kr|to hundre og førtini kroner} i januar."
+    },
+    {
+      "id": "cash",
+      "line": "Du kan få {4,1 %|fire komma én prosent} tilbake hos Go Nordic."
+    },
+    {
+      "id": "naf",
+      "line": "Er du medlem i NAF, kan du få {10 %|ti prosent} rabatt i stedet."
+    },
+    {
+      "id": "end",
+      "line": "Ta med regnjakke! Lenken ligger i bio."
+    }
+  ]
+}

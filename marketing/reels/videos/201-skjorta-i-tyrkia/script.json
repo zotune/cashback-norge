@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "eu": "https://www.regjeringen.no/no/tema/transport-og-kommunikasjon/elektronisk-kommunikasjon/ekomartikler_2019/samme-pris-for-mobilbruk-pa-ferie-i-eueos-som-hjemme/id2642645/, lest 25.12.2026: samme pris som hjemme gjelder i EU og EØS. Tyrkia er ikke med i EU eller EØS.",
+    "cashback": "https://spareborsen.no/partnere/amigo-esim, lest 25.12.2026: 14 % på alle kjøp, sats bekreftet 25. desember 2026. Du kjøper en datapakke for landet eller regionen du skal til. Mobilen må støtte eSIM.",
+    "sum": "14 % av 200 kr = 28 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg sendte ett bilde fra Tyrkia. Nå er skjorta borte!"
+    },
+    {
+      "id": "eu",
+      "line": "I EU koster mobilen det samme som hjemme."
+    },
+    {
+      "id": "not",
+      "line": "Men Tyrkia er ikke med!"
+    },
+    {
+      "id": "tip",
+      "line": "Så slå av dataroaming før du lander."
+    },
+    {
+      "id": "esim",
+      "line": "Og kjøp data på et eSIM før du drar."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Amigo kan du få {14 %|fjorten prosent} tilbake."
+    },
+    {
+      "id": "end",
+      "line": "Jeg fikk skjorta igjen! Lenken ligger i bio."
+    }
+  ]
+}

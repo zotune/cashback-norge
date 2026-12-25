@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/brilleland, lest 25.12.2026: 6,4 %, sats bekreftet 25. desember 2026.",
+    "naf": "data/cashback-index.json 24.12.2026: NAF gir 20 % rabatt på komplett brille hos Brilleland.",
+    "sum": "6,4 % av 2 000 kr = 128 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hei, mamma! Du er litt stikkende i dag."
+    },
+    {
+      "id": "oops",
+      "line": "Oi! Det var en kaktus."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Brilleland kan du få {6,4 %|seks komma fire prosent} tilbake på nett."
+    },
+    {
+      "id": "sum",
+      "line": "Briller til {2 000 kr?|to tusen kroner?} Da er det {128 kr.|hundre og tjueåtte kroner.}"
+    },
+    {
+      "id": "naf",
+      "line": "Er du medlem i NAF, kan du få {20 %|tjue prosent} rabatt i stedet."
+    },
+    {
+      "id": "end",
+      "line": "Unnskyld, mamma! Lenken ligger i bio."
+    }
+  ]
+}

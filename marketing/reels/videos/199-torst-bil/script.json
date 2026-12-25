@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "fuel": "data/cashback-index.json 24.12.2026: Trumf gir 40 øre per liter på betjente Esso-stasjoner. Coop gir 45 øre på betjente Circle K-stasjoner og hos YX og Best. NAF gir opptil 75 øre på betjente Circle K-stasjoner.",
+    "coop": "https://www.coop.no/medlem/fordeler, lest 25.12.2026: 45 øre i bonus per liter hos Circle K, YX og Best.",
+    "sum": "50 liter × 0,75 kr = 37,50 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Slutt å drikke! Du fikk jo i går!"
+    },
+    {
+      "id": "why",
+      "line": "Bilen min vil ha femti liter til."
+    },
+    {
+      "id": "trumf",
+      "line": "Med Trumf får du opptil {40 øre|førti øre} per liter hos Esso."
+    },
+    {
+      "id": "coop",
+      "line": "Coop gir opptil {45 øre|førtifem øre} hos Circle K og YX."
+    },
+    {
+      "id": "naf",
+      "line": "Og NAF gir opptil {75 øre!|syttifem øre!}"
+    },
+    {
+      "id": "sum",
+      "line": "På femti liter blir det over {37 kr.|trettisju kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til sjåføren!"
+    }
+  ]
+}

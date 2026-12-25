@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cost": "https://www.smartepenger.no/pluss/3568-stromsparing-dusj, lest 25.12.2026: ti minutter koster ca. 9 kr med 16 liter i minuttet og 1,50 kr per kWh. En sparedusj halverer forbruket av varmtvann.",
+    "tool": "https://cashbacknorge.no/?tema=strom: strømavtaler med bonus og fordeler.",
+    "sum": "4 × 9,1 kr = 36 kr. 36,4 kr × 365 = 13 286 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Kom ut! Du har dusja i førti minutter!"
+    },
+    {
+      "id": "cost",
+      "line": "Det er {36 kr|trettiseks kroner} rett i sluket!"
+    },
+    {
+      "id": "year",
+      "line": "Hver dag i et år blir det over {13 000 kr!|tretten tusen kroner!}"
+    },
+    {
+      "id": "tip",
+      "line": "Med sparedusj bruker du halvparten så mye varmtvann."
+    },
+    {
+      "id": "power",
+      "line": "Og strømavtalen kan du bytte på Cashback Norge. Noen gir deg bonus."
+    },
+    {
+      "id": "end",
+      "line": "Nå er det min tur! Lenken ligger i bio."
+    }
+  ]
+}

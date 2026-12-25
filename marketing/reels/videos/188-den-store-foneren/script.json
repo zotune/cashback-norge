@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/dyson, lest 25.12.2026: 3,2 % på alle kjøp, sats bekreftet 25. desember 2026.",
+    "student": "data/cashback-index.json 24.12.2026: Studentkortet gir opptil 15 % på utvalgte produkter hos Dyson, ikke på nedsatte varer.",
+    "sum": "3,2 % av 5 000 kr = 160 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg skulle bare føne håret!"
+    },
+    {
+      "id": "why",
+      "line": "Nå kommer jeg ikke ut av badet."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Dyson kan du få {3,2 %|tre komma to prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Koster føneren {5 000 kr,|fem tusen kroner,} er det {160 kr.|hundre og seksti kroner.}"
+    },
+    {
+      "id": "stud",
+      "line": "Er du student, kan du få opptil {15 %|femten prosent} rabatt i stedet."
+    },
+    {
+      "id": "end",
+      "line": "Har noen en børste? Lenken ligger i bio."
+    }
+  ]
+}

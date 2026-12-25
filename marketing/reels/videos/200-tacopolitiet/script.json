@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "https://cashbacknorge.no/dagligvarer/, lest 25.12.2026: tilbud fra kundeavisene til 18 butikker, med pris, kilopris og siste gyldige dag. Utvalget skifter hver uke. Prisene i filmen er eksempler."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp! Tacopolitiet! Hvor er tacoen?"
+    },
+    {
+      "id": "day",
+      "line": "Det er fredag. Og dette er Norge!"
+    },
+    {
+      "id": "search",
+      "line": "Søk i kundeavisene på Cashback Norge før du handler."
+    },
+    {
+      "id": "kilo",
+      "line": "Du ser kiloprisen, og når tilbudet er over."
+    },
+    {
+      "id": "shops",
+      "line": "KIWI, REMA, Extra. Alt i én liste."
+    },
+    {
+      "id": "end",
+      "line": "Du slipper med en advarsel! Lenken ligger i bio."
+    }
+  ]
+}
