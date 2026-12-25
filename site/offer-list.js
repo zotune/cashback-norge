@@ -193,7 +193,7 @@
         const counts = new Map();
         for (const item of state.items) for (const source of item.sources ?? []) counts.set(source.source, (counts.get(source.source) || 0) + 1);
         options.push({ value: "source:*", label: "Alle kilder", section: "Kilde" });
-        const order = ["prisjakt", "klarna", "godpris", "prisradar"];
+        const order = ["prisjakt", "klarna", "godpris", "prisradar", "tek"];
         for (const [source, count] of [...counts].sort(([a], [b]) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))) options.push({ value: `source:${source}`, label: window.SHARED.PROVIDER_NAMES[source] || source, section: "Kilde", count, className: `badge-${source}` });
       }
       return options;

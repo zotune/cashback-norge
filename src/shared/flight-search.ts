@@ -39,6 +39,8 @@ export type FlightSearchMeta = {
   maxStops?: number;
   includeCabinBag?: boolean;
   includeCheckedBag?: boolean;
+  // Innsjekkede kofferter per reisende. Settes bare når søket ber om flere enn én.
+  checkedBagCount?: number;
   // Maks reisetid per etappe (hver vei) i minutter, inkl. bytter.
   maxDurationMinutes?: number;
   dateFlex?: FlightDateFlex;
@@ -97,7 +99,7 @@ export function normalizeFlightSearchMeta(meta: FlightSearchMeta): FlightSearchM
     ...(meta.cabinClass !== undefined ? { cabinClass: meta.cabinClass } : {}),
     ...(meta.maxStops !== undefined ? { maxStops: Math.max(0, Math.min(3, Math.trunc(meta.maxStops))) } : {}),
     ...(meta.includeCabinBag === true ? { includeCabinBag: true } : {}),
-    ...(meta.includeCheckedBag === true ? { includeCheckedBag: true } : {}),
+    ...(meta.includeCheckedBag === true ? buildFlightCheckedBagFilter(meta.checkedBagCount ?? 1) : {}),
     ...(meta.maxDurationMinutes !== undefined && meta.maxDurationMinutes > 0 ? { maxDurationMinutes: Math.round(meta.maxDurationMinutes) } : {}),
     ...(meta.dateFlex !== undefined ? { dateFlex: meta.dateFlex } : {}),
   };
@@ -114,6 +116,25 @@ export function readFlightChildAges(flightMeta: FlightSearchMeta): number[] {
 }
 
 // Ett sete per voksen og barn; spedbarn sitter på fanget (bagasje følger setene).
+// PanFlights og Kiwi lar hver reisende velge 0–2 innsjekkede kofferter.
+export const FLIGHT_MAX_CHECKED_BAGS = 2;
+
+export function readFlightCheckedBagCount(flightMeta: Pick<FlightSearchMeta, "includeCheckedBag" | "checkedBagCount">): number {
+  return flightMeta.includeCheckedBag === true ? flightMeta.checkedBagCount ?? 1 : 0;
+}
+
+export function buildFlightCheckedBagFilter(count: number | undefined): Pick<FlightSearchMeta, "includeCheckedBag" | "checkedBagCount"> {
+  if (count === undefined || !Number.isInteger(count) || count < 1) return {};
+  return { includeCheckedBag: true, ...(count > 1 ? { checkedBagCount: Math.min(count, FLIGHT_MAX_CHECKED_BAGS) } : {}) };
+}
+
+// FINN og Trip.com sier bare at innsjekket bagasje er med, ikke hvor mange kofferter. En pris med
+// én koffert er ikke samme reise som et søk med to, så da vises de ikke (verifisert 2026-12-25).
+export function canFlightSourceMatchCheckedBags(source: string | undefined, flightMeta: FlightSearchMeta): boolean {
+  return readFlightCheckedBagCount(flightMeta) <= 1 ||
+    (source !== "finnreise" && source !== "tripcom");
+}
+
 export function countFlightSeatedPassengers(flightMeta: FlightSearchMeta): number {
   return flightMeta.adults + flightMeta.children;
 }
@@ -626,14 +647,15 @@ export function readPanFlightsLegMinutes(item: Record<string, unknown>, roundTri
   return [outbound, minutes(route?.return_duration_secs) ?? minutes(routes[1]?.fly_duration_secs)];
 }
 
-export type FlightLinkFilters = Pick<FlightSearchMeta, "maxStops" | "includeCabinBag" | "includeCheckedBag" | "maxDurationMinutes">;
+export type FlightLinkFilters = Pick<FlightSearchMeta, "maxStops" | "includeCabinBag" | "includeCheckedBag" | "checkedBagCount" | "maxDurationMinutes">;
 
 // "stops:1,cabin,checked,dur:1500" ↔ maks stopp, bagasje og maks minutter per etappe.
+// "checked" er én innsjekket koffert og "checked:2" er to.
 export function buildFlightLinkFiltersValue(flightMeta: FlightSearchMeta): string | undefined {
   const parts = [
     flightMeta.maxStops !== undefined ? `stops:${flightMeta.maxStops}` : undefined,
     flightMeta.includeCabinBag === true ? "cabin" : undefined,
-    flightMeta.includeCheckedBag === true ? "checked" : undefined,
+    flightMeta.includeCheckedBag === true ? ["checked", flightMeta.checkedBagCount].filter((part) => part !== undefined).join(":") : undefined,
     flightMeta.maxDurationMinutes !== undefined ? `dur:${flightMeta.maxDurationMinutes}` : undefined,
   ].filter((part): part is string => part !== undefined);
   return parts.length > 0 ? parts.join(",") : undefined;
@@ -648,13 +670,16 @@ export function readFlightLinkFilters(parsedUrl: URL): FlightLinkFilters | undef
   return {
     ...(maxStops !== undefined ? { maxStops } : {}),
     ...(parts.includes("cabin") ? { includeCabinBag: true } : {}),
-    ...(parts.includes("checked") ? { includeCheckedBag: true } : {}),
+    ...buildFlightCheckedBagFilter(parts.includes("checked")
+      ? 1
+      : readPositiveIntegerValue(parts.find((part) => part.startsWith("checked:"))?.slice("checked:".length))),
     ...(maxDurationMinutes !== undefined ? { maxDurationMinutes } : {}),
   };
 }
 
-// momondos fs-filter (verifisert 2026-11-01): stops=0,1 = maks ett stopp, bfc/cfc = antall
-// hånd-/innsjekkede bagasjer i prisassistenten.
+// momondos fs-filter (verifisert 2026-11-01): stops=0,1 = maks ett stopp, bfc/cfc = hånd-/innsjekket
+// bagasje i prisassistenten. Den har bare av/på: cfc=2 gir samme priser som cfc=1, og siden fjerner
+// filteret fra URL-en (verifisert 2026-12-25). Gebyret for koffert nummer to leses fra svaret i stedet.
 export function buildMomondoFlightFilterValue(flightMeta: FlightSearchMeta): string | undefined {
   const parts = [
     flightMeta.maxStops !== undefined && flightMeta.maxStops < 2
@@ -854,6 +879,22 @@ export function isMomondoBookingOptionMatchingBaggage(bookingOption: Record<stri
   return true;
 }
 
+// Det prisen mangler per reisende for å dekke alle innsjekkede kofferter i søket. displayPrice har med
+// den første; den andre kjenner momondo bare hos noen selgere. Ukjent gebyr gir undefined, og
+// tilbudet passer da ikke søket (verifisert 2026-12-25).
+export function readMomondoExtraCheckedBagFee(bookingOption: Record<string, unknown>, flightMeta: FlightSearchMeta, currency: string): number | undefined {
+  if (readFlightCheckedBagCount(flightMeta) <= 1) return 0;
+  const fees = isRecord(bookingOption.fees) ? bookingOption.fees : undefined;
+  const checkedBagData = isRecord(fees?.checkedBagData) ? fees.checkedBagData : undefined;
+  const secondBag = isRecord(checkedBagData?.secondBag) ? checkedBagData.secondBag : undefined;
+  const status = readStringValue(secondBag?.status);
+  if (status === "INCLUDED") return 0;
+  if (status !== "FEE") return undefined;
+  const displayPrice = isRecord(secondBag?.displayPrice) ? secondBag.displayPrice : undefined;
+  const fee = readNumberValue(displayPrice?.price);
+  return fee !== undefined && fee >= 0 && readStringValue(displayPrice?.currency) === currency ? fee : undefined;
+}
+
 // Trip.com merker hver pris med FREE_CARRY_ON_BAGGAGE/FREE_CHECKED_BAGGAGE (verifisert i
 // FlightListSearchSSE 2026-11-01). Uten merket er bagasjen ikke bekreftet inkludert.
 export function isTripComPolicyMatchingBaggage(policy: Record<string, unknown>, flightMeta: FlightSearchMeta): boolean {
@@ -959,13 +1000,17 @@ export function buildSkyscannerSearchOptions(flightMeta: FlightSearchMeta): Reco
 
 // assessment "INCLUDED" = bagasjen er med i prisen, også når fee.amount viser at den er et gebyr
 // (samme regel som momondo). FEE, UNAVAILABLE og UNKNOWN betyr at prisen ikke dekker bagasjen.
+// pieces er antall kofferter i prisen: 2 på mange OSL–LOS- og OSL–ACC-billetter (verifisert 2026-12-25).
 export function isSkyscannerPricingOptionMatchingBaggage(pricingOption: Record<string, unknown>, flightMeta: FlightSearchMeta): boolean {
   if (flightMeta.includeCabinBag !== true && flightMeta.includeCheckedBag !== true) return true;
   const fareAttributes = isRecord(pricingOption.fareAttributes) ? pricingOption.fareAttributes : undefined;
   const isIncluded = (baggage: unknown): boolean => isRecord(baggage) && readStringValue(baggage.assessment) === "INCLUDED";
   if (flightMeta.includeCabinBag === true && !isIncluded(fareAttributes?.cabinBaggage)) return false;
   if (flightMeta.includeCheckedBag === true && !isIncluded(fareAttributes?.checkedBaggage)) return false;
-  return true;
+  const checkedBags = readFlightCheckedBagCount(flightMeta);
+  if (checkedBags <= 1) return true;
+  const pieces = isRecord(fareAttributes?.checkedBaggage) ? readNumberValue(fareAttributes.checkedBaggage.pieces) : undefined;
+  return pieces !== undefined && pieces >= checkedBags;
 }
 
 export function readPanFlightsPackageRecord(item: Record<string, unknown>): Record<string, unknown> | undefined {
@@ -999,8 +1044,8 @@ export function readPanFlightsLegDurationsMinutes(item: Record<string, unknown>,
 }
 
 // PanFlights legger bagasjeavgiften til prisen i nettleseren (updateOfferFee):
-// baggage.bin = håndbagasje, baggage["1"] = én innsjekket, per passasjer. Ukjent
-// avgift (mangler/negativ) betyr ukjent totalpris, og tilbudet utelates.
+// baggage.bin = håndbagasje, baggage["1"]/["2"] = samlet for én/to innsjekkede kofferter, per
+// passasjer. Ukjent avgift (mangler/negativ) betyr ukjent totalpris, og tilbudet utelates.
 export function readPanFlightsBaggageFee(baggage: unknown, flightMeta: FlightSearchMeta): number | undefined {
   if (flightMeta.includeCabinBag !== true && flightMeta.includeCheckedBag !== true) return 0;
   if (!isRecord(baggage)) return undefined;
@@ -1012,12 +1057,13 @@ export function readPanFlightsBaggageFee(baggage: unknown, flightMeta: FlightSea
     feePerPassenger += cabinFee;
   }
   if (flightMeta.includeCheckedBag === true) {
+    const checkedBags = readFlightCheckedBagCount(flightMeta);
     if (baggage.unit !== undefined) {
-      // Inkluderte kolli: minst ett innsjekket kolli gir ingen ekstra avgift.
+      // Inkluderte kofferter gir ingen ekstra avgift når de dekker alle i søket.
       const includedPieces = baggage.unit === "pcs" ? readNumberValue(baggage.amount) ?? 0 : 1;
-      if (includedPieces < 1) return undefined;
+      if (includedPieces < checkedBags) return undefined;
     } else {
-      const checkedFee = readNumberValue(baggage["1"]);
+      const checkedFee = readNumberValue(baggage[String(checkedBags)]);
       if (checkedFee === undefined || checkedFee < 0) return undefined;
       feePerPassenger += checkedFee;
     }
@@ -1344,7 +1390,7 @@ export function buildGoogleFlightsTfsParam(flightMeta: FlightSearchMeta): string
   if (flightMeta.includeCabinBag === true || flightMeta.includeCheckedBag === true) {
     bytes.push(...encodeProtoBytesField(13, [
       ...encodeProtoVarintField(2, flightMeta.includeCabinBag === true ? bagCount : 0),
-      ...encodeProtoVarintField(3, flightMeta.includeCheckedBag === true ? bagCount : 0),
+      ...encodeProtoVarintField(3, bagCount * readFlightCheckedBagCount(flightMeta)),
     ]));
   }
   bytes.push(...encodeProtoVarintField(19, flightMeta.inboundDate !== undefined ? 1 : 2));
@@ -1484,18 +1530,18 @@ export function buildKiwiFlightSearchUrl(flightMeta: FlightSearchMeta, sortMode:
 // «håndbagasje.innsjekket» per passasjer: _ mellom passasjerer og - mellom voksne og barn. Spedbarn har ingen.
 function buildKiwiBagsParam(flightMeta: FlightSearchMeta): string | undefined {
   if (flightMeta.includeCabinBag !== true && flightMeta.includeCheckedBag !== true) return undefined;
-  const bag = `${flightMeta.includeCabinBag === true ? 1 : 0}.${flightMeta.includeCheckedBag === true ? 1 : 0}`;
+  const bag = `${flightMeta.includeCabinBag === true ? 1 : 0}.${readFlightCheckedBagCount(flightMeta)}`;
   return [flightMeta.adults, flightMeta.children]
     .filter((count) => count > 0)
     .map((count) => Array.from({ length: count }, () => bag).join("_"))
     .join("-");
 }
 
-export function readKiwiBagsParam(value: string | null): Pick<FlightSearchMeta, "includeCabinBag" | "includeCheckedBag"> {
+export function readKiwiBagsParam(value: string | null): Pick<FlightSearchMeta, "includeCabinBag" | "includeCheckedBag" | "checkedBagCount"> {
   const [cabinBags, checkedBags] = (value?.split(/[_-]/)[0] ?? "").split(".").map(Number);
   return {
     ...((cabinBags ?? 0) > 0 ? { includeCabinBag: true } : {}),
-    ...((checkedBags ?? 0) > 0 ? { includeCheckedBag: true } : {}),
+    ...buildFlightCheckedBagFilter(checkedBags),
   };
 }
 

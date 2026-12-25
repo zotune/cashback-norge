@@ -8,8 +8,9 @@ import { readKlarnaDealCandidates, readKlarnaDeal } from "../src/shared/klarna-d
 import { readKlarnaOffers } from "../src/shared/klarna-price-match.js";
 import { readOtherDealPage, fetchProductDealSource } from "../src/backend/product-deal-sources.js";
 import { collectProductDeals } from "../src/backend/product-deals.js";
-import { isSameDealProduct, rankProductDeals, type ProductDeal, type ProductDealsCatalog } from "../src/shared/product-deals.js";
+import { isProductDealsCatalog, isSameDealProduct, rankProductDeals, type ProductDeal, type ProductDealsCatalog } from "../src/shared/product-deals.js";
 import { readLdJsonScripts, selectProductLdJson } from "../src/shared/product-data.js";
+import { isMobileOperatorShop, readTekDeals } from "../src/shared/tek-deals.js";
 
 const now = "2026-11-07T12:00:00Z";
 const product = { id: "12345", name: "Sony WH-1000XM6 Black", url: "/pl/cl94/12345/Hodetelefoner/Sony-WH-1000XM6-Black/", condition: "NEW", lowestPrice: { amount: "2990.00", currency: "NOK" }, priceDrop: { oldPrice: { amount: "3990.00", currency: "NOK" } }, category: { name: "Hodetelefoner" } };
@@ -154,6 +155,64 @@ test("lowest prices come from each source's own history: Klarna two years, Godpr
   assert.equal(readPrisradarPriceHistory({ errors: [{ message: "x" }] }), undefined);
   assert.match(prisradarHistoryRequest("https://prisradar.no/produkter/sony-wh-1000xm6-black")!.body, /"slug":"sony-wh-1000xm6-black"/);
   assert.equal(prisradarHistoryRequest("https://prisradar.no/kategori/x"), undefined);
+});
+
+// Trimmed from tek.no's GraphQL answer 2026-12-25.
+const nok = (value: number) => ({ value, currency: "NOK" });
+const tekOffer = { type: "PRISJAKT", shopName: "Soundgarden", name: "Sonos Ace", stockStatus: "in_stock", prisjaktId: 13584258, price: nok(2390), priceWithoutDiscount: nok(4390) };
+const tekItem = (affiliates: unknown[], name = "Sonos Ace", category = "Hodetelefoner") => ({ name, category: { name: category }, affiliates });
+const tekAnswer = (items: unknown[]) => ({ data: { products: { items } } });
+
+test("Tek.no deals need a Prisjakt offer in stock with a pre-price, and never a price tied to a mobile subscription", () => {
+  const read = (...affiliates: unknown[]) => readTekDeals(tekAnswer([tekItem(affiliates)]), now).deals;
+  assert.deepEqual(read(tekOffer), [{
+    id: "13584258", name: "Sonos Ace", store: "Soundgarden", price: 2390, originalPrice: 4390, source: "tek", sourceRank: 1, updatedAt: now, currency: "NOK",
+    productUrl: "https://www.prisjakt.no/product.php?p=13584258", imageUrl: "https://pricespy-75b8.kxcdn.com/product/standard/280/13584258.jpg", category: "Hodetelefoner",
+  }]);
+  // Pixel 10a: 3 790 kr at Telia needs a subscription; the shops' own price is 7 490 kr without a discount.
+  const pixel = { ...tekOffer, shopName: "Telia", name: "Google Pixel 10a 5G 8GB RAM 128GB", prisjaktId: 16169314, price: nok(3790), priceWithoutDiscount: nok(7490) };
+  const komplett = { ...pixel, type: "IMPORTED", shopName: "Komplett", prisjaktId: null, price: nok(7490), priceWithoutDiscount: null };
+  assert.deepEqual(readTekDeals(tekAnswer([tekItem([pixel, komplett], "Google Pixel 10a 5G 8GB RAM 128GB", "Mobiltelefon")]), now), { listed: 1, deals: [] });
+  for (const change of [
+    { stockStatus: "out_of_stock" }, { stockStatus: null }, { stockStatus: "preorder" }, { type: "IMPORTED" }, { prisjaktId: null }, { shopName: "" },
+    { price: null }, { price: nok(0) }, { price: { value: 239, currency: "EUR" } }, { priceWithoutDiscount: null }, { priceWithoutDiscount: nok(2390) }, { name: "" },
+  ]) assert.deepEqual(read({ ...tekOffer, ...change }), [], JSON.stringify(change));
+  assert.equal(read({ ...tekOffer, shopName: "Telia", price: nok(990) }, tekOffer)[0]?.store, "Soundgarden");
+  for (const shop of ["Telia", "Telenor.no", "ice", "OneCall", "Talkmore"]) assert.equal(isMobileOperatorShop(shop), true, shop);
+  for (const shop of ["Komplett", "Icebug", "Iceland Sport", "NetOnNet", "Power"]) assert.equal(isMobileOperatorShop(shop), false, shop);
+  assert.throws(() => readTekDeals({ errors: [{ message: "Unknown field" }] }, now), /Unknown field/);
+  assert.throws(() => readTekDeals({ data: {} }, now), /no products array/);
+});
+
+test("Tek.no is fetched with one bounded POST list, retries, and merges with the same Prisjakt product", async () => {
+  const bodies: string[] = [];
+  let mode: "ok" | "challenge" | "telecom" = "ok";
+  const server = createServer((req, res) => {
+    let body = "";
+    req.on("data", chunk => { body += chunk; }).on("end", () => {
+      bodies.push(`${req.method} ${body}`);
+      // GitHub Actions has been met with HTTP 202 from Tek's firewall; that is not an empty list.
+      if (mode === "challenge") { res.writeHead(202, { "Content-Type": "text/html" }).end(""); return; }
+      res.setHeader("Content-Type", "application/json");
+      res.end(JSON.stringify(tekAnswer([tekItem([mode === "telecom" ? { ...tekOffer, shopName: "Telia" } : tekOffer])])));
+    });
+  });
+  await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address(); assert.ok(address && typeof address === "object");
+  const fetchTek = () => fetchProductDealSource({ source: "tek", generatedAt: now, logger: { info() {}, warn() {}, error() {} }, timeoutSecs: 5, requestUrl: () => `http://127.0.0.1:${address.port}/` });
+  try {
+    const deals = await fetchTek();
+    assert.equal(bodies.length, 1);
+    assert.match(bodies[0]!, /^POST .*onlyRecordCheap: true/);
+    const prisjakt = { ...base, id: "13584258", name: "Sonos Ace", store: "Soundgarden", price: 2390, productUrl: "https://www.prisjakt.no/product.php?p=13584258" };
+    const ranked = rankProductDeals([prisjakt, ...deals], now);
+    assert.deepEqual(ranked.map(deal => [deal.key, deal.sources.map(source => source.source)]), [["pj13584258", ["prisjakt", "tek"]]]);
+    assert.ok(isProductDealsCatalog({ version: 1, generatedAt: now, sources: [{ source: "tek", updatedAt: now, count: 1, reused: false }], deals: rankProductDeals(deals, now) }));
+    mode = "telecom";
+    assert.deepEqual(await fetchTek(), []);
+    mode = "challenge";
+    await assert.rejects(fetchTek(), /tek deals: 0 listing pages/);
+  } finally { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())); }
 });
 
 test("an implausible all-time low (949 kr for a 4 990 kr monitor) is dropped, a plausible one kept", () => {

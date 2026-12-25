@@ -39,9 +39,10 @@ export async function collectProductDeals(input: ProductDealsInput): Promise<Pro
       input.logger.warn(`prisjakt deals: reusing ${fallback.length} combined-catalogue offers with original timestamps`);
     }
   }
-  const results = await Promise.allSettled(DEAL_SOURCES.filter(source => source !== "prisjakt").map(async source => ({ source, deals: await fetchProductDealSource({ ...input.sourceOptions, source, generatedAt: input.generatedAt, logger: input.logger, ...(source === "godpris" && input.godprisRequestUrl ? { requestUrl: input.godprisRequestUrl } : {}) }) })));
+  const fetchedSources = DEAL_SOURCES.filter(source => source !== "prisjakt");
+  const results = await Promise.allSettled(fetchedSources.map(async source => ({ source, deals: await fetchProductDealSource({ ...input.sourceOptions, source, generatedAt: input.generatedAt, logger: input.logger, ...(source === "godpris" && input.godprisRequestUrl ? { requestUrl: input.godprisRequestUrl } : {}) }) })));
   for (let index = 0; index < results.length; index++) {
-    const source = (["klarna", "prisradar", "godpris"] as const)[index]!;
+    const source = fetchedSources[index]!;
     const result = results[index]!;
     if (result.status === "fulfilled") {
       raw.push(...result.value.deals);

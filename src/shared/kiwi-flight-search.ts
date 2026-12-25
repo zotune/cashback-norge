@@ -13,6 +13,7 @@ import {
   type FlightLegDetails,
   type FlightSearchMeta,
   type FlightSortMode,
+  readFlightCheckedBagCount,
   shiftFlightDateNotBeforeToday,
   sumFlightLegMinutes,
 } from "./flight-search.js";
@@ -79,7 +80,7 @@ export function buildKiwiItinerariesRequest(
   });
   const roundTrip = flightMeta.inboundDate !== undefined;
   const handBags = flightMeta.includeCabinBag === true ? 1 : 0;
-  const holdBags = flightMeta.includeCheckedBag === true ? 1 : 0;
+  const holdBags = readFlightCheckedBagCount(flightMeta);
   const bags = (count: number, value: number) => Array.from({ length: count }, () => value);
   const variables = {
     search: {

@@ -36,6 +36,13 @@ test("Kiwi request mirrors the Kiwi link: places, dates, bags, stops, whole hour
   assert.deepEqual(variables.search.passengers, {
     adults: 2, children: 1, infants: 0, adultsHoldBags: [1, 1], adultsHandBags: [1, 1], childrenHoldBags: [1], childrenHandBags: [1],
   });
+  const twoBags = buildKiwiItinerariesRequest(
+    { ...search, adults: 2, children: 1, checkedBagCount: 2 },
+    { origin: "City:bergen_no", destination: "City:shanghai_cn" },
+    "cheapest",
+  );
+  const { passengers } = JSON.parse(twoBags.body).variables.search;
+  assert.deepEqual([passengers.adultsHoldBags, passengers.childrenHoldBags, passengers.adultsHandBags], [[2, 2], [2], [1, 1]]);
   // 1245 min → 20 hele timer, som flightDurationMax i Kiwi-lenken.
   assert.equal(variables.filter.maxDuration, 20);
   assert.equal(variables.filter.maxStopsCount, 1);

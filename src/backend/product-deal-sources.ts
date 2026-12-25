@@ -1,6 +1,6 @@
 // Order: each source's own popularity ranking, as on its deal page — Klarna's sale page
 // (GLOBALRANK_ASC), Godpris "Mest populære" (?s=popularity) and Prisradar's default
-// "Populær" sort; Prisjakt's comes from prisjakt-deals.ts.
+// "Populær" sort; Prisjakt's comes from prisjakt-deals.ts. Tek.no has no popularity order.
 // Structured APIs first. Godpris' current list has no verified list API, so
 // only its own product-card links/discounts use Cheerio; prices always come
 // from named Product JSON-LD and concrete in-stock offers. Prisradar list links
@@ -14,10 +14,11 @@ import { readComparisonProductLdJson, readLdJsonScripts, readNextProductData, re
 import { readPriceAmount } from "../shared/price.js";
 import { isValidGtin } from "../shared/product-match.js";
 import type { DealSource, ProductDeal } from "../shared/product-deals.js";
+import { readTekDeals, TEK_DEALS_API, TEK_DEALS_PAGE_SIZE, tekDealsRequest } from "../shared/tek-deals.js";
 import { godprisHistoryUrl, klarnaPriceHistoryUrl, prisradarHistoryRequest, readGodprisHistorySection, readKlarnaPriceHistory, readPrisradarPriceHistory } from "../shared/deal-price-history.js";
 import type { Logger } from "./logger.js";
 
-export const SOURCE_LIST_URLS = { klarna: KLARNA_DEALS_API, godpris: "https://godpris.no/tilbud?s=popularity", prisradar: "https://prisradar.no/beste-tilbud" };
+export const SOURCE_LIST_URLS = { klarna: KLARNA_DEALS_API, godpris: "https://godpris.no/tilbud?s=popularity", prisradar: "https://prisradar.no/beste-tilbud", tek: TEK_DEALS_API };
 type Source = Exclude<DealSource, "prisjakt">;
 type Candidate = { id: string; name: string; productUrl: string; sourceRank: number; advertisedPrice?: number; priceDrop?: number };
 export type SourceInput = { source: Source; generatedAt: string; logger: Logger; maxProducts?: number; maxPages?: number; requestUrl?: (url: string) => string; timeoutSecs?: number };
@@ -30,7 +31,7 @@ export async function fetchProductDealSource(input: SourceInput): Promise<Produc
   const pages = Math.max(1, Math.min(3, Number.isFinite(input.maxPages) ? Math.trunc(input.maxPages!) : 3));
   const candidates = new Set<string>();
   const deals: ProductDeal[] = [];
-  let listed = 0, failures = 0, listingFailed = false, rankOffset = 0;
+  let listed = 0, tekProducts = 0, failures = 0, listingFailed = false, rankOffset = 0;
   const configuration = new Configuration();
   configuration.useStorageClient(new MemoryStorage({ persistStorage: false }));
   const crawler = new CheerioCrawler({
@@ -56,7 +57,7 @@ export async function fetchProductDealSource(input: SourceInput): Promise<Produc
       if (request.userData.kind === "detail") {
         const candidate = request.userData.candidate as Candidate;
         const deal = input.source === "klarna" ? readKlarnaDeal(candidate as KlarnaDealCandidate, JSON.parse(html), input.generatedAt)
-          : readOtherDealPage(input.source, html, candidate, input.generatedAt);
+          : input.source === "tek" ? undefined : readOtherDealPage(input.source, html, candidate, input.generatedAt);
         if (deal) {
           deals.push(deal);
           const history = historyRequest(deal, candidate.id, deals.length - 1);
@@ -64,8 +65,17 @@ export async function fetchProductDealSource(input: SourceInput): Promise<Produc
         }
         return;
       }
-      listed++;
       const offset = Number(request.userData.offset ?? 0);
+      if (input.source === "tek") {
+        // The list has the whole offer; there are no detail pages. A list without usable deals is a valid answer.
+        const page = readTekDeals(JSON.parse(html), input.generatedAt, offset);
+        listed++;
+        tekProducts += page.listed;
+        for (const deal of page.deals) if (deals.length < maxProducts && !candidates.has(deal.id)) { candidates.add(deal.id); deals.push(deal); }
+        if (page.listed === TEK_DEALS_PAGE_SIZE && offset / TEK_DEALS_PAGE_SIZE + 1 < pages) await crawler.addRequests([listingRequest(offset + TEK_DEALS_PAGE_SIZE)]);
+        return;
+      }
+      listed++;
       // Ranks continue across pages (Klarna's come with the offset already).
       const rows = input.source === "klarna" ? readKlarnaDealCandidates(JSON.parse(html), offset)
         : readListCandidates(input.source, $).map((row) => ({ ...row, sourceRank: row.sourceRank + rankOffset }));
@@ -98,6 +108,10 @@ export async function fetchProductDealSource(input: SourceInput): Promise<Produc
     return graphql ? new Request({ url: input.requestUrl?.(graphql.url) ?? graphql.url, method: "POST", payload: graphql.body, headers: { "Content-Type": "application/json", Accept: "application/json", Origin: "https://prisradar.no" }, uniqueKey: `history:prisradar:${candidateId}`, userData }) : undefined;
   }
   function listingRequest(offset = 0): Request {
+    if (input.source === "tek") {
+      const { url, body } = tekDealsRequest(offset);
+      return new Request({ url: input.requestUrl?.(url) ?? url, method: "POST", payload: body, headers: { "Content-Type": "application/json", Accept: "application/json" }, userData: { kind: "list", offset }, uniqueKey: `list:tek:${offset}` });
+    }
     const url = new URL(SOURCE_LIST_URLS[input.source]);
     // Prisradar pages with ?page=2, 3 …; `offset` is the zero-based page there.
     if (input.source !== "klarna" && offset > 0) url.searchParams.set("page", String(offset + 1));
@@ -105,6 +119,10 @@ export async function fetchProductDealSource(input: SourceInput): Promise<Produc
     return new Request({ url: input.requestUrl?.(url.href) ?? url.href, userData: { kind: "list", offset }, uniqueKey: `list:${input.source}:${offset}` });
   }
   await crawler.run([listingRequest()]);
+  if (input.source === "tek" && listed && !listingFailed) {
+    input.logger.info(`tek deals: ${deals.length}/${tekProducts} products in stock with a pre-price and without a mobile subscription`);
+    return deals;
+  }
   if (!listed || listingFailed || !deals.length) throw new Error(`${input.source} deals: ${listed} listing pages, ${candidates.size} candidates, ${deals.length} verified deals, ${failures} failed requests`);
   input.logger.info(`${input.source} deals: ${deals.length}/${candidates.size} verified in-stock offers (${failures} failed requests)`);
   return deals.sort((a, b) => a.sourceRank - b.sourceRank);

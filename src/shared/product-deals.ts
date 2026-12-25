@@ -4,7 +4,7 @@ import { getPrisjaktDealGroup, type PrisjaktDeal } from "./prisjakt-deals.js";
 import { isPlausibleDealLow } from "./deal-price-history.js";
 import { getProductTitleMatchTokens } from "./product-title-match.js";
 
-export const DEAL_SOURCES = ["prisjakt", "klarna", "prisradar", "godpris"] as const;
+export const DEAL_SOURCES = ["prisjakt", "klarna", "prisradar", "godpris", "tek"] as const;
 export type DealSource = typeof DEAL_SOURCES[number];
 export type ProductDeal = PrisjaktDeal & {
   source: DealSource;
@@ -27,7 +27,8 @@ export type ProductDealsCatalog = {
 
 // Prisjakt and Klarna rank their lists by measured price drops and popularity across far more
 // products, so they weigh slightly more; Godpris and Prisradar still interleave near the top.
-const weight: Record<DealSource, number> = { prisjakt: 1, klarna: 1, prisradar: 0.85, godpris: 0.85 };
+// Tek.no lists a handful of products by update time, not popularity, so its order counts for less.
+const weight: Record<DealSource, number> = { prisjakt: 1, klarna: 1, prisradar: 0.85, godpris: 0.85, tek: 0.7 };
 function identityTokens(deal: ProductDeal): string {
   const category = getProductTitleMatchTokens(deal.category ?? "");
   return getProductTitleMatchTokens(deal.name).filter(token => !category.some(word => token.length >= 6 && (word === token || word === `${token}e` || word === `${token}r` || word === `${token}er`))).sort().join(" ");
@@ -38,6 +39,8 @@ function identityTokens(deal: ProductDeal): string {
  * shared variant guards; broad clothing/size families remain separate. */
 export function isSameDealProduct(a: ProductDeal, b: ProductDeal): boolean {
   if (a.source === b.source) return a.id === b.id && a.productUrl === b.productUrl;
+  // Tek.no's deals carry Prisjakt's product ID, so the same product page is the same product.
+  if (a.productUrl === b.productUrl) return true;
   if (hasProductVariantConflict({ searchTerm: a.name }, b.name) || hasProductVariantConflict({ searchTerm: b.name }, a.name)) return false;
   const codesA = (a.codes ?? []).filter(isValidGtin).map(code => code.padStart(14, "0"));
   const codesB = (b.codes ?? []).filter(isValidGtin).map(code => code.padStart(14, "0"));
@@ -101,7 +104,7 @@ function isProductDeal(value: unknown): value is ProductDeal {
     typeof value.sourceRank !== "number" || !Number.isFinite(value.sourceRank) || value.sourceRank < 1) return false;
   try {
     const url = new URL(value.productUrl);
-    const hosts = { prisjakt: "www.prisjakt.no", klarna: "www.klarna.com", prisradar: "prisradar.no", godpris: "godpris.no" };
+    const hosts = { prisjakt: "www.prisjakt.no", klarna: "www.klarna.com", prisradar: "prisradar.no", godpris: "godpris.no", tek: "www.prisjakt.no" };
     if (url.protocol !== "https:" || url.hostname !== hosts[value.source as DealSource]) return false;
   } catch { return false; }
   return value.shippingAmount === undefined || typeof value.shippingAmount === "number" && Number.isFinite(value.shippingAmount) && value.shippingAmount >= 0;

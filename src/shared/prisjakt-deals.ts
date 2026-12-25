@@ -171,7 +171,7 @@ function amount(value: unknown): number | undefined {
 const DEAL_GROUPS: Array<[string, RegExp]> = [
   ["Jul", /julekalender|julelys/i],
   ["Data og gaming", /tastatur|^pc-|^data$|datamus|grafikkort|skjermkort|bærbar|stasjonær|hovedkort|\(cpu\)|ram-minne|\bssd\b|\bmus\b|musematt|gaming|ratt & pedal|joystick|håndkontroll|playstation|nintendo|xbox|router|skriver|3d-printer|nettbrett/i],
-  ["Lyd, bilde og mobil", /^tv$|hodetelefon|høyttaler|lydplanke|radio|projektor|forsterker|mikrofon|mobiltelefon|smartklokke|aktivitetsmåler|kamera|objektiv|drone|portable batteri/i],
+  ["Lyd, bilde og mobil", /^tv$|hodetelefon|ørepropp|høyttaler|lydplanke|radio|projektor|forsterker|mikrofon|mobiltelefon|smartklokke|aktivitetsmåler|kamera|objektiv|drone|portable batteri/i],
   ["Hvitevarer", /vaskemaskin|tørketromle|oppvaskmaskin|innbyggingsovn|platetopp|kombiskap|kjøleskap|komfyr|mikrobølge|fryser/i],
   ["Sport og friluft", /\bski\b|ski |alpinski|langrenn|sykkel|hodelykt|vannflask|stormkjøkken/i],
   ["Kjøkken", /espresso|kaffe|foodprosessor|kjøkken|mikser|blender|vaffel|airfryer|frityr|iskrem|smørbrød|kniv|gryte|stekepanne|bestikk|^glass$|skål|krus|kanne|karaf|termos|kvern/i],

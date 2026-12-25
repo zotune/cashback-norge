@@ -180,6 +180,11 @@ import {
   type MomondoFlexibleDatePollState,
   readMomondoPassengerPathParts,
   readPanFlightsBaggageFee,
+  readMomondoExtraCheckedBagFee,
+  buildFlightCheckedBagFilter,
+  canFlightSourceMatchCheckedBags,
+  countFlightSeatedPassengers,
+  readFlightCheckedBagCount,
   readSkyscannerFareAttributesParam,
   readSkyscannerMaxStopsParam,
   readTripComTotalDurationRange,
@@ -476,6 +481,7 @@ type FlightSearchFilterState = {
   maxStops?: number;
   includeCabinBag?: boolean;
   includeCheckedBag?: boolean;
+  checkedBagCount?: number;
   maxDurationMinutes?: number;
 };
 type FlightAirportData = {
@@ -1195,12 +1201,12 @@ function applyPanFlightsLinkFilters(filters: FlightLinkFilters): void {
   if (filters.maxStops !== undefined) {
     document.querySelector<HTMLInputElement>(`#radiostops${Math.min(filters.maxStops, 3)}`)?.click();
   }
-  const setBagCount = (countSelector: string, plusSelector: string): void => {
-    if ((readNonNegativeIntegerValue(document.querySelector(countSelector)?.textContent?.trim()) ?? 0) >= 1) return;
-    document.querySelector<HTMLElement>(plusSelector)?.click();
+  const setBagCount = (countSelector: string, plusSelector: string, wanted: number): void => {
+    const current = readNonNegativeIntegerValue(document.querySelector(countSelector)?.textContent?.trim()) ?? 0;
+    for (let count = current; count < wanted; count++) document.querySelector<HTMLElement>(plusSelector)?.click();
   };
-  if (filters.includeCabinBag === true) setBagCount("#carryons", ".carrybags .plus");
-  if (filters.includeCheckedBag === true) setBagCount("#checkedluggages", ".checkedbags .plus");
+  setBagCount("#carryons", ".carrybags .plus", filters.includeCabinBag === true ? 1 : 0);
+  setBagCount("#checkedluggages", ".checkedbags .plus", readFlightCheckedBagCount(filters));
 }
 
 // Trip.com speiler ikke filtrene i URL-en. Lenken bruker en-US, så etikettene er engelske;
@@ -2030,7 +2036,10 @@ async function buildFlightPriceMatchSession(): Promise<FlightPriceMatchSession |
     sourceName: "KIWI",
     findOffer: () => findKiwiFlightPriceMatchOffer(flightMeta, routeTitle, cardSearchDetails, fullSearchDetails, airportLookup),
   });
-  return { staticOffers, liveOfferFinders };
+  return {
+    staticOffers: staticOffers.filter((offer) => canFlightSourceMatchCheckedBags(offer.source, flightMeta)),
+    liveOfferFinders: liveOfferFinders.filter((finder) => canFlightSourceMatchCheckedBags(finder.source, flightMeta)),
+  };
 }
 
 async function runFlightLiveOfferFinders(
@@ -2219,7 +2228,7 @@ function withVisibleFlightSearchFilters(meta: FlightSearchMeta): FlightSearchMet
     ...meta,
     ...(meta.maxStops === undefined && filters.maxStops !== undefined ? { maxStops: filters.maxStops } : {}),
     ...(meta.includeCabinBag === undefined && filters.includeCabinBag === true ? { includeCabinBag: true } : {}),
-    ...(meta.includeCheckedBag === undefined && filters.includeCheckedBag === true ? { includeCheckedBag: true } : {}),
+    ...(meta.includeCheckedBag === undefined ? buildFlightCheckedBagFilter(readFlightCheckedBagCount(filters)) : {}),
     ...(meta.maxDurationMinutes === undefined && filters.maxDurationMinutes !== undefined ? { maxDurationMinutes: filters.maxDurationMinutes } : {}),
   };
 }
@@ -2285,7 +2294,7 @@ function readVisibleFlightSearchFilterState(): FlightSearchFilterState {
   }
   if (parsedUrl !== undefined && isPanFlightsSearchPage(parsedUrl)) {
     if ((readNonNegativeIntegerValue(document.getElementById("carryons")?.textContent?.trim()) ?? 0) > 0) state.includeCabinBag = true;
-    if ((readNonNegativeIntegerValue(document.getElementById("checkedluggages")?.textContent?.trim()) ?? 0) > 0) state.includeCheckedBag = true;
+    Object.assign(state, buildFlightCheckedBagFilter(readNonNegativeIntegerValue(document.getElementById("checkedluggages")?.textContent?.trim())));
     // Varighet per etappe: feltet viser "Alle" eller "Mindre enn 22 timer"; håndtaket står på 100 % uten grense.
     const durationHandle = document.querySelector<HTMLElement>("#routedur-slider-range .ui-slider-handle");
     const durationHours = readPositiveIntegerValue(
@@ -4038,6 +4047,8 @@ async function readCurrentPanFlightsPageOfferCandidates(
 ): Promise<PanFlightsOfferCandidate[]> {
   // Radene står i sidens sortering, mens tilbudet bygges fra PanFlights' «Beste».
   if (readActiveFlightSortMode() !== "best") return [];
+  // Er gebyret for koffert nummer to ukjent, viser raden billettprisen uten bagasje. Bare API-et sier hva som er med.
+  if (readFlightCheckedBagCount(flightMeta) > 1) return [];
   const stateCandidates = await readCurrentPanFlightsPageStateOfferCandidates(flightMeta, resultUrl);
   return stateCandidates.length > 0
     ? stateCandidates
@@ -4528,7 +4539,7 @@ function buildPanFlightsFlightSearchPayload(
     infants: String(flightMeta.infants),
     class: buildPanFlightsCabinClass(flightMeta),
     carryons: flightMeta.includeCabinBag === true ? 1 : 0,
-    checkedluggages: flightMeta.includeCheckedBag === true ? 1 : 0,
+    checkedluggages: readFlightCheckedBagCount(flightMeta),
     airlines: "",
     airports: "",
     endairports: "",
@@ -7939,16 +7950,17 @@ function collectMomondoFlightOfferCandidates(
 
     // Én rad per itinerær (som momondos egen liste); første bookingOption er prisen kortet viser.
     for (const bookingOption of bookingOptions) {
-      const amount = useDisplayPrices
+      const ticketAmount = useDisplayPrices
         ? readMomondoBookingOptionDisplayAmount(bookingOption)
         : readMomondoBookingOptionAmount(bookingOption);
-      if (amount === undefined) continue;
-
       const currency = (
         useDisplayPrices
           ? readMomondoBookingOptionDisplayCurrency(bookingOption)
           : readMomondoBookingOptionCurrency(bookingOption)
       ) ?? "NOK";
+      const extraBagFee = readMomondoExtraCheckedBagFee(bookingOption, flightMeta, currency);
+      if (ticketAmount === undefined || extraBagFee === undefined) continue;
+      const amount = ticketAmount + extraBagFee * countFlightSeatedPassengers(flightMeta);
       const luggageSummary = formatMomondoFlightLuggageSummary(bookingOption);
       const platform = [tripSummary, luggageSummary]
         .filter((part): part is string => part !== undefined && part.length > 0)
@@ -10180,9 +10192,14 @@ function formatFlightStopsFilterText(flightMeta: FlightSearchMeta): string | und
 function formatFlightBaggageFilterText(flightMeta: FlightSearchMeta): string | undefined {
   const parts = [
     flightMeta.includeCabinBag === true ? "håndbagasje" : undefined,
-    flightMeta.includeCheckedBag === true ? "innsjekket bagasje" : undefined,
+    flightMeta.includeCheckedBag === true ? formatFlightCheckedBagText(flightMeta) : undefined,
   ].filter((part): part is string => part !== undefined);
   return parts.length > 0 ? `m/${parts.join(" + ")}` : undefined;
+}
+
+function formatFlightCheckedBagText(flightMeta: FlightSearchMeta): string {
+  const count = readFlightCheckedBagCount(flightMeta);
+  return count > 1 ? `${count} innsjekkede kofferter` : "innsjekket bagasje";
 }
 
 function formatFlightDurationFilterText(flightMeta: FlightSearchMeta): string | undefined {
@@ -10242,7 +10259,11 @@ function buildFlightFilterChips(flightMeta: FlightSearchMeta, shadowRoot: Shadow
       ? [{ iconSvg: FLIGHT_CABIN_BAG_ICON_SVG, text: "1", tip: "1 håndbagasje per reisende" }]
       : []),
     ...(flightMeta.includeCheckedBag === true
-      ? [{ iconSvg: FLIGHT_CHECKED_BAG_ICON_SVG, text: "1", tip: "1 innsjekket bagasje per reisende" }]
+      ? [{
+        iconSvg: FLIGHT_CHECKED_BAG_ICON_SVG,
+        text: String(readFlightCheckedBagCount(flightMeta)),
+        tip: `${readFlightCheckedBagCount(flightMeta) > 1 ? formatFlightCheckedBagText(flightMeta) : "1 innsjekket bagasje"} per reisende`,
+      }]
       : []),
     ...(flightMeta.maxStops !== undefined
       ? [{ iconSvg: FLIGHT_STOPS_ICON_SVG, text: flightMeta.maxStops === 0 ? "Direkte" : `≤${flightMeta.maxStops}`, tip: formatFlightStopsFilterText(flightMeta) ?? "" }]
@@ -10290,7 +10311,7 @@ function buildFlightSearchMetaKey(flightMeta: FlightSearchMeta): string {
     flightMeta.cabinClass ?? "",
     flightMeta.maxStops ?? "",
     flightMeta.includeCabinBag === true ? "hb" : "",
-    flightMeta.includeCheckedBag === true ? "cb" : "",
+    flightMeta.includeCheckedBag === true ? `cb${flightMeta.checkedBagCount ?? ""}` : "",
     flightMeta.maxDurationMinutes ?? "",
     flightMeta.dateFlex !== undefined ? formatFlightDateFlexDays(flightMeta.dateFlex, true) : "",
   ].join("|");

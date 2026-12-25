@@ -58,8 +58,8 @@
 <div class="fixed-footer">
   <div class="tip-line"></div>
 </div>
-<script src="/shared-data.js?v=10"></script>
-<script src="/offer-list.js?v=10"></script>
+<script src="/shared-data.js?v=11"></script>
+<script src="/offer-list.js?v=11"></script>
 <script>
 // Only our daily snapshot is read here. Product/source links open on explicit click.
 const { getPrisjaktDealGroup, PRISJAKT_DEAL_GROUPS, PROVIDER_NAMES, formatKr, fillExtraCashbackPanel } = window.SHARED;
@@ -94,7 +94,8 @@ function productItem(deal) {
     // product photo then loads straight from godpris.no in the browser (no proxy, no referrer).
     ...(deal.imageUrl?.startsWith("/offer-images/") ? { imageUrl: deal.imageUrl, copyImageUrl: deal.imageUrl }
       : source === "godpris" && /^https:\/\/godpris\.no\/images\//.test(deal.imageSourceUrl || "") ? { imageUrl: deal.imageSourceUrl } : {}),
-    link: { url: deal.productUrl, label: `Se butikker og prishistorikk hos ${label}` },
+    // Tek.no's deals are Prisjakt offers and open Prisjakt's product page.
+    link: { url: deal.productUrl, label: `Se butikker og prishistorikk hos ${source === "tek" ? PROVIDER_NAMES.prisjakt : label}` },
     ...(deal.validTo ? { validTo: deal.validTo } : {}),
   };
 }

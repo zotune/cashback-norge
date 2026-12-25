@@ -3,6 +3,8 @@ import { test } from "node:test";
 import {
   applyFlightSortMode,
   buildFinnFlightSearchUrl,
+  canFlightSourceMatchCheckedBags,
+  readMomondoExtraCheckedBagFee,
   buildFlightLinkFiltersValue,
   buildFlightSortUrlValue,
   buildKiwiFlightSearchUrl,
@@ -287,6 +289,70 @@ test("adds PanFlights bag fees per seated passenger and rejects unknown fees", (
   assert.equal(readPanFlightsBaggageFee({ 1: -1, bin: 0 }, meta({ includeCheckedBag: true })), undefined);
   assert.equal(readPanFlightsBaggageFee(undefined, meta({ includeCabinBag: true })), undefined);
   assert.equal(readPanFlightsBaggageFee({ unit: "pcs", amount: 1 }, meta({ includeCheckedBag: true })), 0);
+});
+
+test("keeps two checked bags through normalization, link filters and each source's URL", () => {
+  const two = meta({ includeCabinBag: true, includeCheckedBag: true, checkedBagCount: 2 });
+  assert.equal(normalizeFlightSearchMeta(two)?.checkedBagCount, 2);
+  assert.equal(normalizeFlightSearchMeta({ ...two, checkedBagCount: 7 })?.checkedBagCount, 2);
+  // Én koffert er standard og skal gi samme søk som før, uten eget antall.
+  assert.equal("checkedBagCount" in normalizeFlightSearchMeta({ ...two, checkedBagCount: 1 })!, false);
+  const { includeCheckedBag: _includeCheckedBag, ...unchecked } = two;
+  assert.equal("checkedBagCount" in normalizeFlightSearchMeta(unchecked)!, false);
+
+  assert.equal(buildFlightLinkFiltersValue(two), "cabin,checked:2");
+  assert.deepEqual(
+    readFlightLinkFilters(new URL("https://panflights.com/?cbvFilters=cabin,checked:2")),
+    { includeCabinBag: true, includeCheckedBag: true, checkedBagCount: 2 },
+  );
+  assert.deepEqual(readFlightLinkFilters(new URL("https://panflights.com/?cbvFilters=checked")), { includeCheckedBag: true });
+  assert.deepEqual(readFlightLinkFilters(new URL("https://panflights.com/?cbvFilters=checked:0")), {});
+
+  assert.equal(new URL(buildKiwiFlightSearchUrl({ ...two, adults: 2, children: 1 })).searchParams.get("bags"), "1.2_1.2-1.2");
+  assert.deepEqual(readKiwiBagsParam("1.2"), { includeCabinBag: true, includeCheckedBag: true, checkedBagCount: 2 });
+  // momondo har bare av/på; cfc=2 får siden til å fjerne filteret.
+  assert.equal(buildMomondoFlightFilterValue(two), "bfc=1;cfc=1");
+  assert.deepEqual(readMomondoFlightFilters(new URL("https://www.momondo.no/?fs=cfc%3D1")), { includeCheckedBag: true });
+});
+
+test("only matches prices that cover both checked bags", () => {
+  const one = meta({ includeCabinBag: true, includeCheckedBag: true });
+  const two = meta({ includeCabinBag: true, includeCheckedBag: true, checkedBagCount: 2 });
+  // Kilder uten valg for to kofferter vises bare når søket gjelder høyst én.
+  for (const source of ["finnreise", "tripcom"]) {
+    assert.equal(canFlightSourceMatchCheckedBags(source, two), false, source);
+    assert.equal(canFlightSourceMatchCheckedBags(source, one), true, source);
+    assert.equal(canFlightSourceMatchCheckedBags(source, meta()), true, source);
+  }
+  for (const source of ["panflights", "momondo", "skyscanner", "kiwi", "googleflights"]) assert.equal(canFlightSourceMatchCheckedBags(source, two), true, source);
+
+  // Skyscanner oppgir antall kofferter i prisen (OSL–LOS 2026-12-25).
+  const skyscanner = (pieces?: number) => ({
+    fareAttributes: {
+      cabinBaggage: { assessment: "INCLUDED", pieces: 1 },
+      checkedBaggage: { assessment: "INCLUDED", ...(pieces !== undefined ? { pieces } : {}) },
+    },
+  });
+  assert.deepEqual([2, 1, undefined].map((pieces) => isSkyscannerPricingOptionMatchingBaggage(skyscanner(pieces), two)), [true, false, false]);
+  assert.deepEqual([2, 1, undefined].map((pieces) => isSkyscannerPricingOptionMatchingBaggage(skyscanner(pieces), one)), [true, true, true]);
+
+  // baggage["2"] er samlet for to kofferter, ikke tillegget for nummer to.
+  assert.equal(readPanFlightsBaggageFee({ 1: 287.3, 2: 795.6, bin: 361.4 }, two), 1157);
+  assert.equal(readPanFlightsBaggageFee({ 1: 287.3, bin: 361.4 }, two), undefined);
+  assert.equal(readPanFlightsBaggageFee({ 1: 287.3, 2: -1, bin: 361.4 }, two), undefined);
+  assert.equal(readPanFlightsBaggageFee({ bin: 0, unit: "pcs", amount: 2 }, two), 0);
+  assert.equal(readPanFlightsBaggageFee({ bin: 0, unit: "pcs", amount: 1 }, two), undefined);
+
+  // OSL–STN hos Ryanair og en selger uten kjent gebyr, fra momondos poll 2026-12-25.
+  const option = (secondBag: unknown) => ({ fees: { checkedBagData: { status: "INCLUDED", secondBag } } });
+  const fee = (price: unknown, currency = "NOK") => option({ status: "FEE", displayPrice: { price, currency } });
+  assert.equal(readMomondoExtraCheckedBagFee(fee(644), two, "NOK"), 644);
+  assert.equal(readMomondoExtraCheckedBagFee(fee(55, "EUR"), two, "NOK"), undefined);
+  assert.equal(readMomondoExtraCheckedBagFee(option({ status: "FEE" }), two, "NOK"), undefined);
+  assert.equal(readMomondoExtraCheckedBagFee(option({ status: "INCLUDED" }), two, "NOK"), 0);
+  assert.equal(readMomondoExtraCheckedBagFee(option({ status: "UNKNOWN" }), two, "NOK"), undefined);
+  assert.equal(readMomondoExtraCheckedBagFee({}, two, "NOK"), undefined);
+  assert.equal(readMomondoExtraCheckedBagFee(option({ status: "UNKNOWN" }), one, "NOK"), 0);
 });
 
 test("builds and reads momondo passenger paths, filters and flexible dates", () => {

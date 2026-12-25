@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         cashbacknorge.no
 // @namespace    https://cashbacknorge.no/
-// @version      1797683606
+// @version      1798236756
 // @description  Vis cashback-tilbud automatisk på norske nettbutikker
 // @author       zotune
 // @icon         https://cashbacknorge.no/favicon.png?v=quokka-1
@@ -2364,7 +2364,7 @@ query OfferList($productId: Int!) {
   }
   const version$1 = 1;
   const source$1 = "https://www.tek.no/mobilabonnement/api";
-  const generatedAt$1 = "2026-12-09T19:42:11.314Z";
+  const generatedAt$1 = "2026-12-22T13:13:03.845Z";
   const suppliers$1 = [{ "id": 5, "name": "Chilimobil", "hostname": "chilimobil.no", "path": "/", "supplierUrl": "https://chilimobil.no/", "evidence": "tek-destination" }, { "id": 6, "name": "Fjordkraft Mobil", "hostname": "fjordkraft.no", "path": "/mobil", "supplierUrl": "https://fjordkraft.no/mobil/", "evidence": "tek-destination" }, { "id": 1, "name": "Happybytes", "hostname": "happybytes.no", "path": "/", "supplierUrl": "https://happybytes.no/", "evidence": "tek-destination" }, { "id": 7, "name": "Ice", "hostname": "ice.no", "path": "/", "supplierUrl": "https://ice.no/", "evidence": "tek-destination" }, { "id": 9, "name": "MyCall", "hostname": "mycall.no", "path": "/", "evidence": "verified-site", "supplierUrl": "https://mycall.no/" }, { "id": 10, "name": "OneCall", "hostname": "onecall.no", "path": "/", "supplierUrl": "https://onecall.no/", "evidence": "tek-destination" }, { "id": 24, "name": "PlussMobil", "hostname": "plussmobil.no", "path": "/", "supplierUrl": "https://plussmobil.no/", "evidence": "tek-destination" }, { "id": 12, "name": "Saga Mobil", "hostname": "sagamobil.no", "path": "/", "supplierUrl": "https://sagamobil.no/", "evidence": "tek-destination" }, { "id": 14, "name": "Talkmore", "hostname": "talkmore.no", "path": "/", "supplierUrl": "https://talkmore.no/", "evidence": "tek-destination" }, { "id": 4, "name": "Telia", "hostname": "telia.no", "path": "/", "supplierUrl": "https://telia.no/", "evidence": "tek-destination" }, { "id": 27, "name": "Verimo", "hostname": "verimo.no", "path": "/", "supplierUrl": "https://verimo.no/", "evidence": "tek-destination" }, { "id": 26, "name": "Trøndermobil", "hostname": "xn--trndermobil-hgb.no", "path": "/", "supplierUrl": "https://xn--trndermobil-hgb.no/", "evidence": "tek-destination" }, { "id": 11, "name": "Xplora", "hostname": "xplora.com", "path": "/", "evidence": "verified-site", "supplierUrl": "https://xplora.com/" }, { "id": 11, "name": "Xplora", "hostname": "xplora.no", "path": "/", "evidence": "verified-site", "supplierUrl": "https://xplora.no/" }];
   const bundled$1 = {
     version: version$1,
@@ -4459,7 +4459,7 @@ query OfferList($productId: Int!) {
     }
   }
   const version = 1;
-  const generatedAt = "2026-12-10T11:59:47.646Z";
+  const generatedAt = "2026-12-24T12:58:23.257Z";
   const source = "https://strom-api.forbrukerradet.no/products/grid/5?yearlyKwhConsumption=14400&norgespris=true&consumptionCode=35";
   const suppliers = [{ "id": 10060, "name": "Agva Kraft", "hostname": "agva.no", "supplierUrl": "https://www.agva.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10134, "name": "Austevoll Kraftlag SA", "hostname": "akkraft.no", "supplierUrl": "https://akkraft.no/prisliste-aktive-avtaler/", "evidence": "reported-pricelist" }, { "id": 10099, "name": "Bærum Energiomsetning AS", "hostname": "baerumenergi.no", "supplierUrl": "https://baerumenergi.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10042, "name": "Bodø Energi Kraftsalg AS", "hostname": "bodoenergi.no", "supplierUrl": "https://bodoenergi.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10148, "name": "Cheap Energy Norge AS", "hostname": "cheapenergy.no", "supplierUrl": "https://cheapenergy.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10070, "name": "Dalane Energisalg AS", "hostname": "dalane-energi.no", "supplierUrl": "https://dalane-energi.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10064, "name": "Dragefossen AS", "hostname": "dragefossen.no", "supplierUrl": "https://dragefossen.no/strom/stromavtaler/prisliste-dr/", "evidence": "reported-pricelist" }, { "id": 10089, "name": "Drangedal Kraft AS", "hostname": "drangedalkraft.no", "supplierUrl": "https://www.drangedalkraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10015, "name": "Eidefoss Strøm AS", "hostname": "eidefoss.no", "supplierUrl": "https://www.eidefoss.no/prisliste/category1226.html", "evidence": "reported-pricelist" }, { "id": 10100, "name": "Eiker Strøm AS", "hostname": "eikerenergi.no", "supplierUrl": "https://eikerenergi.no/wp-content/uploads/2026/06/Prisliste-Strom-17.06.26.pdf", "evidence": "reported-pricelist" }, { "id": 10143, "name": "Eletra Energy AS", "hostname": "eletra-energy.com", "supplierUrl": "https://www.eletra-energy.com/no/stroemavtaler/prisoversikt/", "evidence": "reported-pricelist" }, { "id": 10149, "name": "Energihuset Marked AS", "hostname": "energihuset.net", "supplierUrl": "https://energihuset.net/", "evidence": "reported-pricelist" }, { "id": 10058, "name": "Fitjar Kraftlag SA", "hostname": "fitjar-kraftlag.no", "supplierUrl": "https://www.fitjar-kraftlag.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10049, "name": "Fjordkraft AS", "hostname": "fjordkraft.no", "supplierUrl": "https://www.fjordkraft.no/strom/stromavtale/prisliste/", "evidence": "reported-pricelist" }, { "id": 10136, "name": "Folkekraft", "hostname": "folkekraft.no", "supplierUrl": "https://folkekraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10030, "name": "Fortum", "hostname": "fortum.com", "supplierUrl": "https://www.fortum.com/no/strom/stromavtale/prisliste", "evidence": "reported-pricelist" }, { "id": 10036, "name": "FosenKraft Energi", "hostname": "fosenenergi.no", "supplierUrl": "https://fosenenergi.no/prisoversikt/", "evidence": "reported-pricelist" }, { "id": 10044, "name": "Gudbrandsdal Energi AS", "hostname": "ge.no", "supplierUrl": "https://www.ge.no/kraftavtaler/priser-pa-aktive-kraftavtaler", "evidence": "reported-pricelist" }, { "id": 10151, "name": "GrasrotEnergi AS", "hostname": "grasrotenergi.no", "supplierUrl": "https://www.grasrotenergi.no/", "evidence": "reported-pricelist" }, { "id": 10120, "name": "Hardanger Energi AS", "hostname": "hardangerenergi.no", "supplierUrl": "https://hardangerenergi.no/privat/straumavtalar", "evidence": "verified-offer-page" }, { "id": 10025, "name": "Helgeland Kraft Strøm AS", "hostname": "helgelandkraft.no", "supplierUrl": "https://www.helgelandkraft.no/strom/privat/stromavtaler/prisliste/", "evidence": "reported-pricelist" }, { "id": 10047, "name": "Haugaland Kraft Energi AS", "hostname": "hkraft.no", "supplierUrl": "https://hkraft.no/strom/prisliste-stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10017, "name": "Hurum Kraft AS", "hostname": "hurumkraft.no", "supplierUrl": "https://hurumkraft.no/vare-aktive-stromavtaler/", "evidence": "verified-offer-page" }, { "id": 10147, "name": "Husleiestrøm AS", "hostname": "husleiestrom.no", "supplierUrl": "https://www.husleiestrom.no/", "evidence": "reported-pricelist" }, { "id": 10063, "name": "Ishavskraft AS", "hostname": "ishavskraft.no", "supplierUrl": "https://www.ishavskraft.no/alle-avtaler", "evidence": "reported-pricelist" }, { "id": 10005, "name": "Istad Kraft AS", "hostname": "istadkraft.no", "supplierUrl": "https://www.istadkraft.no/prisliste-istad-kraft-privat", "evidence": "reported-pricelist" }, { "id": 10146, "name": "Jærkraft AS", "hostname": "jaerkraft.no", "supplierUrl": "https://jaerkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10096, "name": "Kilden Kraft AS", "hostname": "kildenkraft.no", "supplierUrl": "https://kildenkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10117, "name": "Klarkraft AS", "hostname": "klarkraft.no", "supplierUrl": "https://klarkraft.no/nyheter/alle-str%C3%B8mavtaler", "evidence": "reported-pricelist" }, { "id": 10072, "name": "Kraftriket AS", "hostname": "kraftriket.no", "supplierUrl": "https://www.kraftriket.no/privat/stromavtaler/prisliste/", "evidence": "reported-pricelist" }, { "id": 10016, "name": "Kvam Kraftverk AS", "hostname": "kvam-kraftverk.no", "supplierUrl": "https://www.kvam-kraftverk.no/prisliste-aktive-avtalar", "evidence": "reported-pricelist" }, { "id": 10066, "name": "Luster Energi AS", "hostname": "lusterenergi.no", "supplierUrl": "https://www.lusterenergi.no/kunde", "evidence": "reported-pricelist" }, { "id": 10013, "name": "Lyse Energi AS", "hostname": "lyse.no", "supplierUrl": "https://www.lyse.no/kundeservice/artikler/10968664267665-utg%C3%A5tte-avtaler", "evidence": "reported-pricelist" }, { "id": 10075, "name": "Midt Energi AS", "hostname": "midtenergi.no", "supplierUrl": "https://midtenergi.no/prisliste-stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10133, "name": "Motkraft AS", "hostname": "motkraft.no", "supplierUrl": "https://www.motkraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10043, "name": "NEAS AS", "hostname": "neas.no", "supplierUrl": "https://neas.no/strom/prisliste-stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10124, "name": "Notodden Energi AS", "hostname": "notodden-energi.no", "supplierUrl": "https://notodden-energi.no/strom/prisliste-stromavtaler", "evidence": "reported-pricelist" }, { "id": 10076, "name": "NTE Marked AS", "hostname": "nte.no", "supplierUrl": "https://nte.no/strom/prisliste/", "evidence": "reported-pricelist" }, { "id": 10123, "name": "Polar Kraft AS", "hostname": "polarkraft.no", "supplierUrl": "https://polarkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10037, "name": "Rauma Energi AS", "hostname": "rauma-energi.no", "supplierUrl": "https://www.rauma-energi.no/strom-privat", "evidence": "reported-pricelist" }, { "id": 10093, "name": "REN Røros Strøm AS", "hostname": "renroros.no", "supplierUrl": "https://renroros.no/bestill-strom/prisliste-strom/", "evidence": "reported-pricelist" }, { "id": 10129, "name": "RK Energi og Fiber As", "hostname": "rissakraftlag.no", "supplierUrl": "https://www.rissakraftlag.no/stromavtaler/", "evidence": "reported-pricelist" }, { "id": 10130, "name": "Saga Energi AS", "hostname": "sagaenergi.no", "supplierUrl": "https://sagaenergi.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10080, "name": "SkandiaEnergi", "hostname": "skandiaenergi.no", "supplierUrl": "https://skandiaenergi.no/prisoversiktalle-avtaler", "evidence": "reported-pricelist" }, { "id": 10112, "name": "Smart Energi", "hostname": "smartenergi.com", "supplierUrl": "https://www.smartenergi.com/stromavtaler-prisliste/", "evidence": "reported-pricelist" }, { "id": 10087, "name": "Sodvin AS", "hostname": "sodvin.no", "supplierUrl": "https://www.sodvin.no/hubfs/Prisliste%20str%C3%B8m_01.03.26-1.pdf", "evidence": "reported-pricelist" }, { "id": 10052, "name": "Strøyma AS", "hostname": "stroyma.no", "supplierUrl": "https://www.stroyma.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10008, "name": "Sunndal Energi AS", "hostname": "sunndalenergi.no", "supplierUrl": "https://www.sunndalenergi.no/stroem/prisliste/", "evidence": "reported-pricelist" }, { "id": 10040, "name": "Svorka AS", "hostname": "svorka.no", "supplierUrl": "https://svorka.no/artikler/prisliste-stroem/", "evidence": "reported-pricelist" }, { "id": 10141, "name": "Telemark Kraft AS", "hostname": "telemarkkraft.no", "supplierUrl": "https://telemarkkraft.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10095, "name": "Tibber", "hostname": "tibber.com", "supplierUrl": "https://tibber.com/no/smart-stromavtale", "evidence": "reported-pricelist" }, { "id": 10069, "name": "TrøndelagKraft AS", "hostname": "trondelagkraft.no", "supplierUrl": "https://www.trondelagkraft.no/strom/stromavtaler/prisliste/", "evidence": "reported-pricelist" }, { "id": 10039, "name": "Ustekveikja Energi AS", "hostname": "ustekveikja.no", "supplierUrl": "https://ustekveikja.no/prisliste/", "evidence": "reported-pricelist" }, { "id": 10046, "name": "Varanger KraftMarked AS", "hostname": "varanger-kraftmarked.no", "supplierUrl": "https://www.varanger-kraftmarked.no/stromavtaler/prisliste", "evidence": "reported-pricelist" }, { "id": 10150, "name": "VENI Metering AS", "hostname": "venimetering.no", "supplierUrl": "https://www.venimetering.no/leietakere/", "evidence": "reported-pricelist" }, { "id": 10118, "name": "VEV Romerike AS", "hostname": "vevromerike.no", "supplierUrl": "https://www.vevromerike.no/s/stromavtaleprivatkunder", "evidence": "reported-pricelist" }, { "id": 10115, "name": "Vibb AS", "hostname": "vibb.no", "supplierUrl": "https://vibb.no/strom/", "evidence": "reported-pricelist" }, { "id": 10137, "name": "Viddakraft AS", "hostname": "viddakraft.no", "supplierUrl": "https://www.viddakraft.no/prisliste", "evidence": "reported-pricelist" }, { "id": 10140, "name": "VOKKS Kraft AS", "hostname": "vokkskraft.no", "supplierUrl": "https://www.vokkskraft.no/prisliste-2", "evidence": "reported-pricelist" }, { "id": 10128, "name": "Voss Energi Kraft AS", "hostname": "vossenergi.no", "supplierUrl": "https://www.vossenergi.no/straumavtalar", "evidence": "reported-pricelist" }, { "id": 10127, "name": "Vest-Telemark Kraftlag AS", "hostname": "vtk.no", "supplierUrl": "https://www.vtk.no/getfile.php/134256-1768372292/vtk.no/Dokument/Kraftsalg/Prisliste%20hjemmeside%2020260113.pdf", "evidence": "reported-pricelist" }, { "id": 10131, "name": "Wattn AS", "hostname": "wattn.no", "supplierUrl": "https://wattn.no/privat/strom/prisliste", "evidence": "reported-pricelist" }];
   const bundled = {
@@ -7740,7 +7740,7 @@ query SearchSuggestions($query: String!, $category: Int) {
   const DEAL_GROUPS = [
     ["Jul", /julekalender|julelys/i],
     ["Data og gaming", /tastatur|^pc-|^data$|datamus|grafikkort|skjermkort|bærbar|stasjonær|hovedkort|\(cpu\)|ram-minne|\bssd\b|\bmus\b|musematt|gaming|ratt & pedal|joystick|håndkontroll|playstation|nintendo|xbox|router|skriver|3d-printer|nettbrett/i],
-    ["Lyd, bilde og mobil", /^tv$|hodetelefon|høyttaler|lydplanke|radio|projektor|forsterker|mikrofon|mobiltelefon|smartklokke|aktivitetsmåler|kamera|objektiv|drone|portable batteri/i],
+    ["Lyd, bilde og mobil", /^tv$|hodetelefon|ørepropp|høyttaler|lydplanke|radio|projektor|forsterker|mikrofon|mobiltelefon|smartklokke|aktivitetsmåler|kamera|objektiv|drone|portable batteri/i],
     ["Hvitevarer", /vaskemaskin|tørketromle|oppvaskmaskin|innbyggingsovn|platetopp|kombiskap|kjøleskap|komfyr|mikrobølge|fryser/i],
     ["Sport og friluft", /\bski\b|ski |alpinski|langrenn|sykkel|hodelykt|vannflask|stormkjøkken/i],
     ["Kjøkken", /espresso|kaffe|foodprosessor|kjøkken|mikser|blender|vaffel|airfryer|frityr|iskrem|smørbrød|kniv|gryte|stekepanne|bestikk|^glass$|skål|krus|kanne|karaf|termos|kvern/i],
@@ -9084,7 +9084,7 @@ query SearchSuggestions($query: String!, $category: Int) {
       ...meta.cabinClass !== void 0 ? { cabinClass: meta.cabinClass } : {},
       ...meta.maxStops !== void 0 ? { maxStops: Math.max(0, Math.min(3, Math.trunc(meta.maxStops))) } : {},
       ...meta.includeCabinBag === true ? { includeCabinBag: true } : {},
-      ...meta.includeCheckedBag === true ? { includeCheckedBag: true } : {},
+      ...meta.includeCheckedBag === true ? buildFlightCheckedBagFilter(meta.checkedBagCount ?? 1) : {},
       ...meta.maxDurationMinutes !== void 0 && meta.maxDurationMinutes > 0 ? { maxDurationMinutes: Math.round(meta.maxDurationMinutes) } : {},
       ...meta.dateFlex !== void 0 ? { dateFlex: meta.dateFlex } : {}
     };
@@ -9095,6 +9095,17 @@ query SearchSuggestions($query: String!, $category: Int) {
   }
   function readFlightChildAges(flightMeta) {
     return flightMeta.childAges ?? Array.from({ length: flightMeta.children }, () => FLIGHT_DEFAULT_CHILD_AGE);
+  }
+  const FLIGHT_MAX_CHECKED_BAGS = 2;
+  function readFlightCheckedBagCount(flightMeta) {
+    return flightMeta.includeCheckedBag === true ? flightMeta.checkedBagCount ?? 1 : 0;
+  }
+  function buildFlightCheckedBagFilter(count) {
+    if (count === void 0 || !Number.isInteger(count) || count < 1) return {};
+    return { includeCheckedBag: true, ...count > 1 ? { checkedBagCount: Math.min(count, FLIGHT_MAX_CHECKED_BAGS) } : {} };
+  }
+  function canFlightSourceMatchCheckedBags(source2, flightMeta) {
+    return readFlightCheckedBagCount(flightMeta) <= 1 || source2 !== "finnreise" && source2 !== "tripcom";
   }
   function countFlightSeatedPassengers(flightMeta) {
     return flightMeta.adults + flightMeta.children;
@@ -9458,7 +9469,7 @@ query SearchSuggestions($query: String!, $category: Int) {
     const parts = [
       flightMeta.maxStops !== void 0 ? `stops:${flightMeta.maxStops}` : void 0,
       flightMeta.includeCabinBag === true ? "cabin" : void 0,
-      flightMeta.includeCheckedBag === true ? "checked" : void 0,
+      flightMeta.includeCheckedBag === true ? ["checked", flightMeta.checkedBagCount].filter((part) => part !== void 0).join(":") : void 0,
       flightMeta.maxDurationMinutes !== void 0 ? `dur:${flightMeta.maxDurationMinutes}` : void 0
     ].filter((part) => part !== void 0);
     return parts.length > 0 ? parts.join(",") : void 0;
@@ -9472,7 +9483,7 @@ query SearchSuggestions($query: String!, $category: Int) {
     return {
       ...maxStops !== void 0 ? { maxStops } : {},
       ...parts.includes("cabin") ? { includeCabinBag: true } : {},
-      ...parts.includes("checked") ? { includeCheckedBag: true } : {},
+      ...buildFlightCheckedBagFilter(parts.includes("checked") ? 1 : readPositiveIntegerValue(parts.find((part) => part.startsWith("checked:"))?.slice("checked:".length))),
       ...maxDurationMinutes !== void 0 ? { maxDurationMinutes } : {}
     };
   }
@@ -9603,6 +9614,18 @@ query SearchSuggestions($query: String!, $category: Int) {
     if (flightMeta.includeCheckedBag === true && !isIncluded(fees?.checkedBagData, fees?.checkedBagDisplay)) return false;
     return true;
   }
+  function readMomondoExtraCheckedBagFee(bookingOption, flightMeta, currency) {
+    if (readFlightCheckedBagCount(flightMeta) <= 1) return 0;
+    const fees = isRecord$7(bookingOption.fees) ? bookingOption.fees : void 0;
+    const checkedBagData = isRecord$7(fees?.checkedBagData) ? fees.checkedBagData : void 0;
+    const secondBag = isRecord$7(checkedBagData?.secondBag) ? checkedBagData.secondBag : void 0;
+    const status = readStringValue(secondBag?.status);
+    if (status === "INCLUDED") return 0;
+    if (status !== "FEE") return void 0;
+    const displayPrice = isRecord$7(secondBag?.displayPrice) ? secondBag.displayPrice : void 0;
+    const fee = readNumberValue(displayPrice?.price);
+    return fee !== void 0 && fee >= 0 && readStringValue(displayPrice?.currency) === currency ? fee : void 0;
+  }
   function isTripComPolicyMatchingBaggage(policy, flightMeta) {
     if (flightMeta.includeCabinBag !== true && flightMeta.includeCheckedBag !== true) return true;
     const flags = new Set((Array.isArray(policy.policyFlags) ? policy.policyFlags : []).filter(isString));
@@ -9687,7 +9710,10 @@ query SearchSuggestions($query: String!, $category: Int) {
     const isIncluded = (baggage) => isRecord$7(baggage) && readStringValue(baggage.assessment) === "INCLUDED";
     if (flightMeta.includeCabinBag === true && !isIncluded(fareAttributes?.cabinBaggage)) return false;
     if (flightMeta.includeCheckedBag === true && !isIncluded(fareAttributes?.checkedBaggage)) return false;
-    return true;
+    const checkedBags = readFlightCheckedBagCount(flightMeta);
+    if (checkedBags <= 1) return true;
+    const pieces = isRecord$7(fareAttributes?.checkedBaggage) ? readNumberValue(fareAttributes.checkedBaggage.pieces) : void 0;
+    return pieces !== void 0 && pieces >= checkedBags;
   }
   function readPanFlightsPackageRecord(item) {
     return isRecord$7(item.package) ? item.package : void 0;
@@ -9720,11 +9746,12 @@ query SearchSuggestions($query: String!, $category: Int) {
       feePerPassenger += cabinFee;
     }
     if (flightMeta.includeCheckedBag === true) {
+      const checkedBags = readFlightCheckedBagCount(flightMeta);
       if (baggage.unit !== void 0) {
         const includedPieces = baggage.unit === "pcs" ? readNumberValue(baggage.amount) ?? 0 : 1;
-        if (includedPieces < 1) return void 0;
+        if (includedPieces < checkedBags) return void 0;
       } else {
-        const checkedFee = readNumberValue(baggage["1"]);
+        const checkedFee = readNumberValue(baggage[String(checkedBags)]);
         if (checkedFee === void 0 || checkedFee < 0) return void 0;
         feePerPassenger += checkedFee;
       }
@@ -9959,7 +9986,7 @@ query SearchSuggestions($query: String!, $category: Int) {
     if (flightMeta.includeCabinBag === true || flightMeta.includeCheckedBag === true) {
       bytes.push(...encodeProtoBytesField(13, [
         ...encodeProtoVarintField(2, flightMeta.includeCabinBag === true ? bagCount : 0),
-        ...encodeProtoVarintField(3, flightMeta.includeCheckedBag === true ? bagCount : 0)
+        ...encodeProtoVarintField(3, bagCount * readFlightCheckedBagCount(flightMeta))
       ]));
     }
     bytes.push(...encodeProtoVarintField(19, flightMeta.inboundDate !== void 0 ? 1 : 2));
@@ -10079,14 +10106,14 @@ query SearchSuggestions($query: String!, $category: Int) {
   }
   function buildKiwiBagsParam(flightMeta) {
     if (flightMeta.includeCabinBag !== true && flightMeta.includeCheckedBag !== true) return void 0;
-    const bag = `${flightMeta.includeCabinBag === true ? 1 : 0}.${flightMeta.includeCheckedBag === true ? 1 : 0}`;
+    const bag = `${flightMeta.includeCabinBag === true ? 1 : 0}.${readFlightCheckedBagCount(flightMeta)}`;
     return [flightMeta.adults, flightMeta.children].filter((count) => count > 0).map((count) => Array.from({ length: count }, () => bag).join("_")).join("-");
   }
   function readKiwiBagsParam(value) {
     const [cabinBags, checkedBags] = (value?.split(/[_-]/)[0] ?? "").split(".").map(Number);
     return {
       ...(cabinBags ?? 0) > 0 ? { includeCabinBag: true } : {},
-      ...(checkedBags ?? 0) > 0 ? { includeCheckedBag: true } : {}
+      ...buildFlightCheckedBagFilter(checkedBags)
     };
   }
   function readKiwiSearchPath(parsedUrl) {
@@ -10212,7 +10239,7 @@ query SearchSuggestions($query: String!, $category: Int) {
     });
     const roundTrip = flightMeta.inboundDate !== void 0;
     const handBags = flightMeta.includeCabinBag === true ? 1 : 0;
-    const holdBags = flightMeta.includeCheckedBag === true ? 1 : 0;
+    const holdBags = readFlightCheckedBagCount(flightMeta);
     const bags = (count, value) => Array.from({ length: count }, () => value);
     const variables = {
       search: {
@@ -13239,12 +13266,12 @@ ${darkProviderCss}
     if (filters.maxStops !== void 0) {
       document.querySelector(`#radiostops${Math.min(filters.maxStops, 3)}`)?.click();
     }
-    const setBagCount = (countSelector, plusSelector) => {
-      if ((readNonNegativeIntegerValue(document.querySelector(countSelector)?.textContent?.trim()) ?? 0) >= 1) return;
-      document.querySelector(plusSelector)?.click();
+    const setBagCount = (countSelector, plusSelector, wanted) => {
+      const current = readNonNegativeIntegerValue(document.querySelector(countSelector)?.textContent?.trim()) ?? 0;
+      for (let count = current; count < wanted; count++) document.querySelector(plusSelector)?.click();
     };
-    if (filters.includeCabinBag === true) setBagCount("#carryons", ".carrybags .plus");
-    if (filters.includeCheckedBag === true) setBagCount("#checkedluggages", ".checkedbags .plus");
+    setBagCount("#carryons", ".carrybags .plus", filters.includeCabinBag === true ? 1 : 0);
+    setBagCount("#checkedluggages", ".checkedbags .plus", readFlightCheckedBagCount(filters));
   }
   function installTripComLinkFilters() {
     const parsedUrl = parseUrl(window.location.href);
@@ -13907,7 +13934,10 @@ ${darkProviderCss}
       sourceName: "KIWI",
       findOffer: () => findKiwiFlightPriceMatchOffer(flightMeta, routeTitle, cardSearchDetails, fullSearchDetails, airportLookup)
     });
-    return { staticOffers, liveOfferFinders };
+    return {
+      staticOffers: staticOffers.filter((offer) => canFlightSourceMatchCheckedBags(offer.source, flightMeta)),
+      liveOfferFinders: liveOfferFinders.filter((finder) => canFlightSourceMatchCheckedBags(finder.source, flightMeta))
+    };
   }
   async function runFlightLiveOfferFinders(finders, options) {
     return (await Promise.all(finders.map(({ sourceName, findOffer }) => safelyFindFlightPriceMatchOffer(sourceName, () => findOffer(options))))).filter((offer) => offer !== void 0);
@@ -14031,7 +14061,7 @@ ${darkProviderCss}
       ...meta,
       ...meta.maxStops === void 0 && filters.maxStops !== void 0 ? { maxStops: filters.maxStops } : {},
       ...meta.includeCabinBag === void 0 && filters.includeCabinBag === true ? { includeCabinBag: true } : {},
-      ...meta.includeCheckedBag === void 0 && filters.includeCheckedBag === true ? { includeCheckedBag: true } : {},
+      ...meta.includeCheckedBag === void 0 ? buildFlightCheckedBagFilter(readFlightCheckedBagCount(filters)) : {},
       ...meta.maxDurationMinutes === void 0 && filters.maxDurationMinutes !== void 0 ? { maxDurationMinutes: filters.maxDurationMinutes } : {}
     };
   }
@@ -14083,7 +14113,7 @@ ${darkProviderCss}
     }
     if (parsedUrl !== void 0 && isPanFlightsSearchPage(parsedUrl)) {
       if ((readNonNegativeIntegerValue(document.getElementById("carryons")?.textContent?.trim()) ?? 0) > 0) state.includeCabinBag = true;
-      if ((readNonNegativeIntegerValue(document.getElementById("checkedluggages")?.textContent?.trim()) ?? 0) > 0) state.includeCheckedBag = true;
+      Object.assign(state, buildFlightCheckedBagFilter(readNonNegativeIntegerValue(document.getElementById("checkedluggages")?.textContent?.trim())));
       const durationHandle = document.querySelector("#routedur-slider-range .ui-slider-handle");
       const durationHours = readPositiveIntegerValue(
         document.querySelector("#routedur-amount")?.value.match(/(\d+)\s*timer/i)?.[1]
@@ -15451,6 +15481,7 @@ ${darkProviderCss}
   }
   async function readCurrentPanFlightsPageOfferCandidates(flightMeta, resultUrl) {
     if (readActiveFlightSortMode() !== "best") return [];
+    if (readFlightCheckedBagCount(flightMeta) > 1) return [];
     const stateCandidates = await readCurrentPanFlightsPageStateOfferCandidates(flightMeta, resultUrl);
     return stateCandidates.length > 0 ? stateCandidates : extractCurrentPanFlightsPageOfferCandidates(flightMeta, resultUrl);
   }
@@ -15856,7 +15887,7 @@ ${darkProviderCss}
       infants: String(flightMeta.infants),
       class: buildPanFlightsCabinClass(flightMeta),
       carryons: flightMeta.includeCabinBag === true ? 1 : 0,
-      checkedluggages: flightMeta.includeCheckedBag === true ? 1 : 0,
+      checkedluggages: readFlightCheckedBagCount(flightMeta),
       airlines: "",
       airports: "",
       endairports: "",
@@ -18056,9 +18087,11 @@ ${darkProviderCss}
         return readMomondoBookingOptionDisplayAmount(bookingOption) !== void 0;
       });
       for (const bookingOption of bookingOptions) {
-        const amount = useDisplayPrices ? readMomondoBookingOptionDisplayAmount(bookingOption) : readMomondoBookingOptionAmount(bookingOption);
-        if (amount === void 0) continue;
+        const ticketAmount = useDisplayPrices ? readMomondoBookingOptionDisplayAmount(bookingOption) : readMomondoBookingOptionAmount(bookingOption);
         const currency = (useDisplayPrices ? readMomondoBookingOptionDisplayCurrency(bookingOption) : readMomondoBookingOptionCurrency(bookingOption)) ?? "NOK";
+        const extraBagFee = readMomondoExtraCheckedBagFee(bookingOption, flightMeta, currency);
+        if (ticketAmount === void 0 || extraBagFee === void 0) continue;
+        const amount = ticketAmount + extraBagFee * countFlightSeatedPassengers(flightMeta);
         const luggageSummary = formatMomondoFlightLuggageSummary(bookingOption);
         const platform = [tripSummary, luggageSummary].filter((part) => part !== void 0 && part.length > 0).join(", ");
         candidates.push({
@@ -19736,9 +19769,13 @@ ${darkProviderCss}
   function formatFlightBaggageFilterText(flightMeta) {
     const parts = [
       flightMeta.includeCabinBag === true ? "håndbagasje" : void 0,
-      flightMeta.includeCheckedBag === true ? "innsjekket bagasje" : void 0
+      flightMeta.includeCheckedBag === true ? formatFlightCheckedBagText(flightMeta) : void 0
     ].filter((part) => part !== void 0);
     return parts.length > 0 ? `m/${parts.join(" + ")}` : void 0;
+  }
+  function formatFlightCheckedBagText(flightMeta) {
+    const count = readFlightCheckedBagCount(flightMeta);
+    return count > 1 ? `${count} innsjekkede kofferter` : "innsjekket bagasje";
   }
   function formatFlightDurationFilterText(flightMeta) {
     if (flightMeta.maxDurationMinutes === void 0) return void 0;
@@ -19783,7 +19820,11 @@ ${darkProviderCss}
       },
       { iconSvg: FLIGHT_CABIN_CLASS_ICON_SVG, text: cabinClassText.replace(" Economy", "").replace(" Class", ""), tip: cabinClassText },
       ...flightMeta.includeCabinBag === true ? [{ iconSvg: FLIGHT_CABIN_BAG_ICON_SVG, text: "1", tip: "1 håndbagasje per reisende" }] : [],
-      ...flightMeta.includeCheckedBag === true ? [{ iconSvg: FLIGHT_CHECKED_BAG_ICON_SVG, text: "1", tip: "1 innsjekket bagasje per reisende" }] : [],
+      ...flightMeta.includeCheckedBag === true ? [{
+        iconSvg: FLIGHT_CHECKED_BAG_ICON_SVG,
+        text: String(readFlightCheckedBagCount(flightMeta)),
+        tip: `${readFlightCheckedBagCount(flightMeta) > 1 ? formatFlightCheckedBagText(flightMeta) : "1 innsjekket bagasje"} per reisende`
+      }] : [],
       ...flightMeta.maxStops !== void 0 ? [{ iconSvg: FLIGHT_STOPS_ICON_SVG, text: flightMeta.maxStops === 0 ? "Direkte" : `≤${flightMeta.maxStops}`, tip: formatFlightStopsFilterText(flightMeta) ?? "" }] : [],
       ...flightMeta.maxDurationMinutes !== void 0 ? [{
         iconSvg: FLIGHT_DURATION_ICON_SVG,
@@ -19823,7 +19864,7 @@ ${darkProviderCss}
       flightMeta.cabinClass ?? "",
       flightMeta.maxStops ?? "",
       flightMeta.includeCabinBag === true ? "hb" : "",
-      flightMeta.includeCheckedBag === true ? "cb" : "",
+      flightMeta.includeCheckedBag === true ? `cb${flightMeta.checkedBagCount ?? ""}` : "",
       flightMeta.maxDurationMinutes ?? "",
       flightMeta.dateFlex !== void 0 ? formatFlightDateFlexDays(flightMeta.dateFlex, true) : ""
     ].join("|");
