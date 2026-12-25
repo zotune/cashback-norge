@@ -135,6 +135,26 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [243](../../videos/243-taksameteret-er-sultent/) | Taksameteret spiser sedler | Deling | 0,90 |
 | [244](../../videos/244-prisfisken/) | Quokkaen isfisker etter laveste pris | Tilbud-siden | 0,80 |
 | [245](../../videos/245-nudelhar/) | Studenten har fått nudler til hår | Student-filteret | 1,00 |
+| [246](../../videos/246-skriveren-hater-meg/) | Skriveren nekter å skrive svart uten blått | Inkclub via Sparebørsen og Studentkortet (annonse) | 1,00 |
+| [247](../../videos/247-gjormemonsteret/) | Gjørmemonsteret i gangen er egentlig ungen | Polarn O. Pyret via Sparebørsen (annonse) | 0,90 |
+| [248](../../videos/248-trampolinen-har-flydd/) | Trampolinen lander på bilen til naboen | North Trampoline via Sparebørsen (annonse) | 1,33 |
+| [249](../../videos/249-bare-rundt-svingen/) | Pappa vil ikke se på kartet, og svingen var en elg | Skogstad via Sparebørsen og studentrabatt (annonse) | 2,25 |
+| [250](../../videos/250-hundehuset/) | Den som glemte bryllupsdagen, bor hos hunden | Interflora via Sparebørsen og Studenttorget (annonse) | 1,50 |
+| [251](../../videos/251-savnet-vott/) | En blå vott er etterlyst på plakat | Askeladden Navnelapper via Sparebørsen (annonse) | 1,50 |
+| [252](../../videos/252-koen-til-tarnet/) | Køen er så lang at quokkaen har fått skjegg | GetYourGuide via Sparebørsen (annonse) | 0,75 |
+| [253](../../videos/253-ikke-snakk-for-kaffen/) | Quokkaen er et monster før kaffen | Tilbud-siden | 1,50 |
+| [254](../../videos/254-onkel-ga-trommer/) | Onkel ga ungen et trommesett | Tilbud-siden | 1,50 |
+| [255](../../videos/255-jeg-klippet-meg-selv/) | Hjemmeklippen ser ut som en ananas | Tilbud-siden | 1,33 |
+| [256](../../videos/256-matpakka-lever/) | Matpakka fra før jul har fått bart | Dagligvarer-siden | 1,50 |
+| [257](../../videos/257-edderkoppen-pa-kontoen/) | En edderkopp bor på den tomme kontoen | Utvidelsen | 1,00 |
+| [258](../../videos/258-xl-passer-katta/) | XL-genseren passer bare katta | Temu med Studentkortet | 2,40 |
+| [259](../../videos/259-telefonselgeren/) | Telefonselgeren ringer midt i tacoen | Deling | 1,50 |
+| [260](../../videos/260-depositumet/) | Huseieren spiser depositumet | Deling | 1,20 |
+| [261](../../videos/261-pakka-i-snofonna/) | Pakka er levert i en snøfonn | Deling | 0,75 |
+| [262](../../videos/262-nettbutikken-av-papp/) | Nettbutikken er en kulisse av papp | Deling | 0,75 |
+| [263](../../videos/263-banken-svetter/) | Banken svetter når du spør om renta | Deling | 1,17 |
+| [264](../../videos/264-billetthaien/) | En hai selger konsertbilletter | Deling | 1,33 |
+| [265](../../videos/265-terminalen-blunker/) | Betalingsterminalen blunker og vil ha tips | Deling | 1,83 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
@@ -157,6 +177,8 @@ Sparebørsens julekampanje varer [ut 24. desember 2026](https://spareborsen.no/)
 206–225 viser satser, regler og priser fra 24. og 25. desember 2026. Kildene står i `script.json`. Sjekk disse samme dag som filmen publiseres: prisen i 223 (379 kr) og prisen og antallet i 222. Antallet tilbud i 222 og 224 og antallet butikker i 225 er datert i bildet. Kontroller gebyrene i 219 etter nyttår. 218, 221, 224 og 225 viser prisene som eksempler. I 210, 212 og 213 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
 
 226–245 viser satser, regler og priser fra 25. desember 2026. Kildene står i `script.json`. Tilbudet i 233 gjelder bare ut 26. desember hos REMA 1000 og 27. desember hos KIWI. Prisen er datert i bildet og teksten, men filmen virker best mens pizza er på tilbud. Sjekk prisene i 228 og 244 samme dag som filmene publiseres. Antallet i 245 er datert i bildet. Prisene i 241 og 243 er eksempler, og reiseruten i 236 er en spøk. I 232 og 242 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
+
+246–265 viser satser, regler og priser fra 25. desember 2026. Kildene står i `script.json`. Prisene i 253, 254 og 255 er datert i bildet eller teksten. Sjekk dem samme dag som filmene publiseres. Studentrabatten hos Temu i 258 gjelder nye kunder i en begrenset periode. Tilbudet er ikke vårt, så filmen er ikke merket som annonse. Prisene i 256 og 264 er eksempler, og nettbutikken i 262 er oppdiktet. I 246 og 252 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
 
 ## Bygg
 

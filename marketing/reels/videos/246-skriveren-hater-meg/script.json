@@ -1,0 +1,39 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/inkclub, lest 25.12.2026: 12 % på kjøpet. Sats bekreftet 25. desember 2026.",
+    "dry": "https://www.hp.com/us-en/shop/tech-takes/do-ink-tank-printers-dry-out, funnet 25.12.2026: blekk kan tørke i skrivehodet når skriveren ikke brukes jevnlig.",
+    "student": "data/cashback-index.json 25.12.2026: Studentkortet gir 10 % hos Inkclub.",
+    "sum": "12 % av 500 kr = 60 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Skriveren min hater meg!"
+    },
+    {
+      "id": "ink",
+      "line": "Den vil ha blått for å skrive svart!"
+    },
+    {
+      "id": "tip",
+      "line": "Skriv ut litt av og til, så tørker ikke blekket."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Inkclub kan du få {12 %|tolv prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Blekk til {500 kr?|fem hundre kroner?} Da er det {60 kr.|seksti kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Nå virker den! Nei! Papirstopp! Lenken ligger i bio."
+    }
+  ]
+}

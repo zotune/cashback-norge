@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "ask": "https://www.dnb.no/dnbnyheter/no/din-okonomi/slik-far-du-den-beste-boliglansrenten, lest 25.12.2026: be to–tre banker om tilbud på boliglånet. Send det beste til banken din, og spør om de klarer å matche det. Se på helheten før du bytter."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg ringte banken! Nå svetter den!"
+    },
+    {
+      "id": "why",
+      "line": "Jeg spurte bare om lavere rente!"
+    },
+    {
+      "id": "how",
+      "line": "Be to andre banker om et tilbud på lånet."
+    },
+    {
+      "id": "match",
+      "line": "Send det beste til din egen bank. Klarer dere dette?"
+    },
+    {
+      "id": "bytt",
+      "line": "Sier de nei? Da kan du bytte bank."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som har boliglån!"
+    }
+  ]
+}

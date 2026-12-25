@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/polarn-o-pyret, lest 25.12.2026: 5,6 %. Sats bekreftet 25. desember 2026.",
+    "sum": "5,6 % av 2 000 kr = 112 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Det står et gjørmemonster i gangen!"
+    },
+    {
+      "id": "kid",
+      "line": "Vent! Det er jo ungen min!"
+    },
+    {
+      "id": "tip",
+      "line": "Spyl dressen ute først. Ikke i dusjen!"
+    },
+    {
+      "id": "cash",
+      "line": "Hos {Polarn O. Pyret|Polarn O Pyret} kan du få {5,6 %|fem komma seks prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Klær til {2 000 kr?|to tusen kroner?} Da er det {112 kr.|hundre og tolv kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Ren igjen! I fire sekunder! Lenken ligger i bio."
+    }
+  ]
+}

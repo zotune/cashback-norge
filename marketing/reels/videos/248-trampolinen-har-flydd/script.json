@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/north-trampoline, lest 25.12.2026: 5,6 % på kjøpet. Sats bekreftet 25. desember 2026.",
+    "wind": "https://www.dnb.no/dnbnyheter/no/samfunn/slitte-trampoliner-kan-gi-erstatningsansvar, lest 25.12.2026: Fremtind får hvert år meldt om nær 100 saker der vinden har tatt trampolinen. De lander ofte hos naboen. Det viktigste er å feste den godt.",
+    "sum": "5,6 % av 3 000 kr = 168 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp den! Trampolinen min flyr!"
+    },
+    {
+      "id": "bil",
+      "line": "Nå ligger den på bilen til naboen!"
+    },
+    {
+      "id": "fact",
+      "line": "Ett forsikringsselskap får nesten hundre slike saker i året."
+    },
+    {
+      "id": "tip",
+      "line": "Så fest den godt før stormen kommer."
+    },
+    {
+      "id": "cash",
+      "line": "Hos North Trampoline kan du få {5,6 %|fem komma seks prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Koster den {3 000 kr,|tre tusen kroner,} er det {168 kr.|hundre og sekstiåtte kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Naboen vil ikke gi den tilbake! Lenken ligger i bio."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "https://cashbacknorge.no/, lest 25.12.2026: utvidelsen viser cashback, rabatter og prismatch mens du handler. Gratis i Chrome, Safari, Firefox og på Android."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Det bor en edderkopp på kontoen min!"
+    },
+    {
+      "id": "tom",
+      "line": "Der er det nemlig helt tomt!"
+    },
+    {
+      "id": "why",
+      "line": "Jeg betalte full pris. Hver eneste gang!"
+    },
+    {
+      "id": "tool",
+      "line": "Cashback Norge sier fra om rabatter før du betaler."
+    },
+    {
+      "id": "free",
+      "line": "Det er gratis, både på PC og mobil."
+    },
+    {
+      "id": "end",
+      "line": "Beklager, du må flytte! Lenken ligger i bio."
+    }
+  ]
+}

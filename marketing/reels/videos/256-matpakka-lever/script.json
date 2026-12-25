@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "https://cashbacknorge.no/dagligvarer/, lest 25.12.2026: 939 tilbud fra kundeavisene til 14 kjeder, med søk."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp! Matpakka fra før jul beveger seg!"
+    },
+    {
+      "id": "liv",
+      "line": "Den har fått bart! Vi kaller den Geir!"
+    },
+    {
+      "id": "tip",
+      "line": "Tøm sekken på fredag. Hver uke!"
+    },
+    {
+      "id": "tool",
+      "line": "Trenger du pålegg? Cashback Norge samler tilbudene fra kundeavisene."
+    },
+    {
+      "id": "sok",
+      "line": "Søk på ost, og se hvem som er billigst."
+    },
+    {
+      "id": "end",
+      "line": "Nå vil Geir bli med på skolen! Lenken ligger i bio."
+    }
+  ]
+}

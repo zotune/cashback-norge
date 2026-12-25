@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "free": "https://www.revregn.no/asset/pdf/2019/1-30-5.pdf, lest 25.12.2026: det er frivillig for gjestene å gi tips. https://www.newsinenglish.no/?p=29971, funnet 25.12.2026: handelsorganisasjonen HSH sier at tips er frivillig i Norge."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Terminalen vil ha tips!"
+    },
+    {
+      "id": "vann",
+      "line": "For en flaske vann! Som jeg hentet selv!"
+    },
+    {
+      "id": "fri",
+      "line": "I Norge er tips helt frivillig."
+    },
+    {
+      "id": "null",
+      "line": "Så trykk på null. Det går helt fint!"
+    },
+    {
+      "id": "god",
+      "line": "Var servicen god? Gi det du har lyst til."
+    },
+    {
+      "id": "end",
+      "line": "Slutt å blunke til meg! Send denne til en som ikke tør!"
+    }
+  ]
+}

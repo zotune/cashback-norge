@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/skogstad-sport, lest 25.12.2026: 5,6 %. Kodene Sparebørsen viser, kan brukes sammen med cashback. Sats bekreftet 25. desember 2026.",
+    "student": "data/cashback-index.json 25.12.2026: Studentkortet gir 20 % på ordinære varer og 15 % på salgsvarer hos Skogstad. Kan ikke kombineres med andre rabattkoder.",
+    "sum": "5,6 % av 1 500 kr = 84 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Bare rundt svingen, sa pappa. Det var i går!"
+    },
+    {
+      "id": "kart",
+      "line": "Han vil ikke se på kartet!"
+    },
+    {
+      "id": "tip",
+      "line": "Ta med varme klær, mat og drikke. Alltid!"
+    },
+    {
+      "id": "cash",
+      "line": "Hos Skogstad kan du få {5,6 %|fem komma seks prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Turklær til {1 500 kr?|femten hundre kroner?} Da er det {84 kr.|åttifire kroner.}"
+    },
+    {
+      "id": "stud",
+      "line": "Er du student, kan du få opptil {20 %|tjue prosent} rabatt i stedet."
+    },
+    {
+      "id": "end",
+      "line": "Der er bilen! Nei, det var en elg! Lenken ligger i bio."
+    }
+  ]
+}

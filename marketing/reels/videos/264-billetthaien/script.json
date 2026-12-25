@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "law": "https://lovdata.no/dokument/NL/lov/2007-06-29-86 §§ 1 og 2, lest 25.12.2026: det er forbudt å selge billetter til kultur- og idrettsarrangementer for mer enn prisen fra arrangøren. Kjøperen kan kreve tilbake det som er betalt for mye. En billettavgift kan være med i prisen."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! En hai selger konsertbilletter!"
+    },
+    {
+      "id": "pris",
+      "line": "Tre tusen kroner! For en billett til tusen!"
+    },
+    {
+      "id": "lov",
+      "line": "Det er ulovlig å ta mer enn billetten kostet."
+    },
+    {
+      "id": "krav",
+      "line": "Betalte du for mye? Krev resten tilbake!"
+    },
+    {
+      "id": "kjop",
+      "line": "Kjøp helst rett fra arrangøren."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som skal på konsert!"
+    }
+  ]
+}

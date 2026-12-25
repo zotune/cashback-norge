@@ -1,0 +1,42 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/getyourguide-no, lest 25.12.2026: 4 % på kjøpet. Sats bekreftet 25. desember 2026.",
+    "slot": "https://www.toureiffel.paris/en/planning-smooth-visit, funnet 25.12.2026: billett med fast tid på nett gjør at du slipper køen i billettluka. Billetter andre steder kan være dyrere enn hos stedet selv.",
+    "sum": "4 % av 1 500 kr = 60 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Vi har stått i denne køen siden tirsdag!"
+    },
+    {
+      "id": "skj",
+      "line": "Da vi kom, hadde jeg ikke skjegg!"
+    },
+    {
+      "id": "tip",
+      "line": "Kjøp billett med fast tid før du reiser."
+    },
+    {
+      "id": "cash",
+      "line": "Hos GetYourGuide kan du få {4 %|fire prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Billetter til {1 500 kr?|femten hundre kroner?} Da er det {60 kr.|seksti kroner.}"
+    },
+    {
+      "id": "sjekk",
+      "line": "Men sjekk prisen hos stedet selv først!"
+    },
+    {
+      "id": "end",
+      "line": "Endelig framme! Vent, er dette dokøen? Lenken ligger i bio."
+    }
+  ]
+}

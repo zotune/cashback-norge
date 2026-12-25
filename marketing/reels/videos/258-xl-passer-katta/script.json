@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "student": "https://studentkortet.no/rabatter/elektronikk/data-programvare/temu/, lest 25.12.2026: nye Temu-brukere får 30 % rabatt via Studentkortet. Begrenset i tid, med vilkår på siden."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg bestilte XL! Den passer bare katta!"
+    },
+    {
+      "id": "katt",
+      "line": "Katta er strålende fornøyd!"
+    },
+    {
+      "id": "tip",
+      "line": "Se på centimeterne, ikke på bokstavene!"
+    },
+    {
+      "id": "bilde",
+      "line": "Og se på bildene fra folk som har kjøpt."
+    },
+    {
+      "id": "stud",
+      "line": "Nye kunder hos Temu kan få {30 %|tretti prosent} med Studentkortet."
+    },
+    {
+      "id": "end",
+      "line": "Nå vil katta ha sko også! Lenken ligger i bio."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://cashbacknorge.no/tilbud/?q=russell+hobbs, lest 25.12.2026: Russell Hobbs Brontë 26780-56 kostet 499 kr hos Elkjøp, ned fra 799 kr. Frakt ukjent.",
+    "low": "https://cashbacknorge.no/product-deals.json 25.12.2026: 499 kr er den laveste prisen i historikken, som starter 2. oktober 2025."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Ikke snakk til meg! Jeg har ikke fått kaffe!"
+    },
+    {
+      "id": "mon",
+      "line": "Før den første koppen er jeg et monster!"
+    },
+    {
+      "id": "deal",
+      "line": "Denne trakteren kostet {499 kr!|fire hundre og nittini kroner!}"
+    },
+    {
+      "id": "low",
+      "line": "Det er den laveste prisen vi har sett!"
+    },
+    {
+      "id": "tool",
+      "line": "Flere slike ligger under Tilbud på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "God morgen! For en nydelig dag! Lenken ligger i bio."
+    }
+  ]
+}

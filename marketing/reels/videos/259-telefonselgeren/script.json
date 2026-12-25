@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "bound": "https://lovdata.no/dokument/NL/lov/2014-06-20-27 § 10, lest 25.12.2026: ved uanmodet telefonsalg er du ikke bundet før du har godtatt tilbudet skriftlig. Gjelder ikke avisabonnement og salg fra frivillige organisasjoner.",
+    "time": "https://www.regjeringen.no/no/tema/forbruker/telefonsalg/id750957/, lest 25.12.2026: telefonsalg til forbrukere er forbudt på lørdager og helgedager, og før kl. 9 og etter kl. 21 på virkedager.",
+    "stop": "https://www.brreg.no/om-oss/registrene-vare/om-reservasjonsregisteret/reservasjon-mot-telefonsalg-og-adressert-reklame/, lest 25.12.2026: reserver deg i Reservasjonsregisteret. Bedrifter du alt er kunde hos, kan fortsatt ringe."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Telefonselgeren ringer! Midt i tacoen!"
+    },
+    {
+      "id": "ja",
+      "line": "Sa du ja på telefon? Det er ikke nok!"
+    },
+    {
+      "id": "skr",
+      "line": "Du er ikke bundet før du svarer skriftlig."
+    },
+    {
+      "id": "lor",
+      "line": "Og på lørdager har de ikke lov til å ringe!"
+    },
+    {
+      "id": "stop",
+      "line": "Reserver deg i Reservasjonsregisteret, så blir det stille."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som aldri klarer å legge på!"
+    }
+  ]
+}

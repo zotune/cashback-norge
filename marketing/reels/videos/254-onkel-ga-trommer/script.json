@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://cashbacknorge.no/tilbud/?q=marshall+major, lest 25.12.2026: Marshall Major IV kostet 499 kr hos NetOnNet, 22 % under Prisjakts normalpris de siste tre månedene. Frakt ukjent."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Onkel ga ungen et trommesett!"
+    },
+    {
+      "id": "kl",
+      "line": "Klokka er {06.00!|seks om morgenen!}"
+    },
+    {
+      "id": "uncle",
+      "line": "Onkel har ikke barn selv. Han bare ler!"
+    },
+    {
+      "id": "deal",
+      "line": "Men disse hodetelefonene kostet bare {499 kr!|fire hundre og nittini kroner!}"
+    },
+    {
+      "id": "tool",
+      "line": "Flere tilbud finner du på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "Vent til onkel får barn! Da blir det trompet! Lenken ligger i bio."
+    }
+  ]
+}

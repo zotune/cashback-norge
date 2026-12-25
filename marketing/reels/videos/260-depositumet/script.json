@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "law": "https://lovdata.no/dokument/NL/lov/1999-03-26-17 § 3-5, lest 25.12.2026: depositumet kan være på høyst seks måneders leie og skal stå på en egen konto i leierens navn. Ingen av partene kan ta ut pengene på egen hånd så lenge leieforholdet varer. Utleieren betaler for å opprette kontoen."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Huseieren spiste depositumet mitt!"
+    },
+    {
+      "id": "konto",
+      "line": "Pengene skal stå på en egen konto. I ditt navn!"
+    },
+    {
+      "id": "maks",
+      "line": "Huseieren kan kreve høyst seks måneders leie."
+    },
+    {
+      "id": "hand",
+      "line": "Og ingen kan ta ut pengene alene."
+    },
+    {
+      "id": "nei",
+      "line": "Vil huseieren ha dem på Vipps? Si nei!"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som skal flytte!"
+    }
+  ]
+}
