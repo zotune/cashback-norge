@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "src/shared/flight-search.ts og src/extension/content.ts, lest 26.12.2026: panelet på PanFlights følger antall innsjekkede kofferter som er valgt, og viser bare priser der de er med. Utvidelsen er gratis."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg har på meg hele kofferten!"
+    },
+    {
+      "id": "tolv",
+      "line": "Tolv gensere! For bagasjen var så dyr!"
+    },
+    {
+      "id": "sete",
+      "line": "Nå trenger jeg tre seter!"
+    },
+    {
+      "id": "tool",
+      "line": "Velg koffert på {PanFlights.|Pæn Flaits.} Da viser Cashback Norge priser med den."
+    },
+    {
+      "id": "sjekk",
+      "line": "Så ser du hva reisen koster, før du bestiller."
+    },
+    {
+      "id": "end",
+      "line": "Å nei! Jeg må på do! Lenken ligger i bio."
+    }
+  ]
+}

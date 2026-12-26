@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "tool": "https://cashbacknorge.no/dagligvarer/, lest 26.12.2026: tilbud fra kundeavisene, med søk."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Stopp! Ikke rør agurken! Den har livvakt!"
+    },
+    {
+      "id": "dyr",
+      "line": "Den er blitt så dyr at den kjører limousin!"
+    },
+    {
+      "id": "tip",
+      "line": "Kjøp de grønnsakene som er på tilbud denne uka."
+    },
+    {
+      "id": "tool",
+      "line": "Cashback Norge samler tilbudene fra kundeavisene."
+    },
+    {
+      "id": "sok",
+      "line": "Søk på det du skal ha til middag."
+    },
+    {
+      "id": "end",
+      "line": "Å nei! Nå har tomaten også fått livvakt! Lenken ligger i bio."
+    }
+  ]
+}

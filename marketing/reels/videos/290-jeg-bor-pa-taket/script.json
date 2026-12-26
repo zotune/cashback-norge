@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/stigefabrikken-no, lest 26.12.2026: 4,2 %. Sats bekreftet 25. desember 2026.",
+    "ladder": "https://www.klikk.no/bolig/slik-bruker-du-stigen-sikkert-2256615, lest 26.12.2026: ikke sett stigen på glatt underlag, og vær to, en som holder og en som klatrer. Stiger som sklir ut, er den vanligste årsaken til ulykker.",
+    "sum": "4,2 % av 2 000 kr = 84 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Stigen falt! Nå bor jeg på taket!"
+    },
+    {
+      "id": "dag",
+      "line": "Dag tre! Måka har adoptert meg!"
+    },
+    {
+      "id": "tip",
+      "line": "Sett stigen på fast grunn, og få en til å holde den."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Stigefabrikken kan du få {4,2 %|fire komma to prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "En stige til {2 000 kr?|to tusen kroner?} Da er det {84 kr.|åttifire kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Endelig nede! Men mobilen ligger på taket! Lenken ligger i bio."
+    }
+  ]
+}

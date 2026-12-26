@@ -1,0 +1,39 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/bosch-home, lest 26.12.2026: 4 % på hele sortimentet. Sats bekreftet 25. desember 2026.",
+    "other": "data/cashback-index.json 26.12.2026: Dreams gir 7 % hos Bosch Home i appen sin.",
+    "rinse": "https://www.siemens-home.bsh-group.com/no/kundeservice/rengjoring-pleie/oppvaskmaskiner/fylling, funnet 26.12.2026: du trenger ikke å skylle før du setter inn, men skrap av større matrester. Siemens og Bosch hører til samme konsern.",
+    "sum": "4 % av 6 000 kr = 240 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Oppvaskpolitiet! Hvem satte bollen sånn?!"
+    },
+    {
+      "id": "pappa",
+      "line": "Det var pappa! Han la gryta oppå alt!"
+    },
+    {
+      "id": "tip",
+      "line": "Du trenger ikke å skylle først. Bare skrap av maten."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Bosch kan du få {4 %|fire prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Oppvaskmaskin til {6 000 kr?|seks tusen kroner?} Da er det {240 kr.|to hundre og førti kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Pappa er løslatt! Å nei! Han tar fram gryta igjen! Lenken ligger i bio."
+    }
+  ]
+}

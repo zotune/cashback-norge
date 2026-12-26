@@ -175,6 +175,26 @@ Korte, høylytte reels der quokkaen gjør noe fysisk med problemet fra første b
 | [283](../../videos/283-regn-fra-siden/) | Regnet kommer fra siden, og paraplyen flytter | Didriksons via Sparebørsen (annonse) | 1,33 |
 | [284](../../videos/284-stopp-kofferten/) | Nødladeren ligger i den innsjekkede kofferten | Deling | 2,00 |
 | [285](../../videos/285-tannborsten-angriper/) | Tannbørsten spruter tannkrem i taket | Tilbud-siden | 1,17 |
+| [286](../../videos/286-dekkene-er-skallet/) | Quokkaen grer dekk uten mønster | Dekkonline via Sparebørsen (annonse) | 1,67 |
+| [287](../../videos/287-agurken-har-livvakt/) | Agurken er så dyr at den har livvakt | Dagligvarer-siden | 2,67 |
+| [288](../../videos/288-bestemor-strikker/) | Bestemor strikker genser til bilen | Rito via Sparebørsen (annonse) | 2,17 |
+| [289](../../videos/289-pappa-dro-til-svalbard/) | Pappa henter is og kommer hjem med isbjørn | Tilbud-siden | 2,67 |
+| [290](../../videos/290-jeg-bor-pa-taket/) | Stigen falt, og måka adopterer quokkaen | Stigefabrikken via Sparebørsen (annonse) | 2,67 |
+| [291](../../videos/291-trollet-spiste-lonna/) | Et troll spiser halve lønna | Deling | 1,83 |
+| [292](../../videos/292-oppvaskpolitiet/) | Pappa arresteres av oppvaskpolitiet | Bosch Home via Sparebørsen (annonse) | 1,67 |
+| [293](../../videos/293-laderen-lager-fyrverkeri/) | Laderen spruter gnister og fyrverkeri | Deling | 2,17 |
+| [294](../../videos/294-papegoyen-roper-koden/) | Papegøyen roper PIN-koden på bussen | Tropehagen via Sparebørsen (annonse) | 1,50 |
+| [295](../../videos/295-hele-kofferten-pa-meg/) | Quokkaen har på seg tolv gensere på flyet | Utvidelsen | 1,00 |
+| [296](../../videos/296-polsa-falt-i-balet/) | Begravelse for pølsa som falt i bålet | Bålstedet via Sparebørsen (annonse) | 0,83 |
+| [297](../../videos/297-klokka-tror-jeg-er-dod/) | Klokka tror at quokkaen på sofaen er død | Tilbud-siden | 1,00 |
+| [298](../../videos/298-hvem-vasket-sjokoladen/) | Sjokoladen har krympet i vaskemaskinen | Deling | 2,00 |
+| [299](../../videos/299-jeg-fikk-napp/) | Den store fisken er en låst sykkel | Fiskeonline via Sparebørsen og Studentkortet (annonse) | 2,17 |
+| [300](../../videos/300-fem-stjerner-fra-mamma/) | Moren til selgeren skriver omtalene | Deling | 2,50 |
+| [301](../../videos/301-kontrolleren-i-tven/) | Kontrolleren flyr inn i TV-en | Tilbud-siden | 2,00 |
+| [302](../../videos/302-naboen-banker/) | Naboen banker i takt med musikken | JBL via Sparebørsen (annonse) | 1,17 |
+| [303](../../videos/303-snekkeren-har-flyttet-inn/) | Snekkeren har fått egen tannbørste og stol | Deling | 2,67 |
+| [304](../../videos/304-feriepengene-romte/) | Feriepengene reiser på ferie alene | Deling | 1,50 |
+| [305](../../videos/305-pakka-jeg-aldri-bestilte/) | En pakke quokkaen aldri har bestilt | Deling | 2,17 |
 
 118 gjelder til 20. januar 2027. Sjekk datoene hos [Elhub](https://elhub.no/) og [NVE](https://www.nve.no/reguleringsmyndigheten/kunde/stroem/dette-er-norgespris/) samme dag som den publiseres. 120 nevner romjula de siste sekundene.
 
@@ -201,6 +221,8 @@ Sparebørsens julekampanje varer [ut 24. desember 2026](https://spareborsen.no/)
 246–265 viser satser, regler og priser fra 25. desember 2026. Kildene står i `script.json`. Prisene i 253, 254 og 255 er datert i bildet eller teksten. Sjekk dem samme dag som filmene publiseres. Studentrabatten hos Temu i 258 gjelder nye kunder i en begrenset periode. Tilbudet er ikke vårt, så filmen er ikke merket som annonse. Prisene i 256 og 264 er eksempler, og nettbutikken i 262 er oppdiktet. I 246 og 252 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
 
 266–285 viser satser, regler og priser fra 25. desember 2026. Kildene står i `script.json`. Prisene i 271, 279 og 285 er datert i bildet. Sjekk dem samme dag som filmene publiseres. Prisene i 267, 275 og 281 er eksempler. Kildene i 278 og knivrådet i 270 er bare sett i søketreff, fordi sidene ikke lot seg åpne. I 266, 269, 272, 274, 277 og 280 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
+
+286–305 viser satser, regler og priser fra 26. desember 2026. Kildene står i `script.json`. Prisene i 289, 297 og 301 er datert i bildet. Sjekk dem samme dag som filmene publiseres. Prisene i 298 og 305 er eksempler. Rådene om partinummer i 288, skylling i 292, PIN-kode i 294 og Posten-appen i 305 er bare sett i søketreff. 295 krever versjon 0.2.47 av utvidelsen. I 288, 294 og 302 får kunden cashback via Sparebørsen, ikke via vår egen annonselenke.
 
 ## Bygg
 

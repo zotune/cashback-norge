@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://cashbacknorge.no/tilbud/?q=fc%2027 og product-deals.json, lest 26.12.2026: EA Sports FC 27 til PS5 kostet 439 kr hos Proshop. Førprisen i butikken var 509 kr, så prisen var 14 % lavere. Laveste pris siden 17. september 2026. Frakt ukjent."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg bommet på straffe! Nå bor kontrolleren i {TV-en!|teveen!}"
+    },
+    {
+      "id": "mamma",
+      "line": "Og mamma har sett det!"
+    },
+    {
+      "id": "deal",
+      "line": "Dette spillet kostet {439 kr.|fire hundre og trettini kroner.}"
+    },
+    {
+      "id": "under",
+      "line": "Det er {14 %|fjorten prosent} mindre enn førprisen."
+    },
+    {
+      "id": "tool",
+      "line": "Flere tilbud ligger på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "Omkamp! Bestemor vant ti null! Lenken ligger i bio."
+    }
+  ]
+}

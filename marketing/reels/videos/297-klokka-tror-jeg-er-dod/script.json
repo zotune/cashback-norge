@@ -1,0 +1,32 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://cashbacknorge.no/tilbud/?q=huawei%20band og product-deals.json, lest 26.12.2026: Huawei Band 11 Pro kostet 599 kr hos Elkjøp. Førprisen i butikken var 999 kr. Frakt ukjent."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Klokka mi tror at jeg er død!"
+    },
+    {
+      "id": "sofa",
+      "line": "Jeg har bare ligget på sofaen siden fredag!"
+    },
+    {
+      "id": "deal",
+      "line": "Denne klokka kostet {599 kr,|fem hundre og nittini kroner,} ned fra {999 kr.|ni hundre og nittini kroner.}"
+    },
+    {
+      "id": "tool",
+      "line": "Flere tilbud finner du på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "Jeg gikk til kjøleskapet! Klokka gråter av glede! Lenken ligger i bio."
+    }
+  ]
+}

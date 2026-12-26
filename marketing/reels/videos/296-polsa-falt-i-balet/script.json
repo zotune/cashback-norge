@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/baalstedet, lest 26.12.2026: 5,6 %. Bålstedet selger bålpanner, grill og utstyr til turkjøkkenet. Sats bekreftet 25. desember 2026.",
+    "fire": "https://www.statsforvalteren.no/nb/vestfold-og-telemark/privatperson/natur-og-friluftsliv/nyheter/2026/04/skal-du-pa-tur-og-tenne-bal-dette-ma-du-vite/, lest 26.12.2026: generelt bålforbud i skog og utmark fra 15. april til 15. september. Godkjente bålplasser kan brukes.",
+    "sum": "5,6 % av 1 500 kr = 84 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Nei! Pølsa mi falt i bålet!"
+    },
+    {
+      "id": "stille",
+      "line": "Vi holdt ett minutts stillhet!"
+    },
+    {
+      "id": "regel",
+      "line": "Husk bålforbudet! I skogen gjelder det hele sommeren."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Bålstedet kan du få {5,6 %|fem komma seks prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Utstyr til {1 500 kr?|femten hundre kroner?} Da er det {84 kr.|åttifire kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Ny pølse! Å nei! Der kom måka! Lenken ligger i bio."
+    }
+  ]
+}

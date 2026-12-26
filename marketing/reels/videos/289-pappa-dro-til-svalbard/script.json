@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "price": "https://cashbacknorge.no/tilbud/?q=ismaskin og product-deals.json, lest 26.12.2026: Wattson Ismaskin kostet 799 kr hos WhiteAway. Førprisen i butikken var 1 399 kr. 25.12.2026 viste Prisjakts historikk siden 29. august 2021 at 799 kr var den laveste prisen. Frakt ukjent."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Vi er tomme for is! Så pappa dro til Svalbard!"
+    },
+    {
+      "id": "bjorn",
+      "line": "Nå er han på vei hjem! Med isbjørnen!"
+    },
+    {
+      "id": "deal",
+      "line": "Denne ismaskinen kostet {799 kr.|sju hundre og nittini kroner.}"
+    },
+    {
+      "id": "low",
+      "line": "Det er den laveste prisen vi har sett!"
+    },
+    {
+      "id": "tool",
+      "line": "Flere tilbud ligger på Cashback Norge."
+    },
+    {
+      "id": "end",
+      "line": "Isbjørnen vil ikke dra! Den bor i fryseren nå! Lenken ligger i bio."
+    }
+  ]
+}

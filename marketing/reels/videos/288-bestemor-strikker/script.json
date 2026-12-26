@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/ritohobby-no-garn-og-hobby, lest 26.12.2026: 4,9 %. Rito selger garn, strikkepinner og hobbyutstyr. Sats bekreftet 25. desember 2026.",
+    "lot": "https://sensegarn.no/alpakka-1015-kitt/11491015, funnet 26.12.2026: butikken sender garn i samme kvalitet og farge med samme partinummer.",
+    "sum": "4,9 % av 1 000 kr = 49 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Bestemor strikker! Hun klarer ikke å stoppe!"
+    },
+    {
+      "id": "bil",
+      "line": "Bilen har fått genser! Og hunden! Og postkassa!"
+    },
+    {
+      "id": "tip",
+      "line": "Kjøp garn med samme partinummer, så blir fargen lik."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Rito kan du få {4,9 %|fire komma ni prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Garn til {1 000 kr?|tusen kroner?} Da er det {49 kr.|førtini kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Å nei! Nå måler hun huset! Lenken ligger i bio."
+    }
+  ]
+}

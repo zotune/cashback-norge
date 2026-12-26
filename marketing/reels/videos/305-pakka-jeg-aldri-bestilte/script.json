@@ -1,0 +1,37 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "sms": "https://www.dnb.no/dnbnyheter/no/samfunn/slik-blir-du-svindlet-i-black-november, lest 26.12.2026: falske SMS-er ser ut som de kommer fra Posten og ber om betaling. Engangskoden du taster inn, aktiverer Apple Pay eller Google Pay på mobilen til svindleren. Klikk ikke på lenken.",
+    "app": "https://www.klikk.no/teknologi/falsk-mail-fra-posten-svindel-pa-e-post-7068392, funnet 26.12.2026: Posten anbefaler å sjekke pakken i Posten-appen."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Pakka mi venter! Men jeg har ikke bestilt noe!"
+    },
+    {
+      "id": "lenke",
+      "line": "De vil ha {29 kr|tjueni kroner} i frakt. Ikke trykk på lenken!"
+    },
+    {
+      "id": "tip",
+      "line": "Sjekk pakka i Posten-appen i stedet."
+    },
+    {
+      "id": "kode",
+      "line": "Gir du fra deg koden, kan tyven betale med kortet ditt!"
+    },
+    {
+      "id": "bank",
+      "line": "Har du gjort det? Ring banken nå!"
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som alltid venter på en pakke!"
+    }
+  ]
+}

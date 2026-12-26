@@ -1,0 +1,36 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "word": "https://www.dnb.no/dnbnyheter/no/din-okonomi/dette-betyr-krympflasjon, lest 26.12.2026: fagdirektør i Forbrukerrådet forklarer at krympflasjon er når innholdet minker, mens prisen er den samme eller øker. Rådet er å se på kiloprisen."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hvem vasket sjokoladen på nitti grader?!"
+    },
+    {
+      "id": "krymp",
+      "line": "Den har krympet! Men prisen er den samme!"
+    },
+    {
+      "id": "ord",
+      "line": "Det heter krympflasjon. Du betaler likt, og får mindre."
+    },
+    {
+      "id": "tip",
+      "line": "Så se på kiloprisen, ikke på pakka."
+    },
+    {
+      "id": "hylle",
+      "line": "Den står med liten skrift på hyllekanten."
+    },
+    {
+      "id": "end",
+      "line": "Send denne til en som elsker sjokolade!"
+    }
+  ]
+}

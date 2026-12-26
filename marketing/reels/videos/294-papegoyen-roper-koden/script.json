@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/tropehagen-no, lest 26.12.2026: 4,2 %. Tropehagen er en norsk dyrebutikk på nett med fôr og utstyr til hund, katt, fugl og andre dyr. Sats bekreftet 25. desember 2026.",
+    "pin": "https://www.dnb.no/en/financial-adviser/security/fraud, funnet 26.12.2026: del aldri kort, PIN-kode eller BankID med noen.",
+    "sum": "4,2 % av 1 000 kr = 42 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Papegøyen roper {PIN-koden|pinnkoden} min!"
+    },
+    {
+      "id": "buss",
+      "line": "Først i butikken! Så på bussen!"
+    },
+    {
+      "id": "tip",
+      "line": "Bytt koden, og dekk til tastene når du skriver."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Tropehagen kan du få {4,2 %|fire komma to prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Ting til dyra for {1 000 kr?|tusen kroner?} Da er det {42 kr.|førtito kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Ny kode! Å nei! Den kan den også! Lenken ligger i bio."
+    }
+  ]
+}

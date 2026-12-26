@@ -1,0 +1,38 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/jbl, lest 26.12.2026: 3,5 %. Sats bekreftet 25. desember 2026.",
+    "rules": "https://www.huseierne.no/alt-om-bolig/sameier-og-borettslag/hvor-mye-stoy-skal-man-tale/, lest 26.12.2026: loven har ingen desibelgrense, men mange borettslag har regler i husordensreglene.",
+    "sum": "3,5 % av 2 000 kr = 70 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Hjelp! Naboen banker i veggen! I takt!"
+    },
+    {
+      "id": "dans",
+      "line": "Nå danser hele blokka!"
+    },
+    {
+      "id": "tip",
+      "line": "Sjekk husordensreglene, så vet du når det skal være stille."
+    },
+    {
+      "id": "cash",
+      "line": "Hos JBL kan du få {3,5 %|tre komma fem prosent} tilbake."
+    },
+    {
+      "id": "sum",
+      "line": "Høyttaler til {2 000 kr?|to tusen kroner?} Da er det {70 kr.|sytti kroner.}"
+    },
+    {
+      "id": "end",
+      "line": "Han er her! Han vil ha én låt til! Lenken ligger i bio."
+    }
+  ]
+}

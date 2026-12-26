@@ -1,0 +1,39 @@
+{
+  "voice": "nb-NO-FinnNeural",
+  "rate": "+7%",
+  "leadIn": 0.06,
+  "gap": 0.16,
+  "tail": 1.3,
+  "sources": {
+    "cashback": "https://spareborsen.no/partnere/fiskeonline, lest 26.12.2026: 2,8 %. Sats bekreftet 25. desember 2026.",
+    "free": "https://www.regjeringen.no/no/tema/mat-fiske-og-landbruk/fiskeri-og-havbruk/1/fiskeri/Fritidsfiske-og-turistfiske/id2579103/, lest 26.12.2026: det er ingen avgift for å drive rekreasjonsfiske i sjøen. Minstemål gjelder også for fritidsfiske.",
+    "student": "data/cashback-index.json 26.12.2026: Studentkortet gir 10 % hos FiskeOnline. Noen varer er unntatt.",
+    "sum": "2,8 % av 1 500 kr = 42 kr."
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "line": "Jeg fikk napp! Den er kjempestor!"
+    },
+    {
+      "id": "sykkel",
+      "line": "Det er en sykkel! Med lås på!"
+    },
+    {
+      "id": "fri",
+      "line": "Å fiske med stang i sjøen er gratis for alle."
+    },
+    {
+      "id": "cash",
+      "line": "Hos Fiskeonline kan du få {2,8 %|to komma åtte prosent} tilbake."
+    },
+    {
+      "id": "stud",
+      "line": "Er du student, kan du få {10 %|ti prosent} rabatt i stedet."
+    },
+    {
+      "id": "end",
+      "line": "Nytt napp! Å nei! Det er han som eier sykkelen! Lenken ligger i bio."
+    }
+  ]
+}
