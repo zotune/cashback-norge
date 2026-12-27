@@ -112,7 +112,7 @@ function headHtml(options: { title: string; description: string; path: string; i
 <script>if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("is-mobile");</script>
 <link rel="stylesheet" href="/site.css?v=10">
 <link rel="stylesheet" href="/merchants.css?v=1">
-<link rel="stylesheet" href="/shop-page.css?v=1">
+<link rel="stylesheet" href="/shop-page.css?v=2">
 <meta name="description" content="${esc(options.description)}">
 <link rel="canonical" href="${SITE_ORIGIN}${options.path}">
 ${options.index ? "" : '<meta name="robots" content="noindex">\n'}<meta property="og:title" content="${esc(options.title)}">
@@ -125,7 +125,7 @@ ${options.css ? `<style>\n${options.css}\n</style>\n` : ""}<script data-goatcoun
 </head>
 <body>
 <div class="container shop-page">
-  <nav class="site-tabs" aria-label="Velg seksjon"><a href="/">Cashback</a><a href="/tilbud/">Tilbud</a><a href="/dagligvarer/">Dagligvarer</a></nav>
+  <nav class="site-tabs" aria-label="Velg seksjon"><a href="/" aria-current="page">Cashback</a><a href="/tilbud/">Tilbud</a><a href="/dagligvarer/">Dagligvarer</a></nav>
 `;
 }
 
@@ -140,7 +140,7 @@ const FOOTER_HTML = `  <footer class="footer">
 `;
 
 const INSTALL_HTML = `<nav class="shop-install" aria-label="Installer Cashback Norge">
-      <a class="cbn-button cbn-button--primary" href="https://chromewebstore.google.com/detail/jlephlinnjimkglbodkelonjohanlbmh" data-click="installer/chrome" target="_blank" rel="noopener noreferrer">Chrome på PC</a>
+      <a class="cbn-button cbn-button--primary" href="https://chromewebstore.google.com/detail/jlephlinnjimkglbodkelonjohanlbmh" data-click="installer/chrome" target="_blank" rel="noopener noreferrer">Chrome på PC og Mac</a>
       <a class="cbn-button" href="/iphone/">iPhone</a>
       <a class="cbn-button" href="/android/">Android</a>
     </nav>`;
@@ -233,7 +233,7 @@ export function renderShopIndex(all: readonly ShopData[], generatedAt: Date): st
   }
   return `${headHtml({ title: "Rabattkoder og cashback hos alle butikker | Cashback Norge", description: `Rabattkoder, cashback og medlemsrabatter hos ${new Intl.ListFormat("nb-NO").format(known.slice(0, 4).map((shop) => shop.name))} og ${shops.length - Math.min(4, known.length)} andre butikker. Oppdatert hver dag.`, path: "/butikk/", index: true })}  <main>
   <h1>Alle butikker</h1>
-  <p class="subtitle">Velg en av ${shops.length} butikker og se fordelene i dag.</p>
+  <p class="subtitle">Velg en av ${new Intl.NumberFormat("nb-NO").format(shops.length)} butikker og se fordelene i dag.</p>
   <div class="update-row"><span>Oppdatert <time datetime="${generatedAt.toISOString()}">${esc(day)}</time></span><span data-theme-control></span></div>
   ${known.length ? `<h2 class="shop-list-heading">Kjente butikker</h2>` : ""}
   <div class="shop-list">${known.map((shop) => `<a class="cbn-card shop-card" href="${shopPath(shop)}">${merchantIconHtml(shop.name, shop.domain)}<span><strong>${esc(shop.name)}</strong><small>${esc(describeShopOffers(shop))}</small></span></a>`).join("")}</div>

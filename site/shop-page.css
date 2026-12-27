@@ -19,7 +19,7 @@
 .shop-section h2 { font-size: 16px; margin-bottom: 8px; }
 .shop-section p, .shop-section li { color: var(--cbn-muted); font-size: 14px; line-height: 1.55; }
 .shop-section ol { margin: 0 0 8px 20px; }
-.shop-page a:not([class]) { color: var(--cbn-accent); }
+.shop-page main a:not([class]) { color: var(--cbn-accent); }
 .shop-install { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .shop-install .cbn-button { align-items: center; display: inline-flex; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 16px; text-decoration: none; }
 .shop-links { display: flex; flex-wrap: wrap; gap: 8px; }
