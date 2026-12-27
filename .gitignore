@@ -14,6 +14,9 @@ data/prisjakt-deals.json
 site/prisjakt-deals.json
 data/product-deals.json
 site/product-deals.json
+# Built from the daily index by src/scripts/build-shop-pages.ts
+site/butikk/
+site/sitemap.xml
 site/deal-images/
 site/offer-images/
 *tmp*

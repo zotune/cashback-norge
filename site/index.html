@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cashback Norge</title>
-<script src="/theme.js?v=6"></script>
+<title>Cashback Norge – cashback og rabattkoder for norske nettbutikker</title>
+<meta name="description" content="Sammenlign cashback, bonuspoeng, medlemsrabatter og rabattkoder for over 1 500 butikker. Gratis, uavhengig og oppdatert hver dag.">
+<link rel="canonical" href="https://cashbacknorge.no/">
+<script src="/theme.js?v=7"></script>
 <link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/merchants.css?v=1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=quokka-1">
 <link rel="icon" type="image/png" href="favicon.png?v=quokka-1">
 <script>
@@ -125,421 +128,6 @@ if (location.hash === "#iphone-guide") location.replace("iphone/" + location.sea
   letter-spacing: 0.05em;
   padding: 8px 0 4px;
 }
-.merchant-header {
-  align-items: center;
-  display: flex;
-  gap: 10px;
-  padding: 12px 14px;
-}
-.merchant-icon {
-  background: #f7faf8;
-  border-radius: 6px;
-  height: 28px;
-  object-fit: contain;
-  padding: 3px;
-  width: 28px;
-}
-.merchant-icon-fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: 700;
-  color: #1f8f5f;
-}
-.merchant-name {
-  font-size: 15px;
-  font-weight: 700;
-  flex: 1;
-  overflow-wrap: anywhere;
-  color: inherit;
-  text-decoration: none;
-}
-a.merchant-name:hover { text-decoration: underline; }
-.offers { display: grid; gap: 4px; padding: 0 14px 12px; }
-.selected-retailers { padding: 0 14px 10px; }
-.selected-label { display: block; font-size: 9px; font-weight: 700; color: var(--cbn-subtle, #8a9a92); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 6px; }
-.selected-items { display: grid; gap: 6px; }
-.offer {
-  align-items: center;
-  color: var(--cbn-text, #172026);
-  display: flex;
-  gap: 8px;
-  justify-content: space-between;
-  min-height: 32px;
-  padding: 5px 10px;
-  text-decoration: none;
-}
-.offer .offer-reward { flex: 1; }
-.offer-action { align-items: center; align-self: stretch; color: inherit; display: flex; flex: 1; gap: 8px; min-width: 0; text-decoration: none; }
-.offer-campaign { font-size: 12px; font-weight: 500; }
-.offer-heading { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
-.offer:has(.offer-campaign) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; }
-@media (max-width: 520px) {
-  .offer:has(.offer-campaign) { grid-template-columns: minmax(0, 1fr) auto; }
-  .offer:has(.offer-campaign) .cbn-offer-details { grid-column: 1; grid-row: 2; justify-self: start; }
-  .offer:has(.offer-campaign) .support-campaign-link { grid-column: 2; grid-row: 1 / span 2; }
-}
-.provider-filter-link { color: inherit; flex-shrink: 0; text-decoration: none; }
-a.code-reward { color: inherit; text-decoration: none; }
-.offer--best { color: var(--cbn-accent, #3a7d55); }
-.offer--best:active { background: var(--cbn-hover, #edf2ef); }
-.offer-card-only { justify-content: space-between; }
-.offer-card-only .offer-reward { flex: 1; }
-.offer-card-only-warn { color: var(--cbn-subtle, #b0bec5); font-size: 11px; cursor: help; }
-.offer-reward {
-  font-size: 14px;
-  font-weight: 700;
-  flex: 1;
-}
-.badge-klarna { background: #ffa8cd; color: #0b051d; }
-.badge-remember { background: #111; color: #ff9900; }
-.badge-sas { background: #00005c; color: #fff; }
-.badge-tfbank { background: #e30613; color: #fff; }
-.badge-dnb { background: #14555a; color: #fff; }
-.badge-curve { background: #000; color: #fff; }
-.badge-crypto { background: #002d74; color: #fff; }
-.badge-norskfamilie { background: #ff6600; color: #fff; }
-.badge-logbuy { background: #d81939; color: #fff; }
-.badge-obos { background: #003087; color: #fff; }
-.badge-bob { background: #fff;  color: #5b2486; }
-.badge-vebl { background: #333c00; color: #fff; }
-.badge-usbl { background: #34413e; color: #fff; }
-.badge-bate { background: #fff;  color: #ef1c24; }
-.badge-tobb { background: #00466b; color: #fff; }
-.badge-naf { background: #FFD100; color: #000; }
-.badge-tekna { background: #fff;  color: #00a3ad; }
-.badge-nito { background: #c8e6b8; color: #003b00; }
-.badge-sparebank1 { background: #005aa4; color: #fff; }
-.badge-studentkortet { background: #1B2838; color: #fff; }
-.badge-nettbonus { background: #5b0f8c; color: #fff; }
-.badge-spenn { background: #E51454; color: #fff; }
-.badge-spareborsen { background: #C9A24A; color: #1A1A1A; }
-.badge-rabble { background: #2d2145; color: #f8a6a6; }
-.badge-dreams { background: #a389d8; color: #1a1a1a; }
-.badge-utdanningibergen { background: #ffffff; color: #000000;  }
-.badge-unidays { background: #00b140; color: #ffffff; }
-.badge-unio { background: #ffffff; color: #6b5330;  }
-.badge-studenttorget { background: #009fe3; color: #fff; }
-.badge-elkjop { background: #1d1b58; color: #fff; }
-.badge-akademikerne { background: #fff7f0;  color: #113063; }
-.badge-huseierne { background: #ffffff;  color: #0f1a18; }
-.badge-rabattkode { background: #fff;  color: #333; }
-.badge-santander { background: #ffffff;  color: #ec0000; }
-.badge-vestbo { background: #ffffff;  color: #1dc1dd; }
-.badge-bbl { background: #1657e2; color: #fff; }
-.badge-elbilforeningen { background: #003a78; color: #fff; }
-.badge-ys { background: #006e26; color: #fff; }
-.badge-lofavor { background: #dc141a; color: #fff; }
-.badge-cbn { background: #f7d7e6; color: #8f164f; }
-.fixed-footer .bonus-section-wrap { display: flex; justify-content: space-between; align-items: center; }
-.fixed-footer .bonus-toggle { margin: 0; }
-.fixed-footer .bonus-toggle-arrow { transform: rotate(0deg); }
-.fixed-footer .bonus-toggle.open .bonus-toggle-arrow { transform: rotate(-90deg); }
-.sticky-header .bonus-toggle-arrow { transform: rotate(0deg); }
-.sticky-header .bonus-toggle.open .bonus-toggle-arrow { transform: rotate(90deg); }
-.fixed-footer .bonus-chips { left: 50%; right: auto; transform: translateX(-50%); width: min(460px, calc(100vw - 32px)); background: var(--cbn-surface);  isolation: isolate; }
-.quokka-runner {
-  position: fixed;
-  z-index: 90;
-  pointer-events: none;
-  width: 52px;
-  height: 52px;
-  left: calc(50% - 240px - 54px);
-  top: 20vh;
-  object-fit: contain;
-  opacity: 0;
-  transform: translateY(-50%);
-  transition: opacity .18s ease;
-}
-.quokka-runner.is-running { opacity: 1; animation: quokka-run .16s ease-in-out infinite alternate; }
-@keyframes quokka-run { to { transform: translateY(calc(-50% - 8px)) rotate(-8deg) scale(1.06); } }
-@media (max-width: 760px) { .quokka-runner { display: none; } }
-@media (prefers-reduced-motion: reduce) { .quokka-runner { animation: none; } }
-.adblock-warning {
-  align-items: center;
-  background: #fff8e1;
-  border-radius: 8px;
-  color: #7a5200;
-  display: none;
-  font-size: 13px;
-  gap: 8px;
-  margin-bottom: 16px;
-  padding: 10px 14px;
-}
-.adblock-warning.visible { display: flex; }
-.bonus-section {
-  margin-bottom: 8px;
-}
-.sticky-header .bonus-section {
-  margin-bottom: 0;
-}
-.code-item {
-  align-items: center;
-  display: flex;
-  font-size: 13px;
-  gap: 8px;
-  padding: 5px 10px;
-}
-.code-reward {
-  font-weight: 700;
-  white-space: nowrap;
-}
-.code-value {
-  color: var(--cbn-muted, #5d6b71);
-  font-family: monospace;
-  font-size: 12px;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.code-copy-group {
-  align-items: center;
-  display: inline-flex;
-  flex: 1 1 auto;
-  gap: 4px;
-  min-width: 0;
-}
-.code-source-badge {
-  flex-shrink: 0;
-  font-size: 11px;
-  min-height: 22px;
-  text-decoration: none;
-}
-.code-copy-btn {
-  align-items: center;
-  cursor: pointer;
-  display: inline-flex;
-  margin-left: auto;
-  padding: 4px;
-}
-.code-copy-group .code-copy-btn {
-  flex-shrink: 0;
-  margin-left: 0;
-}
-.code-copy-btn svg { width: 14px; height: 14px; }
-.code-copy-btn { position: relative; }
-.code-copy-btn .copy-tooltip {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: #222;
-  color: #fff;
-  font-size: 11px;
-  padding: 4px 8px;
-  border-radius: 4px;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-.code-copy-btn:hover .copy-tooltip,
-.code-copy-btn .copy-tooltip.visible { opacity: 1; }
-.codes-inline {
-  padding: 0 14px 12px;
-}
-.codes-toggle-wrap {
-  align-items: center;
-  display: flex;
-  margin-bottom: 6px;
-  width: 100%;
-}
-.codes-toggle {
-  align-items: center;
-  appearance: none;
-  cursor: pointer;
-  display: flex;
-  flex: 1;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  gap: 5px;
-  padding: 0;
-  text-align: left;
-}
-.codes-toggle-arrow {
-  display: inline-block;
-  font-size: 9px;
-  transition: transform 0.15s;
-}
-.codes-toggle.open .codes-toggle-arrow {
-  transform: rotate(90deg);
-}
-.codes-add-icon-btn {
-  align-items: center;
-  cursor: pointer;
-  display: inline-flex;
-  padding: 3px 5px;
-  position: relative;
-}
-.codes-add-icon-btn .add-tooltip {
-  background: #222;
-  border-radius: 4px;
-  bottom: calc(100% + 6px);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 400;
-  left: 50%;
-  opacity: 0;
-  padding: 4px 8px;
-  pointer-events: none;
-  position: absolute;
-  transform: translateX(-50%);
-  transition: opacity 0.15s;
-  white-space: nowrap;
-}
-.codes-add-icon-btn:hover .add-tooltip { opacity: 1; }
-.codes-items {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-}
-.codes-inline.open .codes-items {
-  display: flex;
-}
-.code-item-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  position: relative;
-}
-.code-item-row .code-item { flex: 1; min-width: 0; }
-.code-item-row--best .code-reward,
-.code-item-row--best .code-value { color: var(--cbn-accent, #3a7d55); }
-.codes-add-btn {
-  align-items: center;
-  cursor: pointer;
-  display: flex;
-  font: inherit;
-  font-size: 12px;
-  gap: 6px;
-  justify-content: center;
-  padding: 6px 10px;
-  width: 100%;
-}
-.codes-add-form {
-  display: none;
-  flex-direction: column;
-  gap: 6px;
-  padding: 2px 0;
-}
-.codes-add-form.open { display: flex; }
-.codes-add-form-row { display: flex; gap: 6px; align-items: center; }
-.codes-add-form-inner { display: flex; flex: 1; gap: 6px; align-items: center;    padding: 3px 6px; min-width: 0; }
-.codes-add-input {
-  flex: 1;
-  font: inherit;
-  font-size: 12px;
-  min-width: 0;
-  padding: 4px 2px;
-}
-.codes-reward-input { flex: 0 0 48px;  padding-right: 6px; }
-.codes-add-submit {
-  align-items: center;
-  cursor: pointer;
-  display: inline-flex;
-  flex-shrink: 0;
-  padding: 4px;
-}
-.codes-add-submit:disabled { opacity: 0.4; cursor: default; }
-.codes-add-cancel {
-  align-items: center;
-  cursor: pointer;
-  display: inline-flex;
-  flex-shrink: 0;
-  font-size: 14px;
-  height: 22px;
-  justify-content: center;
-  padding: 0;
-  width: 22px;
-}
-.delete-code-btn {
-  cursor: pointer;
-  font: inherit;
-  font-size: 13px;
-  line-height: 1;
-  padding: 2px 4px;
-}
-.rate-limit-msg {
-  color: #e05555;
-  font-size: 11px;
-  padding: 2px 0;
-}
-.codes-expired-toggle {
-  align-items: center;
-  appearance: none;
-  cursor: pointer;
-  display: flex;
-  font: inherit;
-  font-size: 11px;
-  gap: 4px;
-  margin-top: 4px;
-  padding: 0;
-}
-.codes-expired-list { display: none; flex-direction: column; gap: 4px; margin-top: 4px; }
-.codes-expired-list.open { display: flex; }
-.hidden { display: none !important; }
-.bonus-label {
-  color: var(--cbn-subtle, #8a9a92);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  margin-bottom: 6px;
-  text-transform: uppercase;
-}
-.bonus-chips {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: var(--cbn-soft, #f4f8f6);
-  border-radius: 10px;
-  padding: 12px;
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 0;
-  right: 0;
-  z-index: 200;
-}
-.app-chip {
-  display: inline-block;
-  font-size: 9px;
-  font-weight: 600;
-  border-radius: 3px;
-  padding: 0 3px;
-  margin-right: 4px;
-  line-height: 14px;
-  vertical-align: middle;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: help;
-}
-.ad-chip {
-  display: inline-block;
-  font-size: 9px;
-  font-weight: 600;
-  border-radius: 3px;
-  padding: 0 3px;
-  line-height: 14px;
-  vertical-align: middle;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.support-chip,
-.charity-chip {
-  display: inline-block;
-  font-size: 9px;
-  font-weight: 600;
-  border-radius: 3px;
-  padding: 0 4px;
-  line-height: 14px;
-  vertical-align: middle;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.badge-lunar { background: #2bb24c; color: #fff; }
-.badge-klarna { background: #ffb3c7; color: #17120f; }
 </style>
 <script data-goatcounter="https://cashbacknorge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -561,7 +149,7 @@ a.code-reward { color: inherit; text-decoration: none; }
     <span>Se cashback, rabatter og prismatch mens du surfer.</span>
   </p>
   <nav class="install-links" aria-label="Installer cashback-varsler">
-    <a class="cbn-button install-link install-chrome" href="https://chromewebstore.google.com/detail/jlephlinnjimkglbodkelonjohanlbmh" target="_blank" rel="noopener noreferrer" aria-label="Installer i Chrome på PC eller Mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="M12 8.2h8.2M8.7 14 4.5 6.8m9.1 8.7L9.4 20.6"/></svg><span class="install-label">Chrome<small>PC/Mac</small></span></a>
+    <a class="cbn-button install-link install-chrome" href="https://chromewebstore.google.com/detail/jlephlinnjimkglbodkelonjohanlbmh" data-click="installer/chrome" target="_blank" rel="noopener noreferrer" aria-label="Installer i Chrome på PC eller Mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="M12 8.2h8.2M8.7 14 4.5 6.8m9.1 8.7L9.4 20.6"/></svg><span class="install-label">Chrome<small>PC/Mac</small></span></a>
     <a id="iphone-guide-btn" class="cbn-button install-link install-iphone" href="iphone/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg><span class="install-label">iPhone/iPad<small>Safari</small></span></a>
     <a id="android-guide-btn" class="cbn-button install-link install-android" href="android/" aria-label="Installer på Android med Firefox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 5-2-3m12 3 2-3M4 10a8 8 0 0 1 16 0zM4 13v6h16v-6M8 19v3m8-3v3M1 12v6m22-6v6"/><circle cx="8" cy="7" r=".7" fill="currentColor" stroke="none"/><circle cx="16" cy="7" r=".7" fill="currentColor" stroke="none"/></svg><span class="install-label">Android<small>Firefox</small></span></a>
   </nav>
@@ -630,7 +218,7 @@ a.code-reward { color: inherit; text-decoration: none; }
   <div class="az-bar" id="az-bar"></div>
   <footer class="footer" style="margin-bottom:56px;">
     <nav style="margin-bottom:6px;">
-      <a href="/om-oss/">Om oss</a> · <a href="/informasjonskapsler/">Informasjonskapsler</a> · <a class="js-email" data-u="c" data-d="adoretunes.com" data-keep-text href="#">Kontakt</a>
+      <a href="/butikk/">Butikker</a> · <a href="/om-oss/">Om oss</a> · <a href="/informasjonskapsler/">Informasjonskapsler</a> · <a class="js-email" data-u="c" data-d="adoretunes.com" data-keep-text href="#">Kontakt</a>
     </nav>
     <div>© 2026 Cashback Norge · Uavhengig cashback-oversikt for norske nettbutikker</div>
   </footer>
@@ -639,17 +227,12 @@ a.code-reward { color: inherit; text-decoration: none; }
   <div class="tip-line"></div>
 </div>
 <img class="quokka-runner" src="quokka-mascot.png?v=quokka-1" alt="" aria-hidden="true">
-<script src="shared-data.js?v=11"></script>
+<script src="shared-data.js?v=12"></script>
 <script>
-const { PROVIDER_NAMES, PROVIDER_TIPS, PROVIDER_WELCOME_BONUSES, EB_PER_TRUMF_KR, PREMIUM_CARDS, SUPPORT_LINKS, MERCHANT_ALIASES, QUICK_FILTERS, matchesOfferQuickFilters, getCardBenefitOffers, getFreeCards, watchCardBenefitDate, INSTABANK_AD, selectSupportAdvertisement, getSupportAdvertisementText, getSupportAdvertisementTooltipParts, formatTooltipHtml, getOfferCampaignLabel, getVisibleOfferKey, renderSupportFooter, getInstabankInvite, createCountBadge, fitCountToChip, renderSupportInvite, createLazyBatches, SUPABASE_URL, SUPABASE_ANON_KEY, fetchMyVotes, apiVote, getMerchantFaviconUrl, createViewToggle, setupExtraCashbackToggle, installScrollTopButton } = window.SHARED;
-const SITE_PROVIDER_REFERRAL_URLS = {
-  nettbonus: SUPPORT_LINKS.find(link => link.url.includes("nettbonus.no/r/"))?.url,
-  spareborsen: SUPPORT_LINKS.find(link => link.url.includes("spareborsen.no/ref/"))?.url,
-};
-
+const { PROVIDER_NAMES, PROVIDER_TIPS, PROVIDER_WELCOME_BONUSES, EB_PER_TRUMF_KR, PREMIUM_CARDS, SUPPORT_LINKS, QUICK_FILTERS, matchesOfferQuickFilters, getCardBenefitOffers, getFreeCards, watchCardBenefitDate, INSTABANK_AD, selectSupportAdvertisement, getSupportAdvertisementText, getSupportAdvertisementTooltipParts, formatTooltipHtml, renderSupportFooter, getInstabankInvite, createCountBadge, fitCountToChip, renderSupportInvite, createLazyBatches, SUPABASE_URL, SUPABASE_ANON_KEY, fetchMyVotes, apiVote, createViewToggle, setupExtraCashbackToggle, installScrollTopButton, getCodeSourceProvider, getVisibleShopOffers, groupByMerchant, isSpennExtensionOffer, pickBestDomain, merchantIconHtml, offerClickKey, providerChipHtml } = window.SHARED;
 const SUPPORT_INVITES = [
   {
-    id: "spareborsen", name: "Sparebørsen", url: SITE_PROVIDER_REFERRAL_URLS.spareborsen,
+    id: "spareborsen", name: "Sparebørsen", url: SUPPORT_LINKS.find(link => link.url.includes("spareborsen.no/ref/"))?.url,
     title: "Få 50 kr i startsaldo.",
     description: "Registrer deg med Vipps og støtt Cashback Norge.",
     action: "Få 50 kr med Vipps",
@@ -747,14 +330,7 @@ function matchesActiveFilters(offer) {
 }
 
 function getVisibleMerchantOffers(merchant) {
-  const seen = new Set();
-  return merchant.offers.filter(offer => {
-    if (!matchesActiveFilters(offer)) return false;
-    const key = getVisibleOfferKey(offer);
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  return getVisibleShopOffers(merchant.offers, matchesActiveFilters).all;
 }
 
 function updateQuickFilters() {
@@ -807,9 +383,8 @@ function getProviderFilterHref(provider) {
   return url.pathname + url.search + url.hash;
 }
 
-function providerFilterChip(provider, label = PROVIDER_NAMES[provider] || provider) {
-  const title = `Se alle ${getProviderFilterName(provider)}-fordeler`;
-  return `<a class="cbn-chip badge badge-${esc(provider)} provider-filter-link" href="${esc(getProviderFilterHref(provider))}" data-provider="${esc(provider)}" title="${esc(title)}" aria-label="${esc(title)}">${esc(label)}</a>`;
+function providerFilterChip(provider, label) {
+  return providerChipHtml(provider, getProviderFilterHref(provider), label);
 }
 
 function syncFilterUrl(push = false) {
@@ -906,23 +481,11 @@ function readFilterUrl() {
 }
 
 function applyProviderMeta(providers) {
-  if (!providers || typeof providers !== "object") return;
-  const isColor = (v) => typeof v === "string" && /^#[0-9a-fA-F]{3,8}$/.test(v);
-  const rules = [];
-  for (const [id, meta] of Object.entries(providers)) {
-    if (!/^[a-z0-9-]+$/.test(id) || !meta || typeof meta.name !== "string") continue;
-    PROVIDER_NAMES[id] = meta.name;
-    if (typeof meta.tip === "string") PROVIDER_TIPS[id] = meta.tip;
-    const parts = [];
-    if (isColor(meta.bg)) parts.push(`background: ${meta.bg};`);
-    if (isColor(meta.fg)) parts.push(`color: ${meta.fg};`);
-    if (parts.length > 0) rules.push(`.badge-${id} { ${parts.join(" ")} }`);
-  }
-  if (rules.length > 0) {
-    const style = document.createElement("style");
-    style.textContent = rules.join("\n");
-    document.head.appendChild(style);
-  }
+  const rules = window.SHARED.applyProviderMeta(providers, PROVIDER_TIPS);
+  if (!rules) return;
+  const style = document.createElement("style");
+  style.textContent = rules;
+  document.head.appendChild(style);
 }
 
 async function init() {
@@ -1060,195 +623,9 @@ function getMaxPct(o) {
   return window.SHARED.getMaxRewardPercent(o);
 }
 
-function compareOffers(a, b) {
-  const aSupport = a.provider === "cbn";
-  const bSupport = b.provider === "cbn";
-  const pctSort = getMaxPct(b) - getMaxPct(a);
-  if (pctSort !== 0) return pctSort;
-  if (aSupport !== bSupport) return aSupport ? -1 : 1;
-  return (PROVIDER_NAMES[a.provider] || a.provider).localeCompare(PROVIDER_NAMES[b.provider] || b.provider, "nb");
-}
-
-// Spenn-butikkene krever Spenns utvidelse, som bare finnes på datamaskin; på mobil brukes Spenn-appen
-// (samme regler som extensionen, se src/shared/provider-data.ts).
-const SPENN_EXTENSION_URL = "https://spenn.refunder.com/no/extension";
-const SPENN_APP_URL = "https://app.spenngroup.com/home";
 const SITE_IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-function isSpennExtensionOffer(o) {
-  return o.provider === "spenn" && o.activationUrl === SPENN_EXTENSION_URL;
-}
-function getSiteOfferTerms(o) {
-  const terms = o.terms || "";
-  if (!isSpennExtensionOffer(o) || !SITE_IS_MOBILE) return terms;
-  return terms.replace(/Krever Spenns egen nettleserutvidelse[^\n]*/, "På mobil tjenes Spenn via Spenn-appen: åpne butikken fra appen og fullfør kjøpet der.");
-}
-
-function getSiteOfferUrl(o) {
-  const referralUrl = SITE_PROVIDER_REFERRAL_URLS[o.provider];
-  if (referralUrl) return referralUrl;
-  if (isSpennExtensionOffer(o) && SITE_IS_MOBILE) return SPENN_APP_URL;
-  return o.provider === "trumf" || o.provider === "klarna" ? o.sourceUrl : o.activationUrl;
-}
-
-function normalizeName(name) {
-  let n = name
-    .replace(/\s+(?:NO|SE|DK|FI|EU|UK|US)\s*[-–]\s*AFF$/i, "")
-    .replace(/\s*[-–]\s*AFF$/i, "")
-    .replace(/\s+(?:NO|SE|DK|FI)$/, "")
-    .replace(/\.com$/i, "")
-    .replace(/\.no$/i, "")
-    .replace(/\.se$/i, "")
-    .replace(/\.eu$/i, "")
-    .trim();
-  const key = n.toLowerCase();
-  if (MERCHANT_ALIASES[key]) {
-    return MERCHANT_ALIASES[key];
-  }
-  return n;
-}
-
-function groupByMerchant(offers) {
-  // Domains that are aliases for another domain (treated as the same merchant)
-  const DOMAIN_ALIASES = {
-    "bestdrive.no": "dekkmann.no",
-    "dekkhotell.no": "dekkmann.no",
-    "jbl.com": "no.jbl.com",
-  };
-
-  // Normalize domains through aliases before grouping
-  function canonicalDomain(d) {
-    return DOMAIN_ALIASES[d] || d;
-  }
-
-  // Tracking domains that should be excluded from grouping (shared by many unrelated merchants).
-  // Count distinct merchant names per domain — a popular shop has many offers but few names,
-  // a tracking/umbrella domain has many different merchants.
-  const domainNames = {};
-  for (const o of offers) {
-    const nameKey = normalizeName(o.merchantName).toLowerCase().replace(/[^a-z0-9]/g, "");
-    for (const d of (o.domains || [])) {
-      (domainNames[d] = domainNames[d] || new Set()).add(nameKey);
-    }
-  }
-  const sharedDomains = new Set(Object.keys(domainNames).filter(d =>
-    domainNames[d].size > 8 || d === "cartrawler.com" || d.endsWith(".cartrawler.com") ||
-    d.includes("sjv.io") || d.includes("emjcd.com") || d.includes("jdoqocy.com") || d.includes("dpbolvw.net")
-  ));
-
-  // Union-find: group offers that share a domain
-  const domainToGroup = new Map();
-  const groups = [];
-
-  for (const o of offers) {
-    if (o.provider === "curve") continue;
-
-    const usableDomains = (o.domains || []).map(canonicalDomain).filter(d => !sharedDomains.has(d));
-    // An offer for several chains ("FFO hotellavtaler": Thon, Scandic, Strawberry) joins one
-    // group but must not bridge the chains into one card.
-    const brandLabels = new Set(usableDomains.map(d => d.split(".").slice(-2)[0]));
-    const bridgesBrands = brandLabels.size >= 3;
-    let group = null;
-
-    // Find existing group via domain overlap
-    for (const d of usableDomains) {
-      if (domainToGroup.has(d)) {
-        group = domainToGroup.get(d);
-        break;
-      }
-    }
-    // Also try by normalized name
-    const name = normalizeName(o.merchantName);
-    const nameKey = name.toLowerCase().replace(/[^a-z0-9]/g, "");
-    if (!group && domainToGroup.has("name:" + nameKey)) {
-      group = domainToGroup.get("name:" + nameKey);
-    }
-
-    if (!group) {
-      group = { name, domains: [], offers: [] };
-      groups.push(group);
-    }
-
-    // Prefer a nicely capitalized name (not all-caps, not all-lower)
-    const current = group.name;
-    if (current === current.toLowerCase() || current === current.toUpperCase()) {
-      if (name !== name.toLowerCase() && name !== name.toUpperCase()) {
-        group.name = name;
-      }
-    }
-
-    for (const d of (o.domains || [])) {
-      if (!group.domains.includes(d)) group.domains.push(d);
-    }
-    group.offers.push(o);
-
-    // Register all usable domains and name to point to this group
-    if (!bridgesBrands) {
-      for (const d of usableDomains) {
-        domainToGroup.set(d, group);
-      }
-    }
-    domainToGroup.set("name:" + nameKey, group);
-    (group.nameCounts ??= new Map()).set(name, (group.nameCounts.get(name) ?? 0) + 1);
-  }
-
-  for (const m of groups) {
-    // Name the card after the name most of its offers use ("Radisson", not one source's
-    // "Prize by Radisson, Solheimsviken Bergen"); ties go to the shorter name.
-    const named = [...(m.nameCounts ?? new Map())].filter(([n]) => n !== n.toLowerCase() && n !== n.toUpperCase());
-    if (named.length > 1) {
-      named.sort((a, b) => b[1] - a[1] || a[0].length - b[0].length);
-      m.name = named[0][0];
-    }
-    // Keep all products until filtering; one provider may offer both electricity
-    // and mobile at the same merchant. Deduplicate the visible offers in render.
-    m.offers.sort(compareOffers);
-    // Override group name based on primary domain when merchant names are generic
-    const DOMAIN_DISPLAY_NAMES = {
-      "strawberry.no": "Strawberry",
-      "gjensidige.no": "Gjensidige",
-      "if.no": "If Forsikring",
-      "tryg.no": "Tryg",
-      "fremtind.no": "Fremtind",
-      "dekkmann.no": "Bestdrive",
-      "unoscore.no": "Uno Score",
-    };
-    const primaryDomain = m.domains[0];
-    if (primaryDomain && DOMAIN_DISPLAY_NAMES[primaryDomain]) {
-      m.name = DOMAIN_DISPLAY_NAMES[primaryDomain];
-    }
-  }
-  return groups.sort((a, b) => a.name.localeCompare(b.name, "nb"));
-}
-
-const TRACKING_DOMAINS = ["sjv.io", "pxf.io", "emjcd.com", "jdoqocy.com", "dpbolvw.net", "anrdoezrs.net", "tkqlhce.com", "kqzyfj.com", "awstrack.me", "madmetrics.com", "synxis.com", "vpweb.no", "cartrawler.com"];
-
-function pickBestDomain(domains) {
-  if (!domains || domains.length === 0) return "";
-  const CC_SUBS = new Set(["no", "se", "dk", "fi", "de", "fr", "es", "it", "nl", "uk", "us", "eu", "nor"]);
-  const clean = domains.filter(d => {
-    if (TRACKING_DOMAINS.some(t => d.includes(t))) return false;
-    // Filter out obviously broken domains
-    if (d.includes(".com.com") || d.includes(".no.se") || d.includes(".no.no")) return false;
-    return true;
-  });
-  if (clean.length === 0) return "";
-  // Strip country-code subdomains to get base domain variants
-  const withBase = [...clean];
-  for (const d of clean) {
-    const parts = d.split(".");
-    if (parts.length >= 3 && CC_SUBS.has(parts[0])) {
-      const base = parts.slice(1).join(".");
-      if (!withBase.includes(base)) withBase.push(base);
-    }
-  }
-  // Prefer .no, then .com, then shortest domain (prefer shorter/base domains over CC subdomain variants)
-  const byLen = withBase.slice().sort((a, b) => a.length - b.length);
-  const no = byLen.find(d => d.endsWith(".no") || d.includes(".no/"));
-  if (no) return no;
-  const com = byLen.find(d => d.endsWith(".com") || d.includes(".com/"));
-  if (com) return com;
-  return byLen[0];
-}
+const getSiteOfferTerms = (o) => window.SHARED.getSiteOfferTerms(o, SITE_IS_MOBILE);
+const getSiteOfferUrl = (o) => window.SHARED.getSiteOfferUrl(o, SITE_IS_MOBILE);
 
 // Fold case and Nordic/diacritic characters so "bjornborg" finds "Björn Borg"
 // and "sormarka" finds "Sørmarka".
@@ -1376,65 +753,19 @@ function watchMoreMerchants() {
   rearmMoreMerchants();
 }
 
-function offerRowHtml(o, idx) {
-    const url = getSiteOfferUrl(o);
-    const calculatedLabel = currentAmount > 0 ? calcReward(o, currentAmount) : "";
-    const label = calculatedLabel || formatCompactReward(o);
-    const fullReward = formatReward(o);
-    const compact = formatCompactReward(o);
-    const terms = getSiteOfferTerms(o);
-    const hasBreakdown = terms.includes("\n") && (/\d+.*%/.test(terms) || /\d+\s*prosent/i.test(terms));
-    const rewardDetail = o.provider === "cbn" ? "" : (compact !== fullReward) ? fullReward : "";
-    const tipBase = o.provider === "cbn"
-      ? terms
-      : hasBreakdown
-      ? (currentAmount > 0 ? formatBreakdownWithAmounts(terms, currentAmount) : terms)
-      : (terms || PROVIDER_TIPS[o.provider] || "");
-    const tipText = [rewardDetail, tipBase].filter(Boolean).join("\n\n");
-    const cardOnly = ["sparebank1", "remember"].includes(o.provider);
-    const spennExtension = isSpennExtensionOffer(o) && !SITE_IS_MOBILE;
-    const appOnly = ["klarna", "spenn", "dreams"].includes(o.provider) && !spennExtension;
-    const warnText = "⚠ Betales med kort – kan ikke kombineres med ekstra cashback fra andre kort";
-    const appText = "Krever " + (PROVIDER_NAMES[o.provider] || o.provider) + "-appen for å aktivere cashback";
-    const welcome = PROVIDER_WELCOME_BONUSES[o.provider];
-    const fullTip = [cardOnly ? [tipText, warnText].filter(Boolean).join("\n\n") : appOnly ? [tipText, appText].filter(Boolean).join("\n\n") : tipText, welcome?.tip].filter(Boolean).join("\n\n");
-    const tooltipHtml = fullTip ? `<span class="offer-tooltip">${formatTooltipHtml(fullTip)}</span>` : "";
-    const warnIconHtml = cardOnly ? `<span class="offer-card-only-warn">⚠</span>` : appOnly ? `<span class="cbn-chip cbn-chip--muted app-chip">App</span>` : spennExtension ? `<span class="cbn-chip cbn-chip--muted app-chip">Utvidelse</span>` : "";
-    const adChipHtml = ["nettbonus", "spareborsen"].includes(o.provider) ? `<span class="cbn-chip cbn-chip--muted ad-chip">Annonse</span>` : "";
-    const welcomeChipHtml = welcome ? `<span class="cbn-chip cbn-chip--highlight">${esc(welcome.label)}</span>` : "";
-    const supportChipHtml = o.provider === "cbn" ? `<span class="cbn-chip cbn-chip--muted support-chip">Støtt oss</span><span class="cbn-chip cbn-chip--muted charity-chip">10% til veldedighet</span>` : "";
-    const campaignLabel = getOfferCampaignLabel(o);
-    const actionTitle = `Åpne ${campaignLabel || o.merchantName} – annonselenke`;
-    const campaignHtml = campaignLabel ? `<span class="offer-campaign">${esc(campaignLabel)}</span>` : "";
-    const providerChip = o.provider === "cbn"
-      ? `<a class="cbn-chip badge badge-cbn support-campaign-link" href="${esc(url)}" target="_blank" rel="sponsored noopener noreferrer" title="${esc(actionTitle)}" aria-label="${esc(actionTitle)}">${esc(PROVIDER_NAMES.cbn)}</a>`
-      : providerFilterChip(o.provider);
-    const bestClass = idx === 0 ? " offer--best" : "";
-    return `<span class="offer-wrap">${tooltipHtml}<span class="cbn-row offer${bestClass} ${cardOnly ? "offer-card-only" : ""}"><a class="offer-action" href="${esc(url)}" target="_blank" rel="${o.provider === "cbn" ? "sponsored noopener noreferrer" : "noreferrer"}"${o.provider === "cbn" ? ` aria-label="${esc(actionTitle)}"` : ""}>
-      ${campaignLabel ? '<span class="offer-heading offer-label">' : ''}<span class="offer-reward" data-reward="${esc(JSON.stringify(o))}">${esc(label)}</span>${campaignHtml}${campaignLabel ? '</span>' : ''}
-      ${warnIconHtml}${welcomeChipHtml}${adChipHtml}${supportChipHtml}</a>${providerChip}
-    </span></span>`;
-}
-
 function merchantParts(m) {
   const domain = pickBestDomain(m.domains);
-  const favicon = getMerchantFaviconUrl(domain);
-  const letter = esc(m.name.charAt(0).toUpperCase());
-  const iconHtml = favicon
-    ? `<img class="merchant-icon" src="${favicon}" alt="" loading="lazy" onload="if(this.naturalWidth<20){this.style.display='none';this.nextElementSibling.style.display='flex'}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="merchant-icon merchant-icon-fallback" style="display:none">${letter}</span>`
-    : `<span class="merchant-icon merchant-icon-fallback">${letter}</span>`;
+  const iconHtml = merchantIconHtml(m.name, domain);
   const storeUrl = domain ? `https://${domain}` : "";
   const nameHtml = storeUrl
     ? `<a class="merchant-name" href="${esc(storeUrl)}" target="_blank" rel="noreferrer">${esc(m.name)}</a>`
     : `<span class="merchant-name">${esc(m.name)}</span>`;
-  const visibleOffers = getVisibleMerchantOffers(m);
-  const cashbackOffers = visibleOffers.filter(o => o.provider !== "rabattkode" && (o.provider !== "dnb" || !o.discountCode) && o.provider !== "tfbank");
-  const codeOffers = visibleOffers.filter(o => (o.provider === "rabattkode" || o.provider === "dnb" || o.provider === "tfbank") && o.discountCode);
-  return { iconHtml, nameHtml, cashbackOffers, codeOffers };
+  const { cashbackOffers, codeOffers } = getVisibleShopOffers(m.offers, matchesActiveFilters);
+  return { domain, iconHtml, nameHtml, cashbackOffers, codeOffers };
 }
 
 // One compact benefit: reward, provider chip and the labels the cards also show (app, ad, welcome bonus).
-function miniOfferHtml(o, best) {
+function miniOfferHtml(o, best, domain) {
   const label = (currentAmount > 0 ? calcReward(o, currentAmount) : "") || formatCompactReward(o);
   const name = PROVIDER_NAMES[o.provider] || o.provider;
   const ad = ["nettbonus", "spareborsen"].includes(o.provider);
@@ -1444,7 +775,7 @@ function miniOfferHtml(o, best) {
   const terms = getSiteOfferTerms(o);
   const reward = formatReward(o);
   const tip = [reward !== label ? reward : "", terms || PROVIDER_TIPS[o.provider] || "", welcome?.tip].filter(Boolean).join("\n\n");
-  return `<span class="offer-wrap mini-offer-wrap">${tip ? `<span class="offer-tooltip">${formatTooltipHtml(tip)}</span>` : ""}<a class="mini-offer${best ? " mini-offer--best" : ""}" href="${esc(getSiteOfferUrl(o))}" target="_blank" rel="${ad || support ? "sponsored noopener noreferrer" : "noreferrer"}"><span class="offer-reward" data-reward="${esc(JSON.stringify(o))}">${esc(label)}</span><span class="cbn-chip badge badge-${esc(o.provider)}">${esc(name)}</span>${app ? '<span class="cbn-chip cbn-chip--muted app-chip">App</span>' : ""}${welcome ? `<span class="cbn-chip cbn-chip--highlight">${esc(welcome.label)}</span>` : ""}${ad ? '<span class="cbn-chip cbn-chip--muted ad-chip">Annonse</span>' : ""}${support ? '<span class="cbn-chip cbn-chip--muted support-chip">Støtt oss</span>' : ""}</a></span>`;
+  return `<span class="offer-wrap mini-offer-wrap">${tip ? `<span class="offer-tooltip">${formatTooltipHtml(tip)}</span>` : ""}<a class="mini-offer${best ? " mini-offer--best" : ""}" href="${esc(getSiteOfferUrl(o))}" data-click="${esc(offerClickKey(o.provider, domain))}" target="_blank" rel="${ad || support ? "sponsored noopener noreferrer" : "noreferrer"}"><span class="offer-reward" data-reward="${esc(JSON.stringify(o))}">${esc(label)}</span><span class="cbn-chip badge badge-${esc(o.provider)}">${esc(name)}</span>${app ? '<span class="cbn-chip cbn-chip--muted app-chip">App</span>' : ""}${welcome ? `<span class="cbn-chip cbn-chip--highlight">${esc(welcome.label)}</span>` : ""}${ad ? '<span class="cbn-chip cbn-chip--muted ad-chip">Annonse</span>' : ""}${support ? '<span class="cbn-chip cbn-chip--muted support-chip">Støtt oss</span>' : ""}</a></span>`;
 }
 
 // A discount code in the table: what it gives, the code and a copy button (bound in bindMerchantCards).
@@ -1456,12 +787,12 @@ function miniCodeHtml(o) {
 }
 
 function merchantRowHtml(m) {
-  const { iconHtml, nameHtml, cashbackOffers, codeOffers } = merchantParts(m);
+  const { domain, iconHtml, nameHtml, cashbackOffers, codeOffers } = merchantParts(m);
   const best = cashbackOffers[0];
   return `<tr class="merchant merchant-row" data-letter="${esc(merchantLetter(m))}">
     <td><div class="merchant-header">${iconHtml}${nameHtml}</div></td>
     <td class="num merchant-best">${best ? `<span class="offer-reward" data-reward="${esc(JSON.stringify(best))}">${esc((currentAmount > 0 ? calcReward(best, currentAmount) : "") || formatCompactReward(best))}</span>` : ""}</td>
-    <td><div class="mini-offers">${cashbackOffers.map((o, index) => miniOfferHtml(o, index === 0)).join("")}</div></td>
+    <td><div class="mini-offers">${cashbackOffers.map((o, index) => miniOfferHtml(o, index === 0, domain)).join("")}</div></td>
     <td><div class="mini-codes">${codeOffers.slice(0, 3).map(miniCodeHtml).join("")}${codeOffers.length > 3 ? `<span class="mini-code-more">+${codeOffers.length - 3}</span>` : ""}</div></td>
   </tr>`;
 }
@@ -1472,26 +803,19 @@ function merchantCardHtml(m) {
   renderedMerchants.prevLetter = currentLetter;
   const key = m.name.toLowerCase();
   const domain = pickBestDomain(m.domains);
-  const favicon = getMerchantFaviconUrl(domain);
-  const hasIcon = Boolean(favicon);
-  const letter = esc(m.name.charAt(0).toUpperCase());
-  const iconHtml = hasIcon
-    ? `<img class="merchant-icon" src="${favicon}" alt="" loading="lazy" onload="if(this.naturalWidth<20){this.style.display='none';this.nextElementSibling.style.display='flex'}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="merchant-icon merchant-icon-fallback" style="display:none">${letter}</span>`
-    : `<span class="merchant-icon merchant-icon-fallback">${letter}</span>`;
-  const visibleOffers = getVisibleMerchantOffers(m);
-  const cashbackOffers = visibleOffers.filter(o => o.provider !== "rabattkode" && (o.provider !== "dnb" || !o.discountCode) && o.provider !== "tfbank");
-  const codeOffers = visibleOffers.filter(o => (o.provider === "rabattkode" || o.provider === "dnb" || o.provider === "tfbank") && o.discountCode);
-  const offerHtml = cashbackOffers.map(offerRowHtml).join("");
+  const iconHtml = merchantIconHtml(m.name, domain);
+  const { cashbackOffers, codeOffers } = getVisibleShopOffers(m.offers, matchesActiveFilters);
+  const offerHtml = cashbackOffers.map((o, index) => window.SHARED.offerRowHtml(o, { best: index === 0, amount: currentAmount, mobile: SITE_IS_MOBILE, shop: domain, providerHref: getProviderFilterHref })).join("");
   const cryptoSubDomain = m.domains.find(d => CRYPTO_SUBSCRIPTIONS[d]);
   const cryptoSubName = cryptoSubDomain !== undefined ? CRYPTO_SUBSCRIPTIONS[cryptoSubDomain] : null;
   const cryptoSelectedHtml = selectedQuickFilters.size === 0 && cryptoSubName && (!hasProviderFilter() || selectedProviders.has("crypto")) ? (() => {
     const tipText = `Crypto.com Visa-kort.\nJade/Obsidian: 6 mnd gratis ${cryptoSubName}\nPlatin: 3 mnd gratis ${cryptoSubName}`;
-    return `<span class="offer-wrap"><span class="offer-tooltip">${formatTooltipHtml(tipText)}</span><span class="cbn-row offer"><a class="offer-action" href="https://crypto.com/app/ns3fma5hou" target="_blank" rel="noreferrer"><span class="offer-reward">3-6 mnd gratis</span><span class="cbn-chip cbn-chip--muted ad-chip">Annonse</span></a>${providerFilterChip("crypto", "Crypto")}</span></span>`;
+    return `<span class="offer-wrap"><span class="offer-tooltip">${formatTooltipHtml(tipText)}</span><span class="cbn-row offer"><a class="offer-action" href="https://crypto.com/app/ns3fma5hou" data-click="${esc(offerClickKey("crypto", domain))}" target="_blank" rel="noreferrer"><span class="offer-reward">3-6 mnd gratis</span><span class="cbn-chip cbn-chip--muted ad-chip">Annonse</span></a>${providerFilterChip("crypto", "Crypto")}</span></span>`;
   })() : "";
   const hasCurve = m.domains.some(d => curveDomains.has(d));
   const curveSelectedHtml = selectedQuickFilters.size === 0 && hasCurve && (!hasProviderFilter() || selectedProviders.has("curve")) ? (() => {
     const tipText = `Curve Pro/Pro+.\nVelg ${m.name} i Curve-appen.\nMaks 6 butikker (Pro, €9,99/mnd)\neller 12 (Pro+, €17,99/mnd).\nKombineres med annen cashback.`;
-    return `<span class="offer-wrap"><span class="offer-tooltip">${formatTooltipHtml(tipText)}</span><span class="cbn-row offer"><a class="offer-action" href="https://www.curve.com/join#D5GXXJJD" target="_blank" rel="noreferrer"><span class="offer-reward" data-pct-curve="1">${currentAmount > 0 ? `+${Math.round(currentAmount * 0.01)} kr` : '+1 %'}</span><span class="cbn-chip cbn-chip--muted ad-chip">Annonse</span></a>${providerFilterChip("curve", "Curve")}</span></span>`;
+    return `<span class="offer-wrap"><span class="offer-tooltip">${formatTooltipHtml(tipText)}</span><span class="cbn-row offer"><a class="offer-action" href="https://www.curve.com/join#D5GXXJJD" data-click="${esc(offerClickKey("curve", domain))}" target="_blank" rel="noreferrer"><span class="offer-reward" data-pct-curve="1">${currentAmount > 0 ? `+${Math.round(currentAmount * 0.01)} kr` : '+1 %'}</span><span class="cbn-chip cbn-chip--muted ad-chip">Annonse</span></a>${providerFilterChip("curve", "Curve")}</span></span>`;
   })() : "";
   const selectedHtml = curveSelectedHtml + cryptoSelectedHtml;
   const filterCodes = hasProviderFilter() || selectedQuickFilters.size > 0;
@@ -1508,7 +832,7 @@ function merchantCardHtml(m) {
       : "";
     return `<div class="code-item-row" data-net="0">
       ${codeTooltipHtml}<div class="cbn-row code-item">
-        <a class="code-reward" href="${esc(o.sourceUrl || o.activationUrl)}" target="_blank" rel="noreferrer" title="Åpne tilbudet" ${/\%/.test(o.reward) ? `data-pct="${parseFloat(o.reward) || 0}" data-orig-reward="${esc(o.reward)}"` : ''}>${esc(codeLabel)}</a>
+        <a class="code-reward" href="${esc(o.sourceUrl || o.activationUrl)}" data-click="${esc(offerClickKey(o.provider, domain))}" target="_blank" rel="noreferrer" title="Åpne tilbudet" ${/\%/.test(o.reward) ? `data-pct="${parseFloat(o.reward) || 0}" data-orig-reward="${esc(o.reward)}"` : ''}>${esc(codeLabel)}</a>
         <span class="code-copy-group"><span class="code-value">${esc(code)}</span><button class="cbn-button cbn-button--quiet code-copy-btn" type="button" data-code="${esc(code)}"><span class="copy-tooltip">Kopier: ${esc(code)}</span>${COPY_SVG}</button></span>
         <button class="cbn-button cbn-button--quiet vote-btn" type="button" data-vote="-1">${THUMBS_DOWN_SVG}<span class="vote-count"></span><span class="vote-tooltip">Koden er utgått</span></button>
         <button class="cbn-button cbn-button--quiet vote-btn" type="button" data-vote="1">${THUMBS_UP_SVG}<span class="vote-count"></span><span class="vote-tooltip">Koden fungerer!</span></button>
@@ -1814,29 +1138,8 @@ function formatReward(o) {
   return window.SHARED.formatRewardLabel(o.reward || "", o.provider);
 }
 
-function getCodeSourceProvider(o) {
-  if (o.provider === "dnb") return "dnb";
-  if (o.provider === "tfbank") return "tfbank";
-  const sourceUrl = o.sourceUrl || o.activationUrl || "";
-  let hostname = "";
-  try {
-    hostname = new URL(sourceUrl).hostname.replace(/^www\./, "").toLowerCase();
-  } catch {
-    return "";
-  }
-  if (hostname === "vebl.no" || hostname.endsWith(".vebl.no")) return "vebl";
-  if (hostname === "bob.no" || hostname.endsWith(".bob.no")) return "bob";
-  if (hostname === "dnb.no" || hostname.endsWith(".dnb.no")) return "dnb";
-  if (hostname === "tfbank.no" || hostname.endsWith(".tfbank.no")) return "tfbank";
-  return "";
-}
-
 function formatKr(n) {
   return window.SHARED.formatKr(n);
-}
-
-function formatBreakdownWithAmounts(terms, amount) {
-  return window.SHARED.formatBreakdownWithAmounts(terms, amount);
 }
 
 function calcReward(o, amount) {

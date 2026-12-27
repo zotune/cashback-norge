@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dagligvarer · Cashback Norge</title>
-<script src="/theme.js?v=6"></script>
+<script src="/theme.js?v=7"></script>
 <link rel="stylesheet" href="/site.css?v=10">
 <link rel="stylesheet" href="/offer-list.css?v=9">
 <meta name="description" content="Ukens tilbud fra kundeavisene til REMA 1000, KIWI, MENY, Coop, SPAR, Joker, Bunnpris og flere – søk, sorter på rabatt og sammenlign på tvers av butikkene.">
+<link rel="canonical" href="https://cashbacknorge.no/dagligvarer/">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=quokka-1">
 <link rel="icon" type="image/png" href="/favicon.png?v=quokka-1">
 <style>
@@ -31,7 +32,7 @@
     <span>Se cashback, rabatter og prismatch mens du surfer.</span>
   </p>
   <nav class="install-links" aria-label="Installer cashback-varsler">
-    <a class="cbn-button install-link install-chrome" href="https://chromewebstore.google.com/detail/jlephlinnjimkglbodkelonjohanlbmh" target="_blank" rel="noopener noreferrer" aria-label="Installer i Chrome på PC eller Mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="M12 8.2h8.2M8.7 14 4.5 6.8m9.1 8.7L9.4 20.6"/></svg><span class="install-label">Chrome<small>PC/Mac</small></span></a>
+    <a class="cbn-button install-link install-chrome" href="https://chromewebstore.google.com/detail/jlephlinnjimkglbodkelonjohanlbmh" data-click="installer/chrome" target="_blank" rel="noopener noreferrer" aria-label="Installer i Chrome på PC eller Mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="M12 8.2h8.2M8.7 14 4.5 6.8m9.1 8.7L9.4 20.6"/></svg><span class="install-label">Chrome<small>PC/Mac</small></span></a>
     <a class="cbn-button install-link install-iphone" href="/iphone/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg><span class="install-label">iPhone/iPad<small>Safari</small></span></a>
     <a class="cbn-button install-link install-android" href="/android/" aria-label="Installer på Android med Firefox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 5-2-3m12 3 2-3M4 10a8 8 0 0 1 16 0zM4 13v6h16v-6M8 19v3m8-3v3M1 12v6m22-6v6"/><circle cx="8" cy="7" r=".7" fill="currentColor" stroke="none"/><circle cx="16" cy="7" r=".7" fill="currentColor" stroke="none"/></svg><span class="install-label">Android<small>Firefox</small></span></a>
   </nav>
@@ -50,7 +51,7 @@
   <p class="note" id="note"></p>
   <footer class="footer" style="margin-bottom:56px;">
     <nav style="margin-bottom:6px;">
-      <a href="/om-oss/">Om oss</a> · <a href="/informasjonskapsler/">Informasjonskapsler</a>
+      <a href="/butikk/">Butikker</a> · <a href="/om-oss/">Om oss</a> · <a href="/informasjonskapsler/">Informasjonskapsler</a>
     </nav>
     <div>© 2026 Cashback Norge · Uavhengig oversikt, ikke tilknyttet butikkene</div>
   </footer>
@@ -58,8 +59,8 @@
 <div class="fixed-footer">
   <div class="tip-line"></div>
 </div>
-<script src="/shared-data.js?v=11"></script>
-<script src="/offer-list.js?v=11"></script>
+<script src="/shared-data.js?v=12"></script>
+<script src="/offer-list.js?v=12"></script>
 <script>
 // Data: /grocery-offers.json, built by the daily crawl from the supermarkets' flyers (Tjek's
 // offer data). Votes use the same Supabase functions as the discount codes, key "dagligvarer".

@@ -452,17 +452,19 @@
         return `<th${column.num ? ' class="num"' : ""}${column.sort ? ` data-sort="${column.sort}" title="Sorter etter ${column.label.toLowerCase()}"` : ""}${sorted}>${esc(column.label)}</th>`;
       }).join("")}</tr></thead><tbody></tbody></table>`;
     }
+    // Counted per shop, e.g. klikk/tilbud/komplett (src/site/click-count.ts).
+    const clickAttr = (item) => ` data-click="${esc(`${location.pathname.split("/")[1] || "tilbud"}/${item.store.label}`)}"`;
     const thumbHtml = (item) => item.imageUrl
-      ? `<a class="deal-thumb" href="${esc(item.link.url)}" target="_blank" rel="noopener" data-preview="${esc(item.imageUrl)}" aria-label="Åpne ${esc(item.title)}"><img src="${esc(item.imageUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('deal-thumb--empty');this.remove()"></a>`
+      ? `<a class="deal-thumb" href="${esc(item.link.url)}"${clickAttr(item)} target="_blank" rel="noopener" data-preview="${esc(item.imageUrl)}" aria-label="Åpne ${esc(item.title)}"><img src="${esc(item.imageUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('deal-thumb--empty');this.remove()"></a>`
       : `<span class="deal-thumb deal-thumb--empty" aria-hidden="true"></span>`;
     const rankHtml = (item) => config.toplists && state.ranks.has(item.id) ? `<span class="cbn-chip cbn-chip--muted deal-rank" title="Plassering i den samlede topplisten før søk og filtrering">#${state.ranks.get(item.id)}</span>` : "";
     const sourcesHtml = (item) => `<span class="deal-sources">${(item.sources ?? []).map((source) => `<button class="cbn-button cbn-button--brand cbn-chip badge badge-${esc(source.source)} deal-source" type="button" data-only-source="${esc(source.source)}" aria-label="Vis bare tilbud fra ${esc(window.SHARED.PROVIDER_NAMES[source.source] || source.source)}" title="${esc(`Vis bare ${window.SHARED.PROVIDER_NAMES[source.source] || source.source} · ${kr(source.amount)} · ${source.store.label}${source.updatedAt ? ` · Hentet ${formatDate(source.updatedAt)}` : ""}`)}">${esc(window.SHARED.PROVIDER_NAMES[source.source] || source.source)}</button>`).join(" ")}</span>`;
-    const titleHtml = (item) => `<span class="deal-title"><a href="${esc(item.link.url)}"${item.imageUrl ? ` data-preview="${esc(item.imageUrl)}"` : ""} target="_blank" rel="noopener" title="${esc(item.link.label)}">${esc(item.title)}</a></span>`;
+    const titleHtml = (item) => `<span class="deal-title"><a href="${esc(item.link.url)}"${item.imageUrl ? ` data-preview="${esc(item.imageUrl)}"` : ""}${clickAttr(item)} target="_blank" rel="noopener" title="${esc(item.link.label)}">${esc(item.title)}</a></span>`;
     const storeHtml = (item) => {
       const initial = features.category ? `<span class="deal-store-initial" aria-hidden="true"${item.store.iconUrl ? ' style="display:none"' : ""}>${esc(item.store.label.charAt(0))}</span>` : "";
       const chip = `<span class="cbn-chip badge ${esc(item.store.className ?? "cbn-chip--muted")}">${item.store.iconUrl ? `<img class="deal-store-icon" src="${esc(item.store.iconUrl)}" alt="" loading="lazy" onerror="this.nextElementSibling.style.display='inline-flex';this.remove()">` : ""}${initial}<span class="deal-store-name">${esc(item.store.label)}</span></span>`;
       if (!features.category) return `<button class="cbn-button cbn-button--quiet deal-store-filter" type="button" data-store-group="${esc(item.group)}" title="Vis bare ${esc(item.store.label)}" aria-label="Vis bare ${esc(item.store.label)}">${chip}</button>`;
-      const store = item.store.url ? `<a class="deal-store-link" href="${esc(item.store.url)}" target="_blank" rel="noopener" title="Gå til ${esc(item.store.label)}">${chip}</a>` : chip;
+      const store = item.store.url ? `<a class="deal-store-link" href="${esc(item.store.url)}"${clickAttr(item)} target="_blank" rel="noopener" title="Gå til ${esc(item.store.label)}">${chip}</a>` : chip;
       return store;
     };
     const categoryHtml = (item) => `<span class="deal-categories">${item.group ? `<button class="category-link deal-main-category" type="button" data-only-group="${esc(item.group)}" title="Vis hele ${esc(item.group)}">${esc(item.group)}</button>` : ""}${item.group && item.category && item.group !== item.category ? `<span class="category-sep" aria-hidden="true">›</span><button class="category-link" type="button" data-category="${esc(item.category)}" data-category-group="${esc(item.group)}" title="Vis bare ${esc(item.category)}">${esc(item.category)}</button>` : ""}</span>`;

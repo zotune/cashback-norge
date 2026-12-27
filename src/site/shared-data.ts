@@ -23,6 +23,8 @@ import { QUICK_FILTERS, matchesOfferQuickFilters } from "../shared/offer-filters
 import { getOfferCampaignLabel, getVisibleOfferKey } from "../shared/offer-context";
 import { getCardBenefitOffers, getFreeCards, watchCardBenefitDate } from "../shared/card-benefits";
 import * as SITE_UI from "./site-ui";
+import { applyProviderMeta, getCodeSourceProvider, getSiteOfferTerms, getSiteOfferUrl, getVisibleShopOffers, groupByMerchant, isSpennExtensionOffer, pickBestDomain } from "../shared/merchant-groups";
+import { merchantIconHtml, offerClickKey, offerRowHtml, providerChipHtml } from "./offer-row";
 import { createDealMerchantLookup, getMerchantFaviconUrl } from "../shared/deal-merchants";
 import { getPrisjaktDealGroup, getDealLowPrice, PRISJAKT_DEAL_GROUPS } from "../shared/prisjakt-deals";
 import { GROCERY_CHAIN_LIST, getGroceryChain, getGroceryOfferLink, getGrocerySearchQuery, getGroceryUnitPrice, getGroceryCardBonus, GROCERY_CARD_BONUSES } from "../shared/grocery-chains";
@@ -68,6 +70,18 @@ Object.assign(window, {
     getPrisjaktDealGroup,
     getDealLowPrice,
     PRISJAKT_DEAL_GROUPS,
+    applyProviderMeta,
+    getCodeSourceProvider,
+    getSiteOfferTerms,
+    getSiteOfferUrl,
+    getVisibleShopOffers,
+    groupByMerchant,
+    isSpennExtensionOffer,
+    pickBestDomain,
+    merchantIconHtml,
+    offerClickKey,
+    offerRowHtml,
+    providerChipHtml,
     ...SITE_UI,
     createDealMerchantLookup,
     getMerchantFaviconUrl,

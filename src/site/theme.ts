@@ -1,5 +1,9 @@
 import { bindThemeTarget, createThemeStore, installThemeStyles, mountThemeControl, THEME_STORAGE_KEY } from "../shared/theme";
 import { addSiteTooltipButtons, createTooltipController } from "../shared/tooltips";
+import { installClickCount } from "./click-count";
+
+// theme.js is the one script every page loads.
+installClickCount(document);
 
 const tooltipController = createTooltipController(document);
 declare global {

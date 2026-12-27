@@ -37,6 +37,7 @@ export function renderSupportFooter(line: HTMLElement, pick: SupportAdvertisemen
   link.target = "_blank";
   link.rel = pick.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer";
   link.textContent = getSupportAdvertisementText(pick);
+  link.dataset.click = `annonse/${new URL(pick.url).hostname.replace(/^www\./, "")}`;
   const mascot = document.createElement("span");
   mascot.className = "quokka-love quokka-love--couple";
   mascot.setAttribute("role", "img");
