@@ -1,6 +1,6 @@
 // Order: each source's own popularity ranking, as on its deal page — Klarna's sale page
 // (GLOBALRANK_ASC), Godpris "Mest populære" (?s=popularity) and Prisradar's default
-// "Populær" sort; Prisjakt's comes from prisjakt-deals.ts. Tek.no has no popularity order.
+// "Populær" sort; Prisjakt's comes from prisjakt-deals.ts. Tek.no's is the order of its deal page.
 // Structured APIs first. Godpris' current list has no verified list API, so
 // only its own product-card links/discounts use Cheerio; prices always come
 // from named Product JSON-LD and concrete in-stock offers. Prisradar list links
@@ -14,7 +14,8 @@ import { readComparisonProductLdJson, readLdJsonScripts, readNextProductData, re
 import { readPriceAmount } from "../shared/price.js";
 import { isValidGtin } from "../shared/product-match.js";
 import type { DealSource, ProductDeal } from "../shared/product-deals.js";
-import { readTekDeals, TEK_DEALS_API, TEK_DEALS_PAGE_SIZE, tekDealsRequest } from "../shared/tek-deals.js";
+import { TEK_DEAL_ROWS } from "../shared/tek-deal-rows.js";
+import { confirmTekStock, readTekDeals, readTekRow, TEK_DEALS_API, TEK_DEALS_PAGE_SIZE, tekDealsRequest, tekRowUrl, tekStockRequest } from "../shared/tek-deals.js";
 import { godprisHistoryUrl, klarnaPriceHistoryUrl, prisradarHistoryRequest, readGodprisHistorySection, readKlarnaPriceHistory, readPrisradarPriceHistory } from "../shared/deal-price-history.js";
 import type { Logger } from "./logger.js";
 
@@ -27,11 +28,11 @@ const safeUrl = (url: string) => url.replace(/([?&](?:api_key|key|token)=)[^&]+/
 
 export async function fetchProductDealSource(input: SourceInput): Promise<ProductDeal[]> {
   // Prisradar lists ~40 offers per page (three pages read); Godpris shows 48 on one page.
-  const maxProducts = Math.max(1, Math.min(150, Number.isFinite(input.maxProducts) ? Math.trunc(input.maxProducts!) : input.source === "klarna" ? 150 : 100));
+  const maxProducts = Math.max(1, Math.min(input.source === "tek" ? 500 : 150, Number.isFinite(input.maxProducts) ? Math.trunc(input.maxProducts!) : input.source === "tek" ? 500 : input.source === "klarna" ? 150 : 100));
   const pages = Math.max(1, Math.min(3, Number.isFinite(input.maxPages) ? Math.trunc(input.maxPages!) : 3));
   const candidates = new Set<string>();
   const deals: ProductDeal[] = [];
-  let listed = 0, tekProducts = 0, failures = 0, listingFailed = false, rankOffset = 0;
+  let listed = 0, tekProducts = 0, tekStockAsked = 0, tekStockRead = 0, failures = 0, listingFailed = false, rankOffset = 0;
   const configuration = new Configuration();
   configuration.useStorageClient(new MemoryStorage({ persistStorage: false }));
   const crawler = new CheerioCrawler({
@@ -65,9 +66,24 @@ export async function fetchProductDealSource(input: SourceInput): Promise<Produc
         }
         return;
       }
+      if (request.userData.kind === "stock") { deals.push(...confirmTekStock(request.userData.deals as ProductDeal[], JSON.parse(html))); tekStockRead++; return; }
       const offset = Number(request.userData.offset ?? 0);
+      if (input.source === "tek" && request.userData.row !== undefined) {
+        const row = request.userData.row as number;
+        const page = readTekRow(JSON.parse(html), input.generatedAt, row);
+        listed++;
+        tekProducts += page.listed;
+        // A product in several rows is checked once.
+        const added = page.deals.filter((deal) => candidates.size < maxProducts && !candidates.has(deal.id) && candidates.add(deal.id));
+        if (added.length) {
+          tekStockAsked++;
+          const { url, headers, body } = tekStockRequest(added);
+          await crawler.addRequests([new Request({ url: input.requestUrl?.(url) ?? url, method: "POST", payload: body, headers, uniqueKey: `stock:tek:${row}`, userData: { kind: "stock", row, deals: added } })]);
+        }
+        return;
+      }
       if (input.source === "tek") {
-        // The list has the whole offer; there are no detail pages. A list without usable deals is a valid answer.
+        // The record-low list has the whole offer with stock status. A list without usable deals is a valid answer.
         const page = readTekDeals(JSON.parse(html), input.generatedAt, offset);
         listed++;
         tekProducts += page.listed;
@@ -97,7 +113,8 @@ export async function fetchProductDealSource(input: SourceInput): Promise<Produc
     async failedRequestHandler({ request }, error) {
       failures++;
       if (request.userData.kind === "list") listingFailed = true;
-      input.logger.warn(`${input.source} deals: ${safeUrl(request.url)} (${safeUrl(error.message).slice(0, 250)})`);
+      const row = TEK_DEAL_ROWS[request.userData.row as number]?.title;
+      input.logger.warn(`${input.source} deals: ${row ? `${request.userData.kind === "stock" ? "lager" : "liste"} «${row}», ` : ""}${safeUrl(request.url).slice(0, 200)} (${safeUrl(error.message).slice(0, 250)})`);
     },
   }, configuration);
   function historyRequest(deal: ProductDeal, candidateId: string, index: number): Request | undefined {
@@ -118,12 +135,15 @@ export async function fetchProductDealSource(input: SourceInput): Promise<Produc
     if (input.source === "klarna") { url.searchParams.set("sorting", "GLOBALRANK_ASC"); url.searchParams.set("af_PRICE_DROP", "-90_-10"); url.searchParams.set("size", "50"); url.searchParams.set("offset", String(offset)); }
     return new Request({ url: input.requestUrl?.(url.href) ?? url.href, userData: { kind: "list", offset }, uniqueKey: `list:${input.source}:${offset}` });
   }
-  await crawler.run([listingRequest()]);
-  if (input.source === "tek" && listed && !listingFailed) {
-    input.logger.info(`tek deals: ${deals.length}/${tekProducts} products in stock with a pre-price and without a mobile subscription`);
-    return deals;
+  // Tek's rows are separate requests: one that fails leaves the others. With no list or no stock answer, the previous offers are reused.
+  const tekRows = input.source === "tek" ? TEK_DEAL_ROWS.map((_row, row) => { const url = tekRowUrl(row); return new Request({ url: input.requestUrl?.(url) ?? url, headers: { Accept: "application/json" }, uniqueKey: `row:tek:${row}`, userData: { kind: "list", row } }); }) : [];
+  await crawler.run([...tekRows, listingRequest()]);
+  const tekBlocked = tekStockAsked > 0 && tekStockRead === 0;
+  if (input.source === "tek" && listed && (deals.length || !listingFailed) && !tekBlocked) {
+    input.logger.info(`tek deals: ${deals.length} in stock with a pre-price and without a mobile subscription, of ${tekProducts} listed in ${listed}/${TEK_DEAL_ROWS.length + 1} lists (${failures} failed requests)`);
+    return deals.sort((a, b) => a.sourceRank - b.sourceRank);
   }
-  if (!listed || listingFailed || !deals.length) throw new Error(`${input.source} deals: ${listed} listing pages, ${candidates.size} candidates, ${deals.length} verified deals, ${failures} failed requests`);
+  if (!listed || listingFailed || tekBlocked || !deals.length) throw new Error(`${input.source} deals: ${listed} listing pages, ${candidates.size} candidates, ${deals.length} verified deals, ${failures} failed requests`);
   input.logger.info(`${input.source} deals: ${deals.length}/${candidates.size} verified in-stock offers (${failures} failed requests)`);
   return deals.sort((a, b) => a.sourceRank - b.sourceRank);
 }

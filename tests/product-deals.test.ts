@@ -10,7 +10,8 @@ import { readOtherDealPage, fetchProductDealSource } from "../src/backend/produc
 import { collectProductDeals } from "../src/backend/product-deals.js";
 import { isProductDealsCatalog, isSameDealProduct, rankProductDeals, type ProductDeal, type ProductDealsCatalog } from "../src/shared/product-deals.js";
 import { readLdJsonScripts, selectProductLdJson } from "../src/shared/product-data.js";
-import { isMobileOperatorShop, readTekDeals } from "../src/shared/tek-deals.js";
+import { TEK_DEAL_ROWS } from "../src/shared/tek-deal-rows.js";
+import { confirmTekStock, isMobileOperatorShop, readTekDeals, readTekRow } from "../src/shared/tek-deals.js";
 
 const now = "2026-11-07T12:00:00Z";
 const product = { id: "12345", name: "Sony WH-1000XM6 Black", url: "/pl/cl94/12345/Hodetelefoner/Sony-WH-1000XM6-Black/", condition: "NEW", lowestPrice: { amount: "2990.00", currency: "NOK" }, priceDrop: { oldPrice: { amount: "3990.00", currency: "NOK" } }, category: { name: "Hodetelefoner" } };
@@ -184,32 +185,73 @@ test("Tek.no deals need a Prisjakt offer in stock with a pre-price, and never a 
   assert.throws(() => readTekDeals({ data: {} }, now), /no products array/);
 });
 
-test("Tek.no is fetched with one bounded POST list, retries, and merges with the same Prisjakt product", async () => {
-  const bodies: string[] = [];
-  let mode: "ok" | "challenge" | "telecom" = "ok";
+// Trimmed from tek.no's best-offers and Prisjakt's product data 2026-12-28.
+const tekRowItem = { prisjaktId: "13584258", name: "Sonos Ace", storeName: "Soundgarden", price: 2390, originalPrice: 4390, discount: 46, rating: 9, category: { id: "94", name: "Hodetelefoner", rank: 1 },
+  images: [{ url: "https://media.pji.nu/ace.webp?height=280" }], url: "https://www.prisjakt.no/product.php?p=13584258&ref=61963" };
+const stockOffer = { condition: "NEW", stock: { status: "in_stock" }, shop: { name: "Soundgarden", currency: "NOK" }, price: { exclShipping: 2390 } };
+const stockAnswer = (offers: unknown[], id = "13584258") => ({ data: { [`p${id}`]: { offers } } });
+
+test("a row on Tek.no's deal page counts only with a pre-price, and with the same offer new and in stock at Prisjakt", () => {
+  const read = (change: object, row = 0) => readTekRow({ transformedResponse: [{ ...tekRowItem, ...change }] }, now, row).deals;
+  const [ace] = read({});
+  assert.deepEqual(ace, { id: "13584258", name: "Sonos Ace", store: "Soundgarden", price: 2390, originalPrice: 4390, source: "tek", sourceRank: 1, updatedAt: now, currency: "NOK",
+    productUrl: "https://www.prisjakt.no/product.php?p=13584258", imageUrl: "https://media.pji.nu/ace.webp?height=280", category: "Hodetelefoner" });
+  assert.equal(read({}, 3)[0]?.sourceRank, 31);
+  for (const change of [{ storeName: "Telia" }, { originalPrice: null }, { originalPrice: 2390 }, { price: 0 }, { price: "2390" }, { prisjaktId: null }, { name: "" }, { storeName: "" }]) assert.deepEqual(read(change), [], JSON.stringify(change));
+  assert.throws(() => readTekRow({ products: [] }, now, 0), /no transformedResponse array/);
+
+  assert.deepEqual(confirmTekStock([ace!], stockAnswer([stockOffer])), [ace]);
+  for (const change of [{ condition: "USED" }, { condition: undefined }, { stock: { status: "not_in_stock" } }, { stock: null }, { stock: { status: "preorder" } }, { price: { exclShipping: 2490 } },
+    { shop: { name: "Komplett", currency: "NOK" } }, { shop: { name: "Soundgarden", currency: "SEK" } }]) assert.deepEqual(confirmTekStock([ace!], stockAnswer([{ ...stockOffer, ...change }])), [], JSON.stringify(change));
+  assert.deepEqual(confirmTekStock([ace!], stockAnswer([stockOffer], "999")), []);
+  assert.deepEqual(confirmTekStock([ace!], { data: { p13584258: null } }), []);
+  // Prisjakt's product data has whole kroner.
+  assert.equal(confirmTekStock([{ ...ace!, price: 199.9 }], stockAnswer([{ ...stockOffer, price: { exclShipping: 200 } }])).length, 1);
+  assert.throws(() => confirmTekStock([ace!], { errors: [{ message: "Unknown field" }] }), /Unknown field/);
+});
+
+test("Tek.no's rows and record-low list are fetched once each, with one stock request per row; a blocked source is not an empty list", async () => {
+  const requests: string[] = [];
+  let mode: "ok" | "row-down" | "challenge" | "stock-down" = "ok";
   const server = createServer((req, res) => {
     let body = "";
     req.on("data", chunk => { body += chunk; }).on("end", () => {
-      bodies.push(`${req.method} ${body}`);
+      const target = new URL(new URL(req.url!, "http://localhost").searchParams.get("url")!);
+      const category = target.searchParams.get("category");
+      const row = TEK_DEAL_ROWS.findIndex((item) => item.categories.replaceAll(" ", ",") === category);
+      const kind = target.hostname === "www.tek.no" ? category === null ? "record" : `row ${row}` : "stock";
+      requests.push(`${req.method} ${kind}`);
       // GitHub Actions has been met with HTTP 202 from Tek's firewall; that is not an empty list.
       if (mode === "challenge") { res.writeHead(202, { "Content-Type": "text/html" }).end(""); return; }
+      if (mode === "row-down" && row === 1 || mode === "stock-down" && kind === "stock") { res.writeHead(403).end(); return; }
       res.setHeader("Content-Type", "application/json");
-      res.end(JSON.stringify(tekAnswer([tekItem([mode === "telecom" ? { ...tekOffer, shopName: "Telia" } : tekOffer])])));
+      if (kind === "record") res.end(JSON.stringify(tekAnswer([tekItem([{ ...tekOffer, prisjaktId: 5362895, name: "Sonos Five" }])])));
+      // The same headphones are in the top row and in their category; the TV row has a product that is sold out.
+      else if (kind !== "stock") res.end(JSON.stringify({ transformedResponse: row === 0 || row === 3 ? [tekRowItem] : row === 2 ? [{ ...tekRowItem, prisjaktId: "777", name: "Utsolgt TV" }] : [] }));
+      else res.end(JSON.stringify(body.includes("p777") ? stockAnswer([{ ...stockOffer, stock: { status: "not_in_stock" } }], "777") : stockAnswer([stockOffer])));
     });
   });
   await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
   const address = server.address(); assert.ok(address && typeof address === "object");
-  const fetchTek = () => fetchProductDealSource({ source: "tek", generatedAt: now, logger: { info() {}, warn() {}, error() {} }, timeoutSecs: 5, requestUrl: () => `http://127.0.0.1:${address.port}/` });
+  const warnings: string[] = [];
+  const fetchTek = () => { requests.length = warnings.length = 0; return fetchProductDealSource({ source: "tek", generatedAt: now, logger: { info() {}, warn: value => warnings.push(value), error() {} }, timeoutSecs: 5, requestUrl: url => `http://127.0.0.1:${address.port}/?url=${encodeURIComponent(url)}` }); };
   try {
     const deals = await fetchTek();
-    assert.equal(bodies.length, 1);
-    assert.match(bodies[0]!, /^POST .*onlyRecordCheap: true/);
-    const prisjakt = { ...base, id: "13584258", name: "Sonos Ace", store: "Soundgarden", price: 2390, productUrl: "https://www.prisjakt.no/product.php?p=13584258" };
-    const ranked = rankProductDeals([prisjakt, ...deals], now);
-    assert.deepEqual(ranked.map(deal => [deal.key, deal.sources.map(source => source.source)]), [["pj13584258", ["prisjakt", "tek"]]]);
-    assert.ok(isProductDealsCatalog({ version: 1, generatedAt: now, sources: [{ source: "tek", updatedAt: now, count: 1, reused: false }], deals: rankProductDeals(deals, now) }));
-    mode = "telecom";
-    assert.deepEqual(await fetchTek(), []);
+    assert.deepEqual(deals.map(deal => [deal.id, deal.sourceRank]).sort(), [["13584258", 1], ["5362895", 1]]);
+    assert.deepEqual([...requests].sort(), [...TEK_DEAL_ROWS.map((_row, index) => `GET row ${index}`), "POST record", "POST stock", "POST stock"].sort());
+    // Tek's rows are Prisjakt's deals: one product, and Tek does not lift it above Prisjakt's own order.
+    const prisjakt = { ...base, id: "13584258", name: "Sonos Ace", store: "Soundgarden", price: 2390, sourceRank: 2, productUrl: "https://www.prisjakt.no/product.php?p=13584258" };
+    const first = { ...base, id: "1", name: "Ninja Luxe Café Pro ES701EU", sourceRank: 1, productUrl: "https://www.prisjakt.no/product.php?p=1" };
+    const ranked = rankProductDeals([prisjakt, first, deals.find(deal => deal.id === "13584258")!], now);
+    assert.deepEqual(ranked.map(deal => [deal.key, deal.sources.map(source => source.source)]), [["pj1", ["prisjakt"]], ["pj13584258", ["prisjakt", "tek"]]]);
+    assert.ok(isProductDealsCatalog({ version: 1, generatedAt: now, sources: [{ source: "tek", updatedAt: now, count: 2, reused: false }], deals: rankProductDeals(deals, now) }));
+    mode = "row-down";
+    assert.equal((await fetchTek()).length, 2);
+    assert.match(warnings.join(), /liste «Mobiler og nettbrett»/);
+    // Without any stock answer the caller reuses its previous offers.
+    mode = "stock-down";
+    await assert.rejects(fetchTek(), /tek deals: 17 listing pages/);
+    assert.match(warnings.join(), /lager «Dagens gode kjøp».*403/);
     mode = "challenge";
     await assert.rejects(fetchTek(), /tek deals: 0 listing pages/);
   } finally { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())); }

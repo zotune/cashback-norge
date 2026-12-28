@@ -27,7 +27,8 @@ export type ProductDealsCatalog = {
 
 // Prisjakt and Klarna rank their lists by measured price drops and popularity across far more
 // products, so they weigh slightly more; Godpris and Prisradar still interleave near the top.
-// Tek.no lists a handful of products by update time, not popularity, so its order counts for less.
+// Tek.no's rows are Prisjakt's own deals in Prisjakt's order, within Tek's categories: they count
+// for less, and not at all for a product Prisjakt already ranks (it would be the same signal twice).
 const weight: Record<DealSource, number> = { prisjakt: 1, klarna: 1, prisradar: 0.85, godpris: 0.85, tek: 0.7 };
 function identityTokens(deal: ProductDeal): string {
   const category = getProductTitleMatchTokens(deal.category ?? "");
@@ -79,7 +80,8 @@ export function rankProductDeals(deals: ProductDeal[], generatedAt: string): Ran
     const historyFields = history ? { lowestPriceEver: Math.min(best.price, history.lowestPriceEver!),
       ...(history.historyScope ? { historyScope: history.historyScope } : {}), ...(history.historyRange ? { historyRange: history.historyRange } : {}), ...(history.historyStartedAt ? { historyStartedAt: history.historyStartedAt } : {}), ...(history.historyUpdatedAt ? { historyUpdatedAt: history.historyUpdatedAt } : {}) } : {};
     const sources = sorted;
-    const score = group.reduce((sum, item) => sum + weight[item.source] / (60 + Math.max(1, item.sourceRank)), 0) + Math.min(best.priceDrop ?? 0, 80) / 100_000;
+    const ranking = group.some(item => item.source === "prisjakt") ? group.filter(item => item.source !== "tek") : group;
+    const score = ranking.reduce((sum, item) => sum + weight[item.source] / (60 + Math.max(1, item.sourceRank)), 0) + Math.min(best.priceDrop ?? 0, 80) / 100_000;
     // The best offer's own history fields are replaced by the chosen (plausible) history, or dropped.
     const { lowestPriceEver: _low, historyScope: _scope, historyRange: _range, historyStartedAt: _start, historyUpdatedAt: _updated, ...bestOffer } = best;
     return { ...bestOffer, ...historyFields, key, sources, rank: 0, score };
