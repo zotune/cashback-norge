@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { test } from "node:test";
 import { log, LogLevel } from "crawlee";
+import { SourceClosedError } from "../src/backend/provider-offers.js";
 import { crawlRemember } from "../src/backend/providers/remember.js";
 import type { ProviderOverrides } from "../src/backend/provider-overrides.js";
 
@@ -71,9 +72,14 @@ function storePage(store: unknown): string {
   }</script></body></html>`;
 }
 
-async function withRemember(run: (startUrl: string) => Promise<void>) {
+async function withRemember(run: (startUrl: string) => Promise<void>, redirectedTo?: string) {
   const server = createServer((request, response) => {
     const path = request.url ?? "/";
+    if (redirectedTo !== undefined) {
+      if (path === "/reward/") response.writeHead(200, { "Content-Type": "text/html" }).end(redirectedTo);
+      else response.writeHead(307, { Location: "/reward/" }).end();
+      return;
+    }
     if (path === "/reward/rabatt") {
       response.writeHead(200, { "Content-Type": "text/html" });
       response.end(stores.map((store) => `<a href="${store.shopUrl}">${store.name}</a>`).join(""));
@@ -204,4 +210,15 @@ test("re:member reads every store from the listing page in one request", async (
     server.closeAllConnections();
     await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
   }
+});
+
+test("re:member: a closed service is told apart from a page without stores", async () => {
+  const crawl = (startUrl: string) => crawlRemember({ startUrl, maxRequestsPerCrawl: 20, overrides: overrides(), generatedAt, logger });
+  // remember.no 2026-12-29: the store list redirects to /reward/ with this notice.
+  await withRemember(async (startUrl) => {
+    await assert.rejects(crawl(startUrl), (error) => error instanceof SourceClosedError && /midlertidig utilgjengelig/.test(error.message));
+  }, "<html><body><h2>re:member reward er midlertidig utilgjengelig</h2></body></html>");
+  await withRemember(async (startUrl) => {
+    await assert.rejects(crawl(startUrl), (error) => !(error instanceof SourceClosedError) && /no stores found on .*redirects to/.test((error as Error).message));
+  }, "<html><body><h2>re:member reward</h2></body></html>");
 });

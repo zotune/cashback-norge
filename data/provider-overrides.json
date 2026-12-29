@@ -5,6 +5,58 @@
     ]
   },
   "trumf": {
+    "vivara-trumf": [
+      "vivara.no"
+    ],
+    "albert-trumf": [
+      "heialbert.no"
+    ],
+    "backe-i-grensen-trumf": [
+      "backeigrensen.no"
+    ],
+    "bad-and-stil-trumf": [
+      "badstil.no"
+    ],
+    "emp-trumf": [
+      "emp-shop.no"
+    ],
+    "framsport-trumf": [
+      "framsport.no"
+    ],
+    "gullfunn-trumf": [
+      "gullfunn.no"
+    ],
+    "haglofs-trumf": [
+      "haglofs.com"
+    ],
+    "helly-hansen-trumf": [
+      "hellyhansen.com"
+    ],
+    "hoie-trumf": [
+      "hoie.no"
+    ],
+    "kondomeriet-trumf": [
+      "kondomeriet.no"
+    ],
+    "trumflekmer": [
+      "lekmer.no",
+      "lekmer.com"
+    ],
+    "p-lindberg-trumf": [
+      "p-lindberg.no"
+    ],
+    "trumfproteinfabrikken": [
+      "proteinfabrikken.no"
+    ],
+    "risskov-bilferietrumf": [
+      "risskov.no"
+    ],
+    "tilbords-trumf": [
+      "tilbords.no"
+    ],
+    "vakre-vene-trumf": [
+      "vakrevene.no"
+    ],
     "lufthansa-trumf1": [
       "lufthansa.com"
     ],
@@ -1294,6 +1346,33 @@
     ]
   },
   "usbl": {
+    "hellofresh": [
+      "hellofresh.no"
+    ],
+    "modena-fliser": [
+      "modena.no"
+    ],
+    "ragn-sells": [
+      "ragnsells.no"
+    ],
+    "telia": [
+      "telia.no"
+    ],
+    "maihaugen": [
+      "maihaugen.no"
+    ],
+    "medarbeiderne": [
+      "medarbeiderne.no"
+    ],
+    "skiguard": [
+      "skiguard.no"
+    ],
+    "tusenfryd": [
+      "tusenfryd.no"
+    ],
+    "verisure": [
+      "verisure.no"
+    ],
     "alpinco": [
       "alpinco.com"
     ],

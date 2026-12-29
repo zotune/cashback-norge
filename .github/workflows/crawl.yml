@@ -97,6 +97,8 @@ jobs:
           if [ -f data/electricity-suppliers.json ]; then git add data/electricity-suppliers.json; fi
           # Bundled into the extension and userscript; expires after 14 days.
           if [ -f data/mobile-suppliers.json ]; then git add data/mobile-suppliers.json; fi
+          # What each source usually gives, for the warnings at the end.
+          if [ -f data/source-health.json ]; then git add data/source-health.json; fi
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
@@ -134,3 +136,9 @@ jobs:
 
       - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+      # A green run does not mean that every source worked. Warn, but never
+      # fail: the sources that work must still be published.
+      - name: Warn about sources that lost offers
+        if: always()
+        run: node scripts/report-source-warnings.mjs

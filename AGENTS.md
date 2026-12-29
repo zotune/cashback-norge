@@ -291,6 +291,12 @@ tilbudsvisning.
   Les loggen for den aktuelle provideren, sjekk antall tilbud og kontroller den
   publiserte `cashback-index.json` før du sier at integrasjonen er live og virker.
   Skill forventede feil i negative tester fra feil i selve crawl-steget.
+- Siste steg i Daily crawl varsler om kilder som mangler tilbud, uten å stoppe
+  kjøringen. `src/backend/source-health.ts` sammenligner med det kilden pleier å
+  gi (`data/source-health.json`, oppdateres av crawlen). En provider skal kaste
+  feil når kilden avviser oss eller svarer uten data, ikke returnere en tom liste;
+  bruk `SourceClosedError` når tidligere tilbud heller ikke kan brukes. Er et
+  lavere antall riktig, rett `usual` for kilden i fila.
 - Når brukeren har bedt om push og Daily crawl: push rettingen, start
   `.github/workflows/crawl.yml` på `main`, bekreft riktig `headSha`, og følg opp
   providerresultatet. Rapporter konkret dersom kilden fortsatt feiler.

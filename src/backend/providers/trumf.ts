@@ -77,11 +77,14 @@ export async function crawlTrumf(
   const shopUrls = await fetchTrumfShopUrls(new URL(input.startUrl).origin);
   input.logger.info(`Trumf Netthandel: ${shopUrls.length} shops listed`);
   const failures: string[] = [];
+  // The list itself is bounded; the general limit of 250 pages cut off the last shops
+  // in the alphabet (Vy, Weekday, Zooplus).
+  const maxShopPages = Math.max(input.maxRequestsPerCrawl, shopUrls.length);
 
   const crawler = new CheerioCrawler({
     maxConcurrency: 5,
     maxRequestRetries: 2,
-    maxRequestsPerCrawl: input.maxRequestsPerCrawl,
+    maxRequestsPerCrawl: maxShopPages,
     requestHandlerTimeoutSecs: 30,
     failedRequestHandler: ({ request }, error) => {
       failures.push(`${request.url} (${error.message})`);
@@ -120,10 +123,9 @@ export async function crawlTrumf(
 
   // A refused or changed site must not publish a handful of shops as the whole list:
   // the error lets collectProviderOffers keep the previous offers.
-  const expected = Math.min(shopUrls.length, input.maxRequestsPerCrawl);
-  if (offers.length < expected / 2) {
+  if (offers.length < shopUrls.length / 2) {
     throw new Error(
-      `Trumf Netthandel: only ${offers.length} of ${expected} shop pages could be read; first failure: ${failures[0] ?? "none"}`,
+      `Trumf Netthandel: only ${offers.length} of ${shopUrls.length} shop pages could be read; first failure: ${failures[0] ?? "none"}`,
     );
   }
 

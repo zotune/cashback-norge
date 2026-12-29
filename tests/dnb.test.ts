@@ -75,7 +75,7 @@ test("regular discounts decode split Flight records and use the current page cod
       provider: "dnb",
       merchantName: "Example shop",
       domains: ["example.no"],
-      reward: "10%",
+      reward: "10 %",
       sourceUrl: "https://www.dnb.no/kundeprogram/fordeler/faste-rabatter",
       activationUrl: "https://www.dnb.no/kundeprogram/fordeler/faste-rabatter",
       terms: "Selected products.\nRabattkode: DNB5437. Betal med DNB-kort.",
@@ -194,5 +194,20 @@ test("a 404 or changed payload fails clearly instead of publishing fabricated of
   });
   await withPage(flightPage([{ cardDiscountsItems: [card] }]), async (pageDataUrl) => {
     await assert.rejects(fetchDnb({ pageDataUrl, generatedAt, logger }), /no current discount code/);
+  });
+});
+
+// dnb.no 2026-12-29: an icon is sent as a text row, which has no newline after it, so
+// the page's own row starts in the middle of a line. Lengths count UTF-8 bytes.
+test("DNB: the page data is found when a text row stands directly before it", async () => {
+  const icon = "<svg>æøå</svg>";
+  const row = `7d:${JSON.stringify(["$", "$L75", null, { sections: [
+    dnbSection("price-component", codeSection("DNB1234")),
+    dnbSection("card-discounts", { cardDiscountsItems: [{ ...card, title: "Example shop ", url: { href: "https://www.example.no./", path: "" } }] }),
+  ] }])}\n`;
+  const flight = `7c:T${Buffer.byteLength(icon).toString(16)},${icon}${row}`;
+  await withPage(`<script>self.__next_f.push(${JSON.stringify([1, flight])})</script>`, async (pageDataUrl) => {
+    const offers = await fetchDnb({ pageDataUrl, generatedAt, logger });
+    assert.deepEqual(offers.map(({ merchantName, domains, reward }) => [merchantName, domains, reward]), [["Example shop", ["example.no"], "10 %"]]);
   });
 });

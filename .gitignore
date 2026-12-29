@@ -13,6 +13,7 @@ site/grocery-offers.json
 data/prisjakt-deals.json
 site/prisjakt-deals.json
 data/product-deals.json
+data/source-warnings.json
 site/product-deals.json
 # Built from the daily index by src/scripts/build-shop-pages.ts
 site/butikk/

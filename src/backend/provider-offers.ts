@@ -1,11 +1,18 @@
 import type { CashbackOffer, CashbackProvider } from "../shared/cashback.js";
 import type { Logger } from "./logger.js";
+import type { SourceResult } from "./source-health.js";
+
+/** The source itself says that its offers cannot be used now, so earlier ones must not be shown either. */
+export class SourceClosedError extends Error {}
 
 export type CollectProviderOffersOptions = {
   fallbackWhenEmpty?: boolean;
   label: string;
   logger: Logger;
   maxPreviousOfferAgeDays?: number;
+  /** The source gives offers only now and then; see SourceResult. */
+  mayBeEmpty?: boolean;
+  onResult?: (result: SourceResult) => void;
   previousOfferFilter?: (offer: CashbackOffer) => boolean;
   previousOfferProviders?: readonly CashbackProvider[];
   previousOffersByProvider: ReadonlyMap<CashbackProvider, CashbackOffer[]>;
@@ -17,17 +24,29 @@ export type CollectProviderOffersOptions = {
 export async function collectProviderOffers(
   options: CollectProviderOffersOptions,
 ): Promise<CashbackOffer[]> {
+  const report = (count: number, problem?: string): void => options.onResult?.({
+    label: options.label,
+    count,
+    ...(options.mayBeEmpty === true ? { mayBeEmpty: true } : {}),
+    ...(problem === undefined ? {} : { problem }),
+  });
   let offers: CashbackOffer[];
 
   try {
     offers = await options.run();
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
+    if (error instanceof SourceClosedError) {
+      options.logger.warn(`${options.label}: ${message}; no offers shown`);
+      report(0, message);
+      return [];
+    }
     const previousOffers = getReusablePreviousOffers(
       options,
       `failed (${message})`,
     );
     if (previousOffers !== undefined) {
+      report(previousOffers.length, message);
       return previousOffers;
     }
 
@@ -44,10 +63,12 @@ export async function collectProviderOffers(
       "produced no offers",
     );
     if (previousOffers !== undefined) {
+      report(previousOffers.length, previousOffers.length > 0 ? "produced no offers" : undefined);
       return previousOffers;
     }
   }
 
+  report(offers.length);
   return offers;
 }
 

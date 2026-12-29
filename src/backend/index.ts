@@ -27,6 +27,8 @@ import {
 } from "./provider-offers.js";
 import { readManualOffers } from "./manual-offers.js";
 import { readProviderOverrides } from "./provider-overrides.js";
+import { checkScraperApiKeys } from "./scraperapi-status.js";
+import { checkSourceHealth, isSourceHealth, logSourceWarnings, type SourceResult } from "./source-health.js";
 import { crawlKlarna } from "./providers/klarna.js";
 import { collectPokeprisCatalog, writePokeprisCatalog } from "./pokepris-catalog.js";
 import { collectGroceryOffers } from "./grocery-offers.js";
@@ -212,6 +214,8 @@ type CliConfig = {
   skipPrisjaktDeals: boolean;
   prisjaktDealsPath: string;
   rabattaShopSlugs: string[];
+  sourceHealthPath: string;
+  sourceWarningsPath: string;
   dnbPageDataUrl: string;
   dnbSupertilbudPageDataUrl: string;
   cuponationStartUrl: string;
@@ -244,6 +248,7 @@ async function main(): Promise<void> {
     config.outputPath,
     logger,
   );
+  const sourceResults: SourceResult[] = [];
   const collectOffers = (
     options: Omit<
       CollectProviderOffersOptions,
@@ -257,6 +262,7 @@ async function main(): Promise<void> {
       maxPreviousOfferAgeDays: STALE_PROVIDER_FALLBACK_MAX_AGE_DAYS,
       reusePreviousOnFailure: true,
       ...options,
+      onResult: (result) => { sourceResults.push(result); },
       logger,
       previousOffersByProvider,
     });
@@ -488,6 +494,8 @@ async function main(): Promise<void> {
     }),
     config.skipDnbSupertilbud ? Promise.resolve([]) : collectOffers({
       label: "DNB Supertilbud",
+      // Twelve short campaigns a year; the page says so when there is none.
+      mayBeEmpty: true,
       // Monthly promotions must never be revived from an earlier crawl.
       previousOfferFilter: () => false,
       provider: "dnb",
@@ -700,8 +708,7 @@ async function main(): Promise<void> {
   ] = await Promise.all([
     config.skipTrumf ? Promise.resolve([]) : collectOffers({
       label: "Trumf",
-      provider: "trumf", reusePreviousOnFailure: true,
-      maxPreviousOfferAgeDays: STALE_PROVIDER_FALLBACK_MAX_AGE_DAYS,
+      provider: "trumf",
       run: () => crawlTrumf({
         generatedAt, logger, maxRequestsPerCrawl: config.maxRequestsPerCrawl,
         overrides: providerOverrides, startUrl: config.trumfStartUrl, domainLookup,
@@ -1229,6 +1236,32 @@ async function main(): Promise<void> {
     await writeJsonFile(resolve("data/product-deals.json"), productDeals);
     await copyFile(resolve("data/product-deals.json"), resolve("site/product-deals.json"));
   }
+  if (productDeals) {
+    for (const [source, name] of [["prisjakt", "Prisjakt"], ["klarna", "Klarna"], ["prisradar", "Prisradar"], ["godpris", "Godpris"], ["tek", "Tek"]] as const) {
+      const result = productDeals.sources.find((item) => item.source === source);
+      const problem = result === undefined
+        ? "ingen tilbud hentet"
+        : result.reused ? `viser tilbud fra ${result.updatedAt.slice(0, 10)}` : undefined;
+      sourceResults.push({
+        label: `Tilbud-siden: ${name}`,
+        count: result?.count ?? 0,
+        ...(problem === undefined ? {} : { problem }),
+      });
+    }
+  }
+  if (!config.skipGroceryOffers) sourceResults.push({ label: "Dagligvarer", count: groceryOffers?.offers.length ?? 0 });
+
+  const previousHealth: unknown = await readJsonFile(config.sourceHealthPath).catch(() => undefined);
+  const { health, warnings } = checkSourceHealth(
+    isSourceHealth(previousHealth) ? previousHealth : undefined,
+    sourceResults,
+    generatedAt,
+  );
+  warnings.unshift(...await checkScraperApiKeys(readScraperApiKeys(), logger));
+  await writeJsonFile(config.sourceHealthPath, health);
+  await writeJsonFile(config.sourceWarningsPath, warnings);
+  logSourceWarnings(warnings, logger);
+
   await pruneOfferImages([
     ...(groceryOffers?.offers.map(offer => offer.imageUrl) ?? []),
     ...(prisjaktDeals?.deals.flatMap(deal => [deal.imageUrl, deal.storeIconUrl]) ?? []),
@@ -1239,6 +1272,8 @@ async function main(): Promise<void> {
 function readCliConfig(args: string[]): CliConfig {
   return {
     outputPath: resolve(readArgumentValue(args, "--output") ?? "data/cashback-index.json"),
+    sourceHealthPath: resolve(readArgumentValue(args, "--source-health") ?? "data/source-health.json"),
+    sourceWarningsPath: resolve(readArgumentValue(args, "--source-warnings") ?? "data/source-warnings.json"),
     manualOffersPath: resolve(
       readArgumentValue(args, "--manual-offers") ?? "data/manual-offers.json",
     ),
@@ -1488,13 +1523,17 @@ function readPositiveIntegerArgument(
   return parsedValue;
 }
 
-function buildScraperApiProxyUrls(): string[] {
+function readScraperApiKeys(): Array<string | undefined> {
   return [
     process.env.SCRAPERAPI_KEY,
     process.env.SCRAPERAPI_KEY2,
     process.env.SCRAPERAPI_KEY3,
     process.env.SCRAPERAPI_KEY4,
-  ].flatMap((key) => {
+  ];
+}
+
+function buildScraperApiProxyUrls(): string[] {
+  return readScraperApiKeys().flatMap((key) => {
     const trimmedKey = key?.trim();
     if (!trimmedKey) {
       return [];

@@ -1,9 +1,13 @@
 // This file contains code to extract publicly available offer data from third-party websites.
 // No proprietary or copyrighted content is included. Offers requiring authentication/login are not shown.
-import { gotScraping } from "crawlee";
+//
+// usbl.no renders its benefits on the server and offers no JSON or API for them
+// (checked 2026-12-29: no data calls in its script, no list in its JSON-LD). The
+// benefits are therefore found by their addresses, headings and paragraphs, not by
+// the class names or page framework, which have changed before.
+import { CheerioCrawler, type CheerioCrawlingContext, Configuration, MemoryStorage } from "crawlee";
 import {
   type CashbackOffer,
-  isRecord,
   normalizeDomainInput,
   parseUrl,
   stripHtml,
@@ -15,10 +19,12 @@ import { lookupDomains, type DomainLookup } from "../domain-lookup.js";
 import type { Logger } from "../logger.js";
 import type { ProviderOverrides } from "../provider-overrides.js";
 
-const LIST_URL = "https://www.usbl.no/medlemskap/medlemsfordeler";
+type UsblCheerio = CheerioCrawlingContext["$"];
+
 const SITE_ORIGIN = "https://www.usbl.no";
 const DEFAULT_TERMS = "Krever USBL-medlemskap og eventuell Bonabo-aktivering.";
 const DETAIL_CONCURRENCY = 4;
+const MAX_BENEFIT_PAGES = 200;
 
 const SKIP_HOSTNAMES = new Set([
   "usbl.no",
@@ -67,7 +73,6 @@ export type CrawlUsblInput = {
 
 type BenefitEntry = {
   domains: string[];
-  externalUrls: string[];
   name: string;
   reward: string;
   slug: string;
@@ -88,26 +93,7 @@ type ListItem = {
 };
 
 export async function crawlUsbl(input: CrawlUsblInput): Promise<CashbackOffer[]> {
-  input.logger.info("USBL: fetching benefits page...");
-
-  const listHtml = await fetchHtml(input.startUrl);
-  const listProps = extractHydrationProps(listHtml);
-  const listItems = extractListItems(listProps, input.startUrl);
-  input.logger.info(`USBL: found ${listItems.length} benefits in page data`);
-
-  const entries = listItems.map((item): BenefitEntry => ({
-    domains: [],
-    externalUrls: [],
-    name: item.name,
-    reward: extractUsblReward(`${item.title}\n${item.summary}`),
-    slug: item.slug,
-    sourceUrl: item.sourceUrl,
-    summary: item.summary,
-    terms: buildTerms(item.summary, [item.summary]),
-    title: item.title,
-  }));
-
-  await enrichDetails(entries, input.logger);
+  const entries = await crawlUsblBenefits(input.startUrl, input.logger);
 
   const offers: CashbackOffer[] = [];
   let lookupCount = 0;
@@ -164,140 +150,115 @@ export async function crawlUsbl(input: CrawlUsblInput): Promise<CashbackOffer[]>
   return uniqueOffers(offers);
 }
 
-async function enrichDetails(entries: BenefitEntry[], logger: Logger): Promise<void> {
-  let completed = 0;
+async function crawlUsblBenefits(startUrl: string, logger: Logger): Promise<BenefitEntry[]> {
+  const storage = new MemoryStorage({ persistStorage: false });
+  const config = new Configuration();
+  config.useStorageClient(storage);
+  const entries = new Map<string, BenefitEntry>();
+  let listFailure = "";
 
-  async function enrich(entry: BenefitEntry): Promise<void> {
-    try {
-      const html = await fetchHtml(entry.sourceUrl);
-      const props = extractHydrationProps(html);
-      const header = isRecord(props?.header) ? props.header : undefined;
-      const text = isRecord(props?.text) ? props.text : undefined;
-      const textHtml = readString(text?.html);
-      const ingress = readString(header?.ingress) || entry.summary;
-      const rawTitle = normalizeText(readString(header?.title)) || entry.title;
-      const title = normalizeBenefitName(rawTitle);
-      const textLines = uniqueTextLines([
-        ...htmlToLines(textHtml),
-        ...extractRenderedArticleLines(html),
-      ]);
-      const externalUrls = collectExternalUrls(props, textHtml, html);
-      const domains = uniqueStrings([
-        ...extractDomainsFromUrls(externalUrls),
-        ...extractDomainsFromText(`${ingress}\n${textLines.join("\n")}`),
-      ]);
+  const crawler = new CheerioCrawler({
+    maxConcurrency: DETAIL_CONCURRENCY,
+    maxRequestRetries: 2,
+    maxRequestsPerCrawl: MAX_BENEFIT_PAGES,
+    requestHandlerTimeoutSecs: 30,
+    requestHandler: async ({ $, request, crawler: running }) => {
+      const slug = request.userData.slug as string | undefined;
+      const entry = slug === undefined ? undefined : entries.get(slug);
+      if (entry !== undefined) {
+        applyUsblDetail(entry, $, new Date());
+        return;
+      }
+      for (const item of readUsblBenefitList($, startUrl)) {
+        entries.set(item.slug, {
+          ...item,
+          domains: [],
+          reward: extractUsblReward(`${item.title}\n${item.summary}`),
+          terms: buildTerms(item.summary, [item.summary]),
+        });
+      }
+      logger.info(`USBL: found ${entries.size} benefits on ${request.url}`);
+      await running.addRequests([...entries.values()].map((item) => ({
+        url: item.sourceUrl,
+        userData: { slug: item.slug },
+      })));
+    },
+    failedRequestHandler: ({ request }, error) => {
+      if (request.userData.slug === undefined) listFailure = `${request.url}: ${error.message}`;
+      logger.warn(`USBL: ${request.url} failed (${error.message})`);
+    },
+  }, config);
 
-      entry.name = title || entry.name;
-      entry.summary = ingress || entry.summary;
-      entry.externalUrls = uniqueStrings([...entry.externalUrls, ...externalUrls]);
-      entry.domains = uniqueStrings([...entry.domains, ...domains]);
-      entry.terms = buildTerms(entry.summary, textLines);
-      entry.title = rawTitle;
-      entry.reward = bestReward(entry.reward, extractUsblReward(`${entry.title}\n${entry.summary}\n${entry.terms}`));
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Unknown error";
-      logger.warn(`USBL detail failed for ${entry.sourceUrl}: ${message}`);
-    } finally {
-      completed++;
-      process.stdout.write(`\r  USBL detail ${completed}/${entries.length}: ${entry.slug.slice(0, 50)}  `);
-    }
-  }
-
-  for (let i = 0; i < entries.length; i += DETAIL_CONCURRENCY) {
-    await Promise.all(entries.slice(i, i + DETAIL_CONCURRENCY).map(enrich));
-  }
-
-  if (entries.length > 0) process.stdout.write("\n");
+  await crawler.run([startUrl]);
+  if (listFailure) throw new Error(`USBL benefits page failed (${listFailure})`);
+  if (entries.size === 0) throw new Error(`USBL: no benefits found on ${startUrl}`);
+  return [...entries.values()];
 }
 
-async function fetchHtml(url: string): Promise<string> {
-  const response = await gotScraping(url, {
-    responseType: "text",
-    throwHttpErrors: false,
-    timeout: { request: 30_000 },
-  });
-
-  if (response.statusCode < 200 || response.statusCode >= 300) {
-    throw new Error(`USBL returned ${response.statusCode}: ${response.statusMessage}`);
-  }
-
-  return response.body;
-}
-
-// The page hydrates a React component with its props as a JSON literal:
-// `hydrateRoot(el, React.createElement(UsblComponents.PerkListPage, {...}))`.
-// The call has been wrapped in an event listener (`});` before </script>),
-// so read the balanced JSON object instead of anchoring on the script end.
-export function extractHydrationProps(html: string): Record<string, unknown> | undefined {
-  const marker = /React\.createElement\(UsblComponents\.[A-Za-z]+,\s*/.exec(html);
-  if (marker === null) return undefined;
-
-  const json = readBalancedJsonObject(html, marker.index + marker[0].length);
-  if (json === undefined) return undefined;
-
-  try {
-    const parsed = JSON.parse(json);
-    return isRecord(parsed) ? parsed : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function readBalancedJsonObject(text: string, start: number): string | undefined {
-  if (text[start] !== "{") return undefined;
-  let depth = 0;
-  let inString = false;
-  for (let index = start; index < text.length; index++) {
-    const char = text[index];
-    if (inString) {
-      if (char === "\\") index++;
-      else if (char === '"') inString = false;
-      continue;
-    }
-    if (char === '"') inString = true;
-    else if (char === "{") depth++;
-    else if (char === "}") {
-      depth--;
-      if (depth === 0) return text.slice(start, index + 1);
-    }
-  }
-  return undefined;
-}
-
-function extractListItems(props: Record<string, unknown> | undefined, startUrl: string): ListItem[] {
-  if (props === undefined) return [];
-
-  const pageList = isRecord(props.pageList) ? props.pageList : undefined;
-  const promotedPerkList = isRecord(props.promotedPerkList) ? props.promotedPerkList : undefined;
-  const rawItems = [
-    ...(Array.isArray(pageList?.items) ? pageList.items : []),
-    ...(Array.isArray(promotedPerkList?.items) ? promotedPerkList.items : []),
-  ];
-
+/** The benefits linked from the list page: every card links to /medlemskap/medlemsfordeler/<slug>. */
+export function readUsblBenefitList($: UsblCheerio, startUrl: string): ListItem[] {
   const bySlug = new Map<string, ListItem>();
-  for (const item of rawItems) {
-    if (!isRecord(item)) continue;
 
-    const title = normalizeText(readString(item.title));
-    const name = normalizeBenefitName(title);
-    const rawUrl = readString(item.url);
-    const path = contentPathFromUrl(rawUrl);
-    if (!name || path === undefined || !isUsblBenefitPath(path)) continue;
+  for (const element of $("main a[href], [role=main] a[href]").toArray()) {
+    const link = $(element);
+    const path = contentPathFromUrl(link.attr("href") ?? "");
+    if (path === undefined || !isUsblBenefitPath(path)) continue;
 
     const slug = slugFromPath(path);
-    if (!slug || isExcluded(name)) continue;
+    const title = normalizeText(link.find("h1,h2,h3,h4").first().text()) || normalizeText(link.find("img").first().attr("alt") ?? "");
+    const name = normalizeBenefitName(title);
+    if (!slug || !name || isExcluded(name)) continue;
 
-    const summary = normalizeText(readString(item.text));
-    bySlug.set(slug, {
-      name,
-      title,
-      slug,
-      sourceUrl: absoluteUsblUrl(path, startUrl),
-      summary,
-    });
+    const summary = normalizeText(link.find("p").first().text());
+    const known = bySlug.get(slug);
+    if (known !== undefined && (known.summary !== "" || summary === "")) continue;
+    bySlug.set(slug, { name, title, slug, sourceUrl: absoluteUsblUrl(path, startUrl), summary });
   }
 
   return [...bySlug.values()];
+}
+
+/** Adds what the benefit's own page says: its heading, intro, terms and links to the shop. */
+export function applyUsblDetail(
+  entry: Pick<BenefitEntry, "domains" | "name" | "reward" | "summary" | "terms" | "title">,
+  $: UsblCheerio,
+  now: Date,
+): void {
+  const article = $("main article, main").first().clone();
+  const heading = article.find("h1").first();
+  const rawTitle = normalizeText(heading.text()) || entry.title;
+  const ingress = normalizeText(heading.nextAll("p").first().text()) || entry.summary;
+  // Sign-up dialogs and buttons are not part of the benefit.
+  article.find("dialog,script,style,svg,nav,button").remove();
+  // Above the heading: category labels.
+  heading.prevAll().remove();
+  heading.remove();
+
+  const textLines = htmlToLines(article.html() ?? "").filter((line) => !isPastCampaignLine(line, now));
+  const urls = article.find("a[href]").toArray().map((link) => $(link).attr("href") ?? "");
+  const domains = uniqueStrings([
+    ...extractDomainsFromUrls(urls),
+    ...extractDomainsFromText(`${ingress}\n${textLines.join("\n")}`),
+  ]);
+
+  entry.name = normalizeBenefitName(rawTitle) || entry.name;
+  entry.summary = ingress;
+  entry.domains = uniqueStrings([...entry.domains, ...domains]);
+  entry.terms = buildTerms(ingress, textLines);
+  entry.title = rawTitle;
+  entry.reward = bestReward(entry.reward, extractUsblReward(`${rawTitle}\n${ingress}\n${entry.terms}`));
+}
+
+const MONTHS = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+
+/** "Fra 10.–13. desember får du 10 % bonus" after the 13th: a campaign rate that no longer applies. */
+function isPastCampaignLine(line: string, now: Date): boolean {
+  const match = line.match(/\bfra\s+\d{1,2}\.\s*(?:\p{L}+\s*)?(?:[-–]|til)\s*(\d{1,2})\.\s*(\p{L}+)/iu);
+  const month = MONTHS.indexOf(match?.[2]?.toLowerCase() ?? "");
+  if (match === null || month < 0) return false;
+  const end = Date.UTC(now.getUTCFullYear(), month, Number(match[1]) + 1);
+  // No year is stated: a date more than half a year ahead was last year's.
+  return end < now.getTime() || end - now.getTime() > 183 * 24 * 60 * 60 * 1000;
 }
 
 function buildTerms(summary: string, lines: string[]): string {
@@ -310,20 +271,21 @@ function buildTerms(summary: string, lines: string[]): string {
 }
 
 function trimBenefitLines(lines: string[]): string[] {
-  const normalizedLines = uniqueTextLines(lines);
-  const startIndex = normalizedLines.findIndex((line) => {
-    return /^(fordeler|som medlem får du:?|i tillegg får du også:?|om usbl strøm:?)/i.test(line);
-  });
-  const scopedLines = startIndex === -1 ? normalizedLines : normalizedLines.slice(startIndex);
-  const stopIndex = scopedLines.findIndex((line) => {
+  const allLines = uniqueTextLines(lines);
+  // Cut the closing membership text first: it has its own "Som medlem får du:".
+  const stopIndex = allLines.findIndex((line) => {
     // "Se alle medlemsfordeler" opens the carousel of other benefits
     // ("TusenFryd - Opptil 25 % rabatt"), whose rates are not this offer's.
     return /^(relaterte artikler|et medlemskap som gir tilbake|se alle medlemsfordeler)$/i.test(line);
   });
-  const benefitLines = stopIndex === -1 ? scopedLines : scopedLines.slice(0, stopIndex);
+  const ownLines = stopIndex === -1 ? allLines : allLines.slice(0, stopIndex);
+  const startIndex = ownLines.findIndex((line) => {
+    return /^(fordeler|som medlem får du:?|i tillegg får du også:?|om usbl strøm:?)/i.test(line);
+  });
+  const benefitLines = startIndex === -1 ? ownLines : ownLines.slice(startIndex);
 
   return benefitLines.filter((line) => {
-    return !/^(relaterte lenker|kundesenter|våre åpningstider|e-post|følg oss på|bli medlem(?: i dag)?(?:chat)?|chat|viktig informasjon)$/i.test(line) &&
+    return !/^(relaterte lenker|kundesenter|våre åpningstider|e-post|følg oss på|bli medlem(?: i dag)?(?:chat)?|chat|viktig informasjon|slik får du bonus!?)$/i.test(line) &&
       !/^les mer og bestill/i.test(line);
   });
 }
@@ -382,7 +344,8 @@ function extractUsblPercentageReward(text: string): string {
   const values: number[] = [];
   const percentagePattern = /(\d{1,3}(?:[,.]\d+)?)\s*(?:[-\u2013\u2014]\s*(\d{1,3}(?:[,.]\d+)?)\s*)?(?:%|prosent)(?![a-zA-ZæøåÆØÅ])/gi;
 
-  for (const clause of text.split(/[\n.;]+/).map(normalizeText)) {
+  // "15 - % rabatt" is written with a stray dash on some pages.
+  for (const clause of text.replace(/(\d)\s+-\s+%/g, "$1 %").split(/[\n.;]+/).map(normalizeText)) {
     if (!isRelevantPercentageClause(clause)) continue;
 
     for (const match of clause.matchAll(percentagePattern)) {
@@ -399,7 +362,8 @@ function extractUsblPercentageReward(text: string): string {
 }
 
 function isRelevantPercentageClause(clause: string): boolean {
-  return /\b(?:rabatt|bonus|avslag|spar|medlem|medlemspris|medlemsrabatt|fordel)\b/i.test(clause);
+  return /\b(?:rabatt|bonus|avslag|spar|medlem|medlemspris|medlemsrabatt|fordel)\b/i.test(clause) ||
+    /\bfå(?:r\s+du)?\s+(?:opptil\s+|inntil\s+)?\d{1,3}\s*%/i.test(clause);
 }
 
 function isNoisyPercentageMatch(clause: string, matchIndex: number, matchedText: string): boolean {
@@ -440,28 +404,6 @@ function extractUsblKrReward(text: string): string {
   return min === max
     ? `${formatKrNumber(max)} kr`
     : `${formatKrNumber(min)}-${formatKrNumber(max)} kr`;
-}
-
-function collectExternalUrls(props: unknown, html: string, renderedHtml: string): string[] {
-  const urls: string[] = [];
-
-  walkUnknown(props, (value) => {
-    if (!isRecord(value)) return;
-    const url = readString(value.url);
-    if (url) urls.push(url);
-  });
-
-  for (const htmlFragment of [html, renderedHtml]) {
-    for (const match of htmlFragment.matchAll(/\bhref=(?:"([^"]+)"|'([^']+)')/gi)) {
-      const href = match[1] ?? match[2];
-      if (href) urls.push(href);
-    }
-  }
-
-  return uniqueStrings(urls.flatMap((url) => {
-    const externalUrl = normalizeExternalUrl(url);
-    return externalUrl === undefined ? [] : [externalUrl];
-  }));
 }
 
 function extractDomainsFromUrls(urls: string[]): string[] {
@@ -546,7 +488,7 @@ function htmlToLines(value: string): string[] {
   const normalizedHtml = value
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<\/(?:div|h[1-6]|li|p)>/gi, "\n")
-    .replace(/<li[^>]*>/gi, "\n")
+    .replace(/<(?:div|h[1-6]|li|p)\b[^>]*>/gi, "\n")
     .replace(/&quot;/g, "\"")
     .replace(/&ndash;|&mdash;/g, "-");
 
@@ -554,32 +496,6 @@ function htmlToLines(value: string): string[] {
     .split(/\n+/)
     .map(normalizeText)
     .filter(Boolean);
-}
-
-function extractRenderedArticleLines(html: string): string[] {
-  const markerIndex = html.indexOf("article-page__blocks");
-  if (markerIndex === -1) return [];
-
-  const startIndex = html.lastIndexOf("<div", markerIndex);
-  const endCandidates = [
-    html.indexOf("<footer", markerIndex),
-    html.indexOf("<script", markerIndex),
-  ].filter((index) => index > markerIndex);
-  const endIndex = endCandidates.length > 0 ? Math.min(...endCandidates) : html.length;
-  const fragment = html.slice(startIndex === -1 ? markerIndex : startIndex, endIndex);
-  return htmlToLines(fragment);
-}
-
-function walkUnknown(value: unknown, visit: (value: unknown) => void): void {
-  visit(value);
-  if (Array.isArray(value)) {
-    for (const item of value) walkUnknown(item, visit);
-    return;
-  }
-  if (!isRecord(value)) return;
-  for (const child of Object.values(value)) {
-    walkUnknown(child, visit);
-  }
 }
 
 function contentPathFromUrl(url: string): string | undefined {
@@ -634,6 +550,7 @@ function isExcluded(name: string): boolean {
 function normalizeBenefitName(value: string): string {
   return normalizeText(value)
     .replace(/^nyhet!\s*/i, "")
+    .replace(/\s+[-–]\s+medlemsfordel$/i, "")
     .replace(/^\d+[\s]*%\s*rabatt\s+(?:på|hos)\s+/i, "")
     // "The Well Spa og Hotell - Få opptil 20 % rabatt" -> merchant name only.
     .replace(/\s+[-–]\s+(?:få\s+)?(?:opptil\s+|inntil\s+)?\d.*$/i, "")
@@ -710,8 +627,4 @@ function uniqueTextLines(lines: string[]): string[] {
 
 function formatKrNumber(value: number): string {
   return value.toLocaleString("nb-NO").replace(/[\u00a0\u202f]/g, " ");
-}
-
-function readString(value: unknown): string {
-  return typeof value === "string" ? value.trim() : "";
 }

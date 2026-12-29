@@ -10,6 +10,7 @@ import {
   uniqueStrings,
 } from "../../shared/cashback.js";
 import { extractKrReward, extractOreLitreReward, extractPercentageReward } from "../../shared/reward.js";
+import { readBalancedJson } from "../../shared/balanced-json.js";
 import { lookupDomains, type DomainLookup } from "../domain-lookup.js";
 import type { Logger } from "../logger.js";
 import type { ProviderOverrides } from "../provider-overrides.js";
@@ -239,21 +240,15 @@ async function fetchApiConfig(startUrl: string): Promise<NafApiConfig> {
   return config;
 }
 
-function extractPreloadedState(html: string): unknown {
-  const markerIndex = html.indexOf("window.__PRELOADED_STATE__");
-  if (markerIndex === -1) return undefined;
-
-  const assignmentIndex = html.indexOf("=", markerIndex);
-  const scriptEndIndex = html.indexOf("</script>", assignmentIndex);
-  if (assignmentIndex === -1 || scriptEndIndex === -1) return undefined;
-
-  const rawJson = html
-    .slice(assignmentIndex + 1, scriptEndIndex)
-    .trim()
-    .replace(/;$/, "");
+/** The page state as JSON; other assignments may follow it in the same script. */
+export function extractPreloadedState(html: string): unknown {
+  const marker = /window\.__PRELOADED_STATE__\s*=\s*/.exec(html);
+  if (marker === null) return undefined;
+  const json = readBalancedJson(html, marker.index + marker[0].length);
+  if (json === undefined) return undefined;
 
   try {
-    return JSON.parse(rawJson);
+    return JSON.parse(json);
   } catch {
     return undefined;
   }

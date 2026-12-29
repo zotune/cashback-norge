@@ -15,6 +15,7 @@ import {
   uniqueStrings,
 } from "../../shared/cashback.js";
 import type { Logger } from "../logger.js";
+import { SourceClosedError } from "../provider-offers.js";
 import { isAffiliateTrackingUrl } from "../merchant-domains.js";
 
 const API_URL = "https://services.daisycon.com";
@@ -101,10 +102,7 @@ export async function fetchDaisycon(
   try {
     accessToken = await refreshAccessToken(loginUrl, credentials, input.logger);
   } catch (error) {
-    input.logger.warn(
-      `Daisycon: ${error instanceof Error ? error.message : String(error)}`,
-    );
-    return [];
+    throw new SourceClosedError(error instanceof Error ? error.message : String(error));
   }
 
   const mediaId = input.mediaId ??

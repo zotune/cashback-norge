@@ -2,6 +2,7 @@
 // No proprietary or copyrighted content is included. Offers requiring authentication/login are not shown.
 import { gotScraping } from "crawlee";
 import type { CashbackOffer } from "../../shared/cashback.js";
+import { readNextFlightValues } from "../../shared/product-data.js";
 import type { Logger } from "../logger.js";
 
 // ---------------------------------------------------------------------------
@@ -172,7 +173,7 @@ export async function fetchDnb(
       continue;
     }
 
-    const reward = discount.offer.trim();
+    const reward = discount.offer.trim().replace(/(\d)%/g, "$1 %");
 
     if (reward === "" || reward === "0") {
       continue;
@@ -191,7 +192,7 @@ export async function fetchDnb(
 
     offers.push({
       provider: "dnb",
-      merchantName: discount.title,
+      merchantName: discount.title.trim(),
       domains: [domain],
       reward,
       sourceUrl: dnbUrl,
@@ -269,31 +270,11 @@ async function fetchPageContent(
       if (isContentSections(content)) return content;
     }
   } else {
-    // DNB now embeds its structured page data in Next.js Flight scripts.
-    // Decode JSON only; never evaluate third-party JavaScript. Flight records
-    // can span multiple script chunks, so join them before parsing records.
-    const chunks: string[] = [];
-    for (const script of text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
-      const push = script[1]?.trim().match(/^self\.__next_f\.push\(([\s\S]*)\);?$/);
-      if (!push?.[1]) continue;
-      try {
-        const chunk: unknown = JSON.parse(push[1]);
-        if (Array.isArray(chunk) && chunk[0] === 1 && typeof chunk[1] === "string") {
-          chunks.push(chunk[1]);
-        }
-      } catch {
-        // Ignore non-data scripts rather than executing them.
-      }
-    }
-    for (const record of chunks.join("").split("\n")) {
-      const match = record.match(/^[\da-f]+:(.+)$/i);
-      if (!match?.[1]) continue;
-      try {
-        const content = findPageContent(JSON.parse(match[1]) as unknown);
-        if (content) return content;
-      } catch {
-        // Flight also contains non-JSON records (imports and plain text).
-      }
+    // DNB embeds its structured page data in Next.js Flight scripts, decoded as
+    // JSON only. Since 2026-12 a text row stands directly before the page's own row.
+    for (const value of readNextFlightValues(text)) {
+      const content = findPageContent(value);
+      if (content) return content;
     }
   }
   throw new Error(`${label}: structured page content not found`);
@@ -339,7 +320,7 @@ function extractDomainFromUrl(url: string): string | undefined {
     const cleaned = url.trim().replace(/\/+$/, "");
     const withScheme = cleaned.startsWith("http") ? cleaned : `https://${cleaned}`;
     const parsed = new URL(withScheme);
-    let hostname = parsed.hostname.toLowerCase();
+    let hostname = parsed.hostname.toLowerCase().replace(/\.$/, "");
     if (hostname.startsWith("www.")) hostname = hostname.slice(4);
     const CC_SUBDOMAINS = new Set(["no", "se", "dk", "fi", "de", "fr", "es", "it", "nl", "uk", "us", "eu"]);
     const parts = hostname.split(".");

@@ -11,6 +11,7 @@ import {
   uniqueStrings,
 } from "../../shared/cashback.js";
 import type { Logger } from "../logger.js";
+import { SourceClosedError } from "../provider-offers.js";
 import type { ProviderOverrides } from "../provider-overrides.js";
 import { isAffiliateTrackingUrl } from "./spareborsen.js";
 
@@ -49,6 +50,9 @@ export async function crawlRemember(
   const config = new Configuration();
   config.useStorageClient(storage);
 
+  let closed = false;
+  let failure = "";
+
   const crawler = new CheerioCrawler({
     maxConcurrency: 4,
     maxRequestsPerCrawl: input.maxRequestsPerCrawl,
@@ -62,6 +66,9 @@ export async function crawlRemember(
       }
 
       if (!parsedUrl.pathname.startsWith("/reward/rabatt")) {
+        // While the service is down, the store list redirects to /reward/ with this notice.
+        closed ||= /reward\s+er\s+midlertidig\s+utilgjengelig/i.test($("body").text());
+        failure ||= `${request.url} redirects to ${loadedUrl}`;
         return;
       }
 
@@ -92,9 +99,16 @@ export async function crawlRemember(
         selector: 'a[href*="/reward/rabatt/"]',
       });
     },
+    failedRequestHandler: ({ request }, error) => {
+      failure ||= `${request.url}: ${error.message}`;
+    },
   }, config);
 
   await crawler.run([input.startUrl]);
+  if (offers.length === 0) {
+    if (closed) throw new SourceClosedError("re:member skriver selv at reward er midlertidig utilgjengelig");
+    throw new Error(`no stores found on ${input.startUrl}${failure ? ` (${failure})` : ""}`);
+  }
   return uniqueOffers(offers);
 }
 

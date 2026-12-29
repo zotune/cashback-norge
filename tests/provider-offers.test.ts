@@ -6,6 +6,7 @@ import {
 } from "../src/shared/cashback.js";
 import {
   collectProviderOffers,
+  SourceClosedError,
   type CollectProviderOffersOptions,
 } from "../src/backend/provider-offers.js";
 import { isVeblOffer } from "../src/backend/providers/vebl.js";
@@ -197,4 +198,19 @@ test("Vebl fallback keeps its membership offers and fresh codes from the shared 
 
   assert.deepEqual(result, [membership, veblCode]);
   assert.match(warnings[0]!, /Vebl:.*keeping 2 offers/);
+});
+
+test("a source that says it is closed shows no earlier offers, and every outcome is reported", async (t) => {
+  const { options } = fixture(t, [offer(1)]);
+  const reported: unknown[] = [];
+  const onResult: NonNullable<CollectProviderOffersOptions["onResult"]> = (result) => { reported.push(result); };
+
+  assert.deepEqual(await collectProviderOffers({ ...options, onResult, run: () => { throw new SourceClosedError("stengt"); } }), []);
+  assert.equal((await collectProviderOffers({ ...options, onResult })).length, 1);
+  assert.equal((await collectProviderOffers({ ...options, onResult, run: () => [offer(0), offer(0)] })).length, 2);
+  assert.deepEqual(reported, [
+    { label: "Norwegian Reward", count: 0, problem: "stengt" },
+    { label: "Norwegian Reward", count: 1, problem: "Norwegian Reward returned 401 Unauthorized" },
+    { label: "Norwegian Reward", count: 2 },
+  ]);
 });
