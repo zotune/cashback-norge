@@ -1,6 +1,10 @@
 {
-  "generatedAt": "2026-12-29T13:39:43.804Z",
+  "generatedAt": "2026-12-29T13:52:34.147Z",
   "sources": {
+    "Addrevenue": {
+      "usual": 86,
+      "lastOk": "2026-12-29"
+    },
     "Agrol": {
       "usual": 23,
       "lastOk": "2026-12-29"
@@ -11,6 +15,10 @@
     },
     "AMCAR": {
       "usual": 22,
+      "lastOk": "2026-12-29"
+    },
+    "Awin": {
+      "usual": 41,
       "lastOk": "2026-12-29"
     },
     "Bate": {
@@ -49,6 +57,10 @@
       "usual": 1,
       "lastOk": "2026-12-29"
     },
+    "DNB Supertilbud": {
+      "usual": 0,
+      "lastOk": "2026-12-29"
+    },
     "Dreams": {
       "usual": 225,
       "lastOk": "2026-12-29"
@@ -59,6 +71,10 @@
     },
     "Elkjøp": {
       "usual": 8,
+      "lastOk": "2026-12-29"
+    },
+    "FinnKupongkoder": {
+      "usual": 0,
       "lastOk": "2026-12-29"
     },
     "gjerrigknark": {
@@ -74,7 +90,7 @@
       "lastOk": "2026-12-29"
     },
     "Huseierne": {
-      "usual": 17,
+      "usual": 18,
       "lastOk": "2026-12-29"
     },
     "Hørselsforbundet": {
@@ -149,12 +165,20 @@
       "usual": 61,
       "lastOk": "2026-12-29"
     },
+    "Orion": {
+      "usual": 6,
+      "lastOk": "2026-12-29"
+    },
+    "Partner-Ads": {
+      "usual": 52,
+      "lastOk": "2026-12-29"
+    },
     "Pensjonistforbundet": {
       "usual": 28,
       "lastOk": "2026-12-29"
     },
     "Rabatta": {
-      "usual": 235,
+      "usual": 237,
       "lastOk": "2026-12-29"
     },
     "Rabattkode": {
@@ -162,7 +186,7 @@
       "lastOk": "2026-12-29"
     },
     "Rabble": {
-      "usual": 98,
+      "usual": 101,
       "lastOk": "2026-12-29"
     },
     "re:member": {
@@ -202,11 +226,11 @@
       "lastOk": "2026-12-29"
     },
     "Studentkortet": {
-      "usual": 183,
+      "usual": 184,
       "lastOk": "2026-12-29"
     },
     "StudentTorget": {
-      "usual": 238,
+      "usual": 236,
       "lastOk": "2026-12-29"
     },
     "Syklistforeningen": {
@@ -238,11 +262,19 @@
       "lastOk": "2026-12-29"
     },
     "Tilbud-siden: Tek": {
-      "usual": 278,
+      "usual": 277,
       "lastOk": "2026-12-29"
     },
     "TOBB": {
       "usual": 61,
+      "lastOk": "2026-12-29"
+    },
+    "Tradedoubler": {
+      "usual": 50,
+      "lastOk": "2026-12-29"
+    },
+    "TradeTracker": {
+      "usual": 46,
       "lastOk": "2026-12-29"
     },
     "Trumf": {
@@ -262,7 +294,7 @@
       "lastOk": "2026-12-29"
     },
     "USBL": {
-      "usual": 46,
+      "usual": 50,
       "lastOk": "2026-12-29"
     },
     "Utdanning i Bergen": {
