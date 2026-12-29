@@ -94,7 +94,7 @@ import { fetchBbl } from "./providers/bbl.js";
 import { fetchElbil } from "./providers/elbilforeningen.js";
 import { fetchYs } from "./providers/ys.js";
 import { fetchLofavor } from "./providers/lofavor.js";
-import { fetchPartnerAds } from "./providers/partnerads.js";
+import { fetchPartnerAds, isPartnerAdsOffer } from "./providers/partnerads.js";
 import { fetchTradeTracker } from "./providers/tradetracker.js";
 import { fetchAwin, isAwinOffer } from "./providers/awin.js";
 import { fetchAddrevenue } from "./providers/addrevenue.js";
@@ -594,6 +594,7 @@ async function main(): Promise<void> {
     }),
     config.skipPartnerAds ? Promise.resolve([]) : collectOffers({
       label: "Partner-Ads",
+      previousOfferFilter: isPartnerAdsOffer,
       provider: "cbn",
       run: () => fetchPartnerAds({
         generatedAt, logger,

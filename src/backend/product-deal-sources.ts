@@ -23,6 +23,8 @@ export const SOURCE_LIST_URLS = { klarna: KLARNA_DEALS_API, godpris: "https://go
 type Source = Exclude<DealSource, "prisjakt">;
 type Candidate = { id: string; name: string; productUrl: string; sourceRank: number; advertisedPrice?: number; priceDrop?: number };
 export type SourceInput = { source: Source; generatedAt: string; logger: Logger; maxProducts?: number; maxPages?: number; requestUrl?: (url: string) => string; timeoutSecs?: number;
+  /** Stop here and keep the deals read so far, so one slow source cannot use up the whole crawl's time. */
+  maxRunSecs?: number;
   /** The same page through another forwarding key, after HTTP 401/403 refused the one in `refusedUrl`. */
   nextRequestUrl?: (refusedUrl: string) => string | undefined };
 // Keys in a forwarding URL (ScraperAPI's api_key) never reach the logs.
@@ -145,7 +147,11 @@ export async function fetchProductDealSource(input: SourceInput): Promise<Produc
   }
   // Tek's rows are separate requests: one that fails leaves the others. With no list or no stock answer, the previous offers are reused.
   const tekRows = input.source === "tek" ? TEK_DEAL_ROWS.map((_row, row) => { const url = tekRowUrl(row); return new Request({ url: input.requestUrl?.(url) ?? url, headers: { Accept: "application/json" }, uniqueKey: `row:tek:${row}`, userData: { kind: "list", row } }); }) : [];
-  await crawler.run([...tekRows, listingRequest()]);
+  const deadline = input.maxRunSecs === undefined ? undefined
+    : setTimeout(() => { input.logger.warn(`${input.source} deals: stopped after ${input.maxRunSecs} seconds`); crawler.stop(); }, input.maxRunSecs * 1000);
+  try {
+    await crawler.run([...tekRows, listingRequest()]);
+  } finally { clearTimeout(deadline); }
   const tekBlocked = tekStockAsked > 0 && tekStockRead === 0;
   if (input.source === "tek" && listed && (deals.length || !listingFailed) && !tekBlocked) {
     input.logger.info(`tek deals: ${deals.length} in stock with a pre-price and without a mobile subscription, of ${tekProducts} listed in ${listed}/${TEK_DEAL_ROWS.length + 1} lists (${failures} failed requests)`);

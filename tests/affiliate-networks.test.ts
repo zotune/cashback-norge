@@ -3,7 +3,8 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { test } from "node:test";
 import { fetchAddrevenue } from "../src/backend/providers/addrevenue.js";
 import { fetchAwin } from "../src/backend/providers/awin.js";
-import { fetchPartnerAds } from "../src/backend/providers/partnerads.js";
+import { fetchPartnerAds, isPartnerAdsOffer } from "../src/backend/providers/partnerads.js";
+import { collectProviderOffers } from "../src/backend/provider-offers.js";
 import { isCashbackOffer } from "../src/shared/cashback.js";
 
 const generatedAt = "2026-11-12T12:00:00.000Z";
@@ -97,6 +98,19 @@ test("Partner-Ads drops programme taglines and never uses a click host as the sh
       ["Tropehagen Lade Arena", ["lade.tropehagen.no"]],
       ["Utefugl.no", ["utefugl.no"]],
     ]);
+  });
+});
+
+test("Partner-Ads: a refused request is an error, so the crawl keeps only Partner-Ads' own earlier links", async () => {
+  await withServer((_url, response) => { response.writeHead(429).end("Too many requests"); }, async (origin) => {
+    const previous = ["https://www.partner-ads.com/no/klikbanner.php?partnerid=1&bannerid=2", "https://www.awin1.com/cread.php?awinmid=3", "https://butikk.no/"]
+      .map((activationUrl, index) => ({ provider: "cbn" as const, merchantName: `Butikk ${index}`, domains: [`butikk${index}.no`], reward: "5 %", sourceUrl: "https://butikk.no/", activationUrl, updatedAt: new Date().toISOString() }));
+    const offers = await collectProviderOffers({
+      label: "Partner-Ads", logger, provider: "cbn", reusePreviousOnFailure: true, maxPreviousOfferAgeDays: 14,
+      previousOfferFilter: isPartnerAdsOffer, previousOffersByProvider: new Map([["cbn", previous]]),
+      run: () => fetchPartnerAds({ apiUrl: `${origin}/xml`, apiKey: "secret-key", generatedAt, logger }),
+    });
+    assert.deepEqual(offers.map((offer) => offer.merchantName), ["Butikk 0"]);
   });
 });
 

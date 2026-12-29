@@ -20,6 +20,10 @@ const API_URL = "https://www.partner-ads.com/no/programoversigt_xml.php";
 const ENV_KEY = "PARTNER_ADS_API_KEY";
 const CHARITY_SHARE_OF_COMMISSION = 0.1;
 
+export function isPartnerAdsOffer(offer: { activationUrl: string }): boolean {
+  return parseUrl(offer.activationUrl)?.hostname === "www.partner-ads.com";
+}
+
 export type FetchPartnerAdsInput = {
   apiKey?: string;
   apiUrl?: string;
@@ -74,8 +78,7 @@ export async function fetchPartnerAds(
 
   const xml = await readResponseText(response);
   if (response.status === 429) {
-    input.logger.warn("Partner-Ads: rate limited by API, skipping for this crawl");
-    return [];
+    throw new Error("Partner-Ads: the API allows no more requests now (HTTP 429)");
   }
 
   if (!response.ok) {

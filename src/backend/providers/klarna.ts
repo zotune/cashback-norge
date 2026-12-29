@@ -9,6 +9,7 @@ import {
 } from "../../shared/cashback.js";
 import { formatPercentageReward, formatRewardNumber, normalizeRewardLabel } from "../../shared/reward.js";
 import type { Logger } from "../logger.js";
+import { SCRAPERAPI_TIMEOUT_SECS } from "../scraperapi-status.js";
 import type { ProviderOverrides } from "../provider-overrides.js";
 
 type KlarnaCheerio = CheerioCrawlingContext["$"];
@@ -44,7 +45,7 @@ async function runKlarnaCrawl(
     // parse it as an empty page so the caller can move on to proxy/app fallbacks.
     useSessionPool: false,
     maxRequestsPerCrawl: input.maxPages,
-    ...(proxyConfiguration ? { proxyConfiguration } : {}),
+    ...(proxyConfiguration ? { proxyConfiguration, navigationTimeoutSecs: SCRAPERAPI_TIMEOUT_SECS } : {}),
     requestHandler: async ({ $, request, response }) => {
       const pageOffers = parseKlarnaStoreListing(
         $,

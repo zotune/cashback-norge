@@ -2,6 +2,7 @@ import { Configuration, HttpCrawler, MemoryStorage } from "crawlee";
 import type { Logger } from "./logger.js";
 import type { PrisjaktDealsCatalog } from "./prisjakt-deals.js";
 import { fetchProductDealSource, type SourceInput } from "./product-deal-sources.js";
+import { SCRAPERAPI_TIMEOUT_SECS } from "./scraperapi-status.js";
 import { DEAL_SOURCES, isProductDealsCatalog, rankProductDeals, type ProductDeal, type ProductDealsCatalog } from "../shared/product-deals.js";
 import { cacheOfferImages, imageKey } from "./offer-images.js";
 import { getMerchantFaviconUrl } from "../shared/deal-merchants.js";
@@ -16,6 +17,16 @@ export type ProductDealsInput = {
   godprisNextRequestUrl?: (refusedUrl: string) => string | undefined;
   imageDirectory?: string; imageRequestUrl?: (url: string) => string;
 };
+
+function forwardedGodpris(input: ProductDealsInput): Partial<SourceInput> {
+  if (!input.godprisRequestUrl) return {};
+  return {
+    requestUrl: input.godprisRequestUrl,
+    ...(input.godprisNextRequestUrl ? { nextRequestUrl: input.godprisNextRequestUrl } : {}),
+    timeoutSecs: input.sourceOptions?.timeoutSecs ?? SCRAPERAPI_TIMEOUT_SECS,
+    maxRunSecs: 8 * 60,
+  };
+}
 
 /** Product prices never enter the cashback index. Failures are isolated by
  * source, with the original timestamp retained on a <=14-day fallback. */
@@ -41,7 +52,7 @@ export async function collectProductDeals(input: ProductDealsInput): Promise<Pro
     }
   }
   const fetchedSources = DEAL_SOURCES.filter(source => source !== "prisjakt");
-  const results = await Promise.allSettled(fetchedSources.map(async source => ({ source, deals: await fetchProductDealSource({ ...input.sourceOptions, source, generatedAt: input.generatedAt, logger: input.logger, ...(source === "godpris" && input.godprisRequestUrl ? { requestUrl: input.godprisRequestUrl, ...(input.godprisNextRequestUrl ? { nextRequestUrl: input.godprisNextRequestUrl } : {}) } : {}) }) })));
+  const results = await Promise.allSettled(fetchedSources.map(async source => ({ source, deals: await fetchProductDealSource({ ...input.sourceOptions, source, generatedAt: input.generatedAt, logger: input.logger, ...(source === "godpris" ? forwardedGodpris(input) : {}) }) })));
   for (let index = 0; index < results.length; index++) {
     const source = fetchedSources[index]!;
     const result = results[index]!;

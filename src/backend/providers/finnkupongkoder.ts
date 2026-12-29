@@ -15,6 +15,7 @@ import {
 } from "../../shared/cashback.js";
 import { extractKrReward, extractPercentageReward } from "../../shared/reward.js";
 import type { Logger } from "../logger.js";
+import { SCRAPERAPI_TIMEOUT_SECS } from "../scraperapi-status.js";
 
 type FinnkupongkoderCheerio = CheerioCrawlingContext["$"];
 type FinnkupongkoderElement = Parameters<FinnkupongkoderCheerio>[0];
@@ -68,7 +69,7 @@ async function runFinnkupongkoderCrawl(
   const crawler = new CheerioCrawler({
     maxRequestRetries: 0,
     maxRequestsPerCrawl: input.maxRequestsPerCrawl,
-    ...(proxyConfiguration ? { proxyConfiguration } : {}),
+    ...(proxyConfiguration ? { proxyConfiguration, navigationTimeoutSecs: SCRAPERAPI_TIMEOUT_SECS } : {}),
     requestHandler: async ({ $, request }) => {
       const loadedUrl = request.loadedUrl ?? request.url;
 

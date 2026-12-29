@@ -26,6 +26,12 @@ export async function checkScraperApiKeys(
   return warnings;
 }
 
+/**
+ * ScraperAPI tries a page for up to 70 seconds and asks callers to wait that long.
+ * Giving up earlier loses the page and still costs a call.
+ */
+export const SCRAPERAPI_TIMEOUT_SECS = 75;
+
 export type ScraperApiRotation = {
   /** The address that reads `url` through a free key. */
   forward(url: string): string;
