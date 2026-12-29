@@ -139,6 +139,36 @@ test("Godpris and Prisradar list pages are followed with ?page=N up to the limit
   } finally { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())); }
 });
 
+test("Godpris goes on with another key when the first one runs out in the middle", async () => {
+  const calls: string[] = [];
+  const server = createServer((req, res) => {
+    const parameters = new URL(req.url!, "http://localhost").searchParams;
+    const key = parameters.get("api_key")!;
+    const target = new URL(parameters.get("url")!);
+    calls.push(key);
+    // Key "a" has two calls left: the list and the first product.
+    if (key === "a" && calls.filter(call => call === "a").length > 2) { res.writeHead(403).end("credits used up"); return; }
+    res.setHeader("Content-Type", "text/html");
+    if (target.pathname === "/tilbud") res.end([1, 2, 3].map(id => `<div class="search-item-wrapper"><h3><a href="https://godpris.no/produkt/1234${id}" title="${product.name}">${product.name}</a></h3><a data-price="2990"></a><div class="app-offer-badge"><span aria-hidden="true">25%</span></div></div>`).join(""));
+    else res.end(ld(godProduct([godOffer])));
+  });
+  await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
+  const address = server.address(); assert.ok(address && typeof address === "object");
+  const forward = (url: string, key: string) => `http://127.0.0.1:${address.port}/?api_key=${key}&url=${encodeURIComponent(url)}`;
+  const read = (nextRequestUrl: (refusedUrl: string) => string | undefined) => {
+    calls.length = 0;
+    return fetchProductDealSource({ source: "godpris", generatedAt: now, logger: { info() {}, warn() {}, error() {} }, maxPages: 1, timeoutSecs: 5, requestUrl: url => forward(url, "a"), nextRequestUrl });
+  };
+  try {
+    const rotated = await read(refusedUrl => { const parameters = new URL(refusedUrl).searchParams; return parameters.get("api_key") === "a" ? forward(parameters.get("url")!, "b") : undefined; });
+    assert.deepEqual(rotated.map(deal => deal.id).sort(), ["12341", "12342", "12343"]);
+    assert.ok(calls.includes("b"));
+    // With no key left, the pages already read are kept and nothing is asked again and again.
+    assert.equal((await read(() => undefined)).length, 1);
+    assert.ok(calls.length < 10);
+  } finally { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())); }
+});
+
 test("lowest prices come from each source's own history: Klarna two years, Godpris three months, Prisradar all", async () => {
   const { readKlarnaPriceHistory, readGodprisHistorySection, readPrisradarPriceHistory, prisradarHistoryRequest } = await import("../src/shared/deal-price-history.js");
   const klarna = { productId: "5051454", lowest: 600, highest: 900, currencyCode: "NOK", history: [

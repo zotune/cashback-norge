@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkScraperApiKeys } from "../src/backend/scraperapi-status.js";
+import { checkScraperApiKeys, createScraperApiRotation } from "../src/backend/scraperapi-status.js";
 import { checkSourceHealth, isSourceHealth, type SourceHealth } from "../src/backend/source-health.js";
 
 const NOW = "2026-12-29T12:00:00.000Z";
@@ -85,4 +85,38 @@ test("ScraperAPI keys that are used up or cancelled are named by number, never b
     async (url) => answers[new URL(url).searchParams.get("api_key")!]!());
   assert.deepEqual(warnings.map(({ message }) => message), ["ScraperAPI-nøkkel 1: brukt opp (1000 av 1000)", "ScraperAPI-nøkkel 2: virker ikke lenger (HTTP 401)"]);
   assert.deepEqual(logged, ["ScraperAPI-nøkkel 4: 12 av 1000 brukt", "ScraperAPI-nøkkel 5: status ukjent (Error)"]);
+});
+
+test("the ScraperAPI rotation starts with the freest key and moves on until none is left", async () => {
+  const logged: string[] = [];
+  const log = (message: string) => { logged.push(message); };
+  const logger = { info: log, warn: log, error: log };
+  const used: Record<string, number> = { "key-a": 1002, "key-c": 900, "key-e": 3 };
+  const request = async (url: string) => {
+    const key = new URL(url).searchParams.get("api_key")!;
+    if (key === "key-x") throw new Error("timeout");
+    return key in used ? Response.json({ requestCount: used[key], requestLimit: 1000 }) : new Response("", { status: 401 });
+  };
+  const keyOf = (url: string | undefined) => url && new URL(url).searchParams.get("api_key");
+  const page = "https://godpris.no/tilbud?s=popularity&page=2";
+
+  const rotation = await createScraperApiRotation(["key-a", "key-x", "key-c", undefined, " key-e "], logger, request);
+  assert.ok(rotation);
+  const first = rotation.forward(page);
+  assert.equal(new URL(first).searchParams.get("url"), page);
+  const order = [keyOf(first)];
+  for (let url = rotation.next(first); url !== undefined; url = rotation.next(url)) {
+    assert.equal(new URL(url).searchParams.get("url"), page);
+    order.push(keyOf(url));
+  }
+  assert.deepEqual(order, ["key-e", "key-c", "key-x", "key-a"]);
+  assert.doesNotMatch(logged.join("\n"), /key-/);
+
+  // Pages queued with a key that has since been refused go straight to the free one.
+  const other = await createScraperApiRotation(["key-c", "key-e"], logger, request);
+  const queued = other!.forward("https://godpris.no/produkt/1");
+  other!.next(other!.forward(page));
+  assert.equal(keyOf(other!.next(queued)), "key-c");
+  assert.equal(keyOf(other!.forward(page)), "key-c");
+  assert.equal(await createScraperApiRotation([undefined, ""], logger, request), undefined);
 });

@@ -22,7 +22,9 @@ import type { Logger } from "./logger.js";
 export const SOURCE_LIST_URLS = { klarna: KLARNA_DEALS_API, godpris: "https://godpris.no/tilbud?s=popularity", prisradar: "https://prisradar.no/beste-tilbud", tek: TEK_DEALS_API };
 type Source = Exclude<DealSource, "prisjakt">;
 type Candidate = { id: string; name: string; productUrl: string; sourceRank: number; advertisedPrice?: number; priceDrop?: number };
-export type SourceInput = { source: Source; generatedAt: string; logger: Logger; maxProducts?: number; maxPages?: number; requestUrl?: (url: string) => string; timeoutSecs?: number };
+export type SourceInput = { source: Source; generatedAt: string; logger: Logger; maxProducts?: number; maxPages?: number; requestUrl?: (url: string) => string; timeoutSecs?: number;
+  /** The same page through another forwarding key, after HTTP 401/403 refused the one in `refusedUrl`. */
+  nextRequestUrl?: (refusedUrl: string) => string | undefined };
 // Keys in a forwarding URL (ScraperAPI's api_key) never reach the logs.
 const safeUrl = (url: string) => url.replace(/([?&](?:api_key|key|token)=)[^&]+/gi, "$1***");
 
@@ -43,6 +45,12 @@ export async function fetchProductDealSource(input: SourceInput): Promise<Produc
     async requestHandler({ request, body, response, $ }) {
       const html = String(body);
       const status = response.statusCode ?? 0;
+      const nextUrl = status === 401 || status === 403 ? input.nextRequestUrl?.(request.url) : undefined;
+      if (nextUrl !== undefined) {
+        const { __crawlee: _internal, ...userData } = request.userData;
+        await crawler.addRequests([new Request({ url: nextUrl, uniqueKey: `${request.uniqueKey}:next`, userData })]);
+        return;
+      }
       if (status !== 200) { if (status < 500 && status !== 429) request.noRetry = true; throw new Error(`HTTP ${status}`); }
       if (request.userData.kind === "history") {
         // A missing or unreadable history leaves the verified deal without a lowest price.

@@ -13,6 +13,7 @@ export type ProductDealsInput = {
   sourceOptions?: Partial<Pick<SourceInput, "maxProducts" | "maxPages" | "requestUrl" | "timeoutSecs">>;
   /** Godpris answers HTTP 405 to GitHub Actions; the daily crawl forwards its requests through ScraperAPI. */
   godprisRequestUrl?: (url: string) => string;
+  godprisNextRequestUrl?: (refusedUrl: string) => string | undefined;
   imageDirectory?: string; imageRequestUrl?: (url: string) => string;
 };
 
@@ -40,7 +41,7 @@ export async function collectProductDeals(input: ProductDealsInput): Promise<Pro
     }
   }
   const fetchedSources = DEAL_SOURCES.filter(source => source !== "prisjakt");
-  const results = await Promise.allSettled(fetchedSources.map(async source => ({ source, deals: await fetchProductDealSource({ ...input.sourceOptions, source, generatedAt: input.generatedAt, logger: input.logger, ...(source === "godpris" && input.godprisRequestUrl ? { requestUrl: input.godprisRequestUrl } : {}) }) })));
+  const results = await Promise.allSettled(fetchedSources.map(async source => ({ source, deals: await fetchProductDealSource({ ...input.sourceOptions, source, generatedAt: input.generatedAt, logger: input.logger, ...(source === "godpris" && input.godprisRequestUrl ? { requestUrl: input.godprisRequestUrl, ...(input.godprisNextRequestUrl ? { nextRequestUrl: input.godprisNextRequestUrl } : {}) } : {}) }) })));
   for (let index = 0; index < results.length; index++) {
     const source = fetchedSources[index]!;
     const result = results[index]!;

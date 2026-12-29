@@ -27,7 +27,7 @@ import {
 } from "./provider-offers.js";
 import { readManualOffers } from "./manual-offers.js";
 import { readProviderOverrides } from "./provider-overrides.js";
-import { checkScraperApiKeys } from "./scraperapi-status.js";
+import { checkScraperApiKeys, createScraperApiRotation } from "./scraperapi-status.js";
 import { checkSourceHealth, isSourceHealth, logSourceWarnings, type SourceResult } from "./source-health.js";
 import { crawlKlarna } from "./providers/klarna.js";
 import { collectPokeprisCatalog, writePokeprisCatalog } from "./pokepris-catalog.js";
@@ -309,10 +309,12 @@ async function main(): Promise<void> {
   const prisjaktDealsPromise = config.skipPrisjaktDeals ? undefined : startEarly(collectPrisjaktDeals({ generatedAt, logger,
     merchantDomain: createDealMerchantLookup({ offers: [...previousOffersByProvider.values()].flat() }),
   }));
-  const productDealsPromise = config.skipPrisjaktDeals ? undefined : startEarly(prisjaktDealsPromise!.then(prisjakt => collectProductDeals({ generatedAt, logger,
+  const productDealsPromise = config.skipPrisjaktDeals ? undefined : startEarly(Promise.all([
+    prisjaktDealsPromise!, createScraperApiRotation(readScraperApiKeys(), logger),
+  ]).then(([prisjakt, scraperApi]) => collectProductDeals({ generatedAt, logger,
     ...(prisjakt ? { prisjakt } : {}), merchantDomain: createDealMerchantLookup({ offers: [...previousOffersByProvider.values()].flat() }),
     // Godpris blocks GitHub Actions (HTTP 405); its requests go through ScraperAPI's API with a Norwegian exit.
-    ...(process.env.SCRAPERAPI_KEY?.trim() ? { godprisRequestUrl: (url: string) => `https://api.scraperapi.com/?api_key=${encodeURIComponent(process.env.SCRAPERAPI_KEY!.trim())}&country_code=no&url=${encodeURIComponent(url)}` } : {}),
+    ...(scraperApi ? { godprisRequestUrl: scraperApi.forward, godprisNextRequestUrl: scraperApi.next } : {}),
   })));
   const rabattaOffersPromise = startEarly(config.skipRabatta ? Promise.resolve([]) : collectOffers({
     label: "Rabatta",
@@ -1529,6 +1531,7 @@ function readScraperApiKeys(): Array<string | undefined> {
     process.env.SCRAPERAPI_KEY2,
     process.env.SCRAPERAPI_KEY3,
     process.env.SCRAPERAPI_KEY4,
+    process.env.SCRAPERAPI_KEY5,
   ];
 }
 
