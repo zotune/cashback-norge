@@ -91,6 +91,12 @@ kroneverdi, og abonnementspriser regnes ikke som cashback. Kildens status er
 oppgitt i tooltipen, ikke fremstilt som bekreftelse fra Cashback Norge.
 Ukjent butikkdomene gir visning på nettsiden uten extension-varsel. Kildene
 bruker den vanlige fallbacken på høyst 14 dager, med opprinnelige tidsstempler.
-CLI-valg: `--skip-gratis`, `--skip-gjerrigknark` og `--skip-sparelosen`.
+CLI-valg: `--skip-gratis`, `--skip-gjerrigknark`, `--skip-sparelosen` og `--skip-babypakker`.
+
+`babypakker` (Babypakker.no) har ikke et offentlig API; `/api/` og annonselenkene
+under `/link/` er lukket i robots.txt. Listen gir butikk, gave, frakt og krav, og hver
+gaves egen side gir vilkår, bindingstid og sist oppdatert. Bilder hentes ikke, og
+lenkene går til gavens side hos kilden. Gaver som krever kjøp eller starter et
+abonnement, vises som «Betinget tilbud», ikke «Gratis».
 
 The crawlers only extract publicly available information. No proprietary or copyrighted content from third parties is included in this repository. Offers requiring authentication/login are not shown. If a discount code is shown, it is because it is available without login.

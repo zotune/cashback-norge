@@ -1,4 +1,17 @@
 {
+  "babypakker": {
+    "apotek 1": ["apotek1.no"],
+    "bare bra barnemat": ["barebrabarnemat.no"],
+    "barnas bokverden": ["barnasbokverden.no"],
+    "barnas hus": ["barnashus.no"],
+    "gobokhandelen": ["gobokhandelen.no"],
+    "ikast etikett": ["ikastetikett.no"],
+    "kiwi": ["kiwi.no"],
+    "leseløveklubben": ["barnasbokverden.no"],
+    "liberoklubben": ["libero.no"],
+    "personlig barnebok": ["personligbarnebok.no"],
+    "rema 1000": ["rema.no"]
+  },
   "sparelosen": {
     "fjordkraft mobil": [
       "fjordkraft.no"

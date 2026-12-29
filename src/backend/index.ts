@@ -106,6 +106,7 @@ import { fetchRabatta } from "./providers/rabatta.js";
 import { fetchGratisbursdag } from "./providers/gratisbursdag.js";
 import { fetchGratis, fetchGjerrigknark } from "./providers/free-offers.js";
 import { fetchSparelosen } from "./providers/sparelosen.js";
+import { fetchBabypakker } from "./providers/babypakker.js";
 
 const STALE_PROVIDER_FALLBACK_MAX_AGE_DAYS = 14;
 
@@ -202,6 +203,7 @@ type CliConfig = {
   skipGratis: boolean;
   skipGjerrigknark: boolean;
   skipSparelosen: boolean;
+  skipBabypakker: boolean;
   skipPokeprisCatalog: boolean;
   pokeprisOrigin: string;
   pokeprisCatalogPath: string;
@@ -1112,6 +1114,7 @@ async function main(): Promise<void> {
     ["gratis", config.skipGratis, fetchGratis],
     ["gjerrigknark", config.skipGjerrigknark, fetchGjerrigknark],
     ["sparelosen", config.skipSparelosen, fetchSparelosen],
+    ["babypakker", config.skipBabypakker, fetchBabypakker],
   ] as const) {
     if (skip) continue;
     promotionOffers.push(...await collectOffers({
@@ -1407,6 +1410,7 @@ function readCliConfig(args: string[]): CliConfig {
     skipGratis: args.includes("--skip-gratis"),
     skipGjerrigknark: args.includes("--skip-gjerrigknark"),
     skipSparelosen: args.includes("--skip-sparelosen"),
+    skipBabypakker: args.includes("--skip-babypakker"),
     skipPokeprisCatalog: args.includes("--skip-pokepris-catalog"),
     pokeprisOrigin: readArgumentValue(args, "--pokepris-origin") ?? "https://www.pokepris.no",
     pokeprisCatalogPath: resolve(readArgumentValue(args, "--pokepris-catalog-output") ?? "data/pokepris-catalog.json"),
