@@ -23,6 +23,17 @@ type TrumfCheerio = CheerioCrawlingContext["$"];
 
 const TRUMF_BENEFITS_URL = "https://www.trumf.no/fordeler";
 
+// Trumf Netthandel refuses unnamed clients (Node's own User-Agent) with HTTP 403,
+// but serves the shop list and shop pages, which its robots.txt allows, to a client
+// that says who it is.
+const TRUMF_REQUEST_HEADERS = {
+  Accept: "text/html,application/xhtml+xml",
+  "User-Agent": "CashbackNorgeBot/1.0 (+https://cashbacknorge.no)",
+};
+const TRUMF_SHOPS_PER_PAGE = 100;
+const TRUMF_MAX_SHOP_PAGES = 20;
+const TRUMF_LIST_ATTEMPTS = 3;
+
 const TRUMF_BENEFIT_DOMAIN_OVERRIDES: Record<string, string[]> = {
   "fordeler/cc-mat": ["ccmat.no"],
   "fordeler/esso": ["esso.no"],
@@ -63,19 +74,19 @@ export async function crawlTrumf(
   const config = new Configuration();
   config.useStorageClient(storage);
 
-  const baseUrl = new URL(input.startUrl).origin;
-  const pagedUrls: string[] = [];
-  for (let page = 0; ; page++) {
-    const url = `${baseUrl}/category/paged/all/100/${page}/alphabetical`;
-    const res = await fetch(url);
-    const html = await res.text();
-    const links = [...html.matchAll(/href="(\/cashback\/[^"]+)"/g)].map((m) => `${baseUrl}${m[1]}`);
-    if (links.length === 0) break;
-    pagedUrls.push(...links);
-  }
+  const shopUrls = await fetchTrumfShopUrls(new URL(input.startUrl).origin);
+  input.logger.info(`Trumf Netthandel: ${shopUrls.length} shops listed`);
+  const failures: string[] = [];
 
   const crawler = new CheerioCrawler({
+    maxConcurrency: 5,
+    maxRequestRetries: 2,
     maxRequestsPerCrawl: input.maxRequestsPerCrawl,
+    requestHandlerTimeoutSecs: 30,
+    failedRequestHandler: ({ request }, error) => {
+      failures.push(`${request.url} (${error.message})`);
+      input.logger.warn(`Trumf Netthandel: ${request.url} failed (${error.message})`);
+    },
     requestHandler: async ({ $, request }) => {
       const loadedUrl = request.loadedUrl ?? request.url;
       const parsedUrl = parseUrl(loadedUrl);
@@ -105,7 +116,16 @@ export async function crawlTrumf(
     },
   }, config);
 
-  await crawler.run(pagedUrls);
+  await crawler.run(shopUrls.map((url) => ({ url, headers: TRUMF_REQUEST_HEADERS })));
+
+  // A refused or changed site must not publish a handful of shops as the whole list:
+  // the error lets collectProviderOffers keep the previous offers.
+  const expected = Math.min(shopUrls.length, input.maxRequestsPerCrawl);
+  if (offers.length < expected / 2) {
+    throw new Error(
+      `Trumf Netthandel: only ${offers.length} of ${expected} shop pages could be read; first failure: ${failures[0] ?? "none"}`,
+    );
+  }
 
   const resolved = resolveDomainsForOffers(
     uniqueOffers(offers),
@@ -121,6 +141,47 @@ export async function crawlTrumf(
   });
 
   return uniqueOffers([...resolved, ...benefitOffers]);
+}
+
+/** Every shop page in Trumf Netthandel's alphabetical list. Throws when the list is refused or empty. */
+export async function fetchTrumfShopUrls(
+  baseUrl: string,
+  request: (url: string) => Promise<Response> = (url) =>
+    fetch(url, { headers: TRUMF_REQUEST_HEADERS, signal: AbortSignal.timeout(30_000) }),
+): Promise<string[]> {
+  const urls: string[] = [];
+
+  for (let page = 0; page < TRUMF_MAX_SHOP_PAGES; page++) {
+    const url = `${baseUrl}/category/paged/all/${TRUMF_SHOPS_PER_PAGE}/${page}/alphabetical`;
+    const html = await fetchTrumfShopPage(url, request);
+    const links = uniqueStrings([...html.matchAll(/href="(\/cashback\/[^"]+)"/g)].map((m) => `${baseUrl}${m[1]}`));
+    urls.push(...links);
+    if (links.length < TRUMF_SHOPS_PER_PAGE) break;
+  }
+
+  if (urls.length === 0) throw new Error(`Trumf Netthandel: no shops in the list at ${baseUrl}`);
+  return uniqueStrings(urls);
+}
+
+async function fetchTrumfShopPage(
+  url: string,
+  request: (url: string) => Promise<Response>,
+): Promise<string> {
+  let failure = "";
+
+  for (let attempt = 1; attempt <= TRUMF_LIST_ATTEMPTS; attempt++) {
+    try {
+      const response = await request(url);
+      if (response.ok) return await response.text();
+      failure = `HTTP ${response.status}`;
+      if (response.status < 500 && response.status !== 429) break;
+    } catch (error) {
+      const cause = error instanceof Error && error.cause instanceof Error ? `: ${error.cause.message}` : "";
+      failure = `${error instanceof Error ? error.message : String(error)}${cause}`;
+    }
+  }
+
+  throw new Error(`Trumf Netthandel: ${failure} for ${url}`);
 }
 
 export type TrumfBenefitSummary = {
@@ -220,10 +281,7 @@ async function fetchTrumfBenefitSummaries(): Promise<TrumfBenefitSummary[]> {
 
 async function fetchText(url: string): Promise<string> {
   const response = await fetch(url, {
-    headers: {
-      Accept: "text/html,application/xhtml+xml",
-      "User-Agent": "CashbackNorgeBot/1.0 (+https://cashbacknorge.no)",
-    },
+    headers: TRUMF_REQUEST_HEADERS,
     signal: AbortSignal.timeout(30_000),
   });
 

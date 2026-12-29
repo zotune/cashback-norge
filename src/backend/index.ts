@@ -700,7 +700,8 @@ async function main(): Promise<void> {
   ] = await Promise.all([
     config.skipTrumf ? Promise.resolve([]) : collectOffers({
       label: "Trumf",
-      provider: "trumf",
+      provider: "trumf", reusePreviousOnFailure: true,
+      maxPreviousOfferAgeDays: STALE_PROVIDER_FALLBACK_MAX_AGE_DAYS,
       run: () => crawlTrumf({
         generatedAt, logger, maxRequestsPerCrawl: config.maxRequestsPerCrawl,
         overrides: providerOverrides, startUrl: config.trumfStartUrl, domainLookup,

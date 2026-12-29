@@ -5,6 +5,45 @@
     ]
   },
   "trumf": {
+    "lufthansa-trumf1": [
+      "lufthansa.com"
+    ],
+    "match-trumf": [
+      "match.com"
+    ],
+    "ebay-trumfno": [
+      "ebay.com"
+    ],
+    "tempur-trumf": [
+      "no.tempur.com"
+    ],
+    "stiga-sports-trumf": [
+      "stigasports.com"
+    ],
+    "lexington": [
+      "lexingtoncompany.com"
+    ],
+    "trumfvistaprint": [
+      "vistaprint.no"
+    ],
+    "tiger-of-sweden-trumf": [
+      "tigerofsweden.com"
+    ],
+    "hattehuset-trumf": [
+      "hattehuset.no"
+    ],
+    "maxa-trumf": [
+      "maxa.no"
+    ],
+    "cest-normal-trumf": [
+      "cestnormal.com"
+    ],
+    "holidu-trumf": [
+      "holidu.no"
+    ],
+    "lego-trumf": [
+      "lego.com"
+    ],
     "bosch-trumf1": [
       "bosch-home.no"
     ],

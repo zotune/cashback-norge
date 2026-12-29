@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createRequire } from "node:module";
-import { parseTrumfBenefitOffer, type TrumfBenefitSummary } from "../src/backend/providers/trumf.js";
+import { fetchTrumfShopUrls, parseTrumfBenefitOffer, type TrumfBenefitSummary } from "../src/backend/providers/trumf.js";
 import type { ProviderOverrides } from "../src/backend/provider-overrides.js";
 
 // cheerio is not a direct dependency; load the copy Crawlee itself parses with.
@@ -48,4 +48,46 @@ test("Trumf fordeler: product-only rates (bleier, Libero, bonusprodukter) do not
   // Without any basket-wide rate the stated rates are still used.
   const shop = parse("fordeler/kiwi", "KIWI", "", ["15 % Trumf-bonus på fersk frukt og grønt"]);
   assert.equal(shop?.reward, "15 %");
+});
+
+const SHOPS = "https://trumfnetthandel.no";
+const shopList = (from: number, count: number) =>
+  Array.from({ length: count }, (_, i) => `<a href="/cashback/shop-${from + i}">Shop</a>`.repeat(2)).join("");
+
+test("Trumf Netthandel: reads every page of the shop list and stops at the last one", async () => {
+  const asked: string[] = [];
+  const urls = await fetchTrumfShopUrls(SHOPS, async (url) => {
+    asked.push(url);
+    return new Response(asked.length === 1 ? shopList(0, 100) : shopList(100, 62));
+  });
+  assert.equal(urls.length, 162);
+  assert.ok(urls.includes(`${SHOPS}/cashback/shop-0`) && urls.includes(`${SHOPS}/cashback/shop-161`));
+  assert.deepEqual(asked, [0, 1].map((page) => `${SHOPS}/category/paged/all/100/${page}/alphabetical`));
+});
+
+test("Trumf Netthandel: a refused or empty shop list is an error, not zero shops", async () => {
+  let asked = 0;
+  await assert.rejects(
+    fetchTrumfShopUrls(SHOPS, async () => { asked++; return new Response("<h1>403 Forbidden</h1>", { status: 403 }); }),
+    /HTTP 403 for https:\/\/trumfnetthandel\.no\/category/,
+  );
+  assert.equal(asked, 1);
+  await assert.rejects(fetchTrumfShopUrls(SHOPS, async () => new Response(null, { status: 204 })), /no shops in the list/);
+});
+
+test("Trumf Netthandel: a broken connection and HTTP 503 are tried again, at most three times", async () => {
+  let asked = 0;
+  const urls = await fetchTrumfShopUrls(SHOPS, async () => {
+    asked++;
+    if (asked === 1) throw new TypeError("fetch failed", { cause: new Error("ECONNRESET") });
+    return asked === 2 ? new Response("", { status: 503 }) : new Response(shopList(0, 3));
+  });
+  assert.equal(urls.length, 3);
+
+  asked = 0;
+  await assert.rejects(
+    fetchTrumfShopUrls(SHOPS, async () => { asked++; throw new TypeError("fetch failed", { cause: new Error("ECONNRESET") }); }),
+    /fetch failed: ECONNRESET/,
+  );
+  assert.equal(asked, 3);
 });
