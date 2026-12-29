@@ -40,7 +40,7 @@ export const PROVIDER_NAMES: Record<string, string> = {
   prisjakt: "Prisjakt",
   prisradar: "Prisradar",
   godpris: "Godpris",
-  tek: "TEK",
+  tek: "Tek",
   forbrukerradet: "Forbrukerrådet",
   bytt: "Bytt.no",
   pokepris: "Pokepris",
@@ -175,8 +175,8 @@ export const PROVIDER_COLORS: Record<string, { bg: string; fg: string; border?: 
   prisjakt: { bg: "#00a9ce", fg: "#ffffff" },
   godpris: { bg: "#21003f", fg: "#ffffff" },
   prisradar: { bg: "#ffffff", fg: "#0c4598" },
-  // Tek's own turquoise (--default-tek-c). Black text: white is unreadable on it, and looks like Prisjakt's chip.
-  tek: { bg: "#21b4c7", fg: "#000000", preserveInDark: true },
+  // White on teal like Tek's own sign, a shade darker so the text is readable and it stays apart from Prisjakt's blue.
+  tek: { bg: "#2a9fa4", fg: "#ffffff", preserveInDark: true },
   forbrukerradet: { bg: "#004a66", fg: "#ffffff", preserveInDark: true },
   bytt: { bg: "#0075f5", fg: "#ffffff", preserveInDark: true },
   pokepris: { bg: "#000000", fg: "#ffffff", preserveInDark: true },
