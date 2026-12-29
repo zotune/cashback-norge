@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T14:23:32.336Z",
+  "generatedAt": "2026-12-29T18:00:24.103Z",
   "sources": {
     "Addrevenue": {
       "usual": 86,
@@ -21,6 +21,10 @@
       "usual": 41,
       "lastOk": "2026-12-29"
     },
+    "babypakker": {
+      "usual": 14,
+      "lastOk": "2026-12-29"
+    },
     "Bate": {
       "usual": 56,
       "lastOk": "2026-12-29"
@@ -38,7 +42,7 @@
       "lastOk": "2026-12-21"
     },
     "CupoNation": {
-      "usual": 11,
+      "usual": 10,
       "lastOk": "2026-12-29"
     },
     "Curve": {
@@ -186,7 +190,7 @@
       "lastOk": "2026-12-29"
     },
     "Rabble": {
-      "usual": 101,
+      "usual": 100,
       "lastOk": "2026-12-29"
     },
     "re:member": {
@@ -226,11 +230,11 @@
       "lastOk": "2026-12-29"
     },
     "Studentkortet": {
-      "usual": 184,
+      "usual": 182,
       "lastOk": "2026-12-29"
     },
     "StudentTorget": {
-      "usual": 237,
+      "usual": 238,
       "lastOk": "2026-12-29"
     },
     "Syklistforeningen": {
@@ -250,19 +254,19 @@
       "lastOk": "2026-12-18"
     },
     "Tilbud-siden: Klarna": {
-      "usual": 128,
+      "usual": 130,
       "lastOk": "2026-12-29"
     },
     "Tilbud-siden: Prisjakt": {
-      "usual": 395,
+      "usual": 394,
       "lastOk": "2026-12-29"
     },
     "Tilbud-siden: Prisradar": {
-      "usual": 57,
+      "usual": 58,
       "lastOk": "2026-12-29"
     },
     "Tilbud-siden: Tek": {
-      "usual": 277,
+      "usual": 279,
       "lastOk": "2026-12-29"
     },
     "TOBB": {
