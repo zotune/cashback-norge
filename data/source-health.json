@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T13:52:34.147Z",
+  "generatedAt": "2026-12-29T14:23:32.336Z",
   "sources": {
     "Addrevenue": {
       "usual": 86,
@@ -38,7 +38,7 @@
       "lastOk": "2026-12-21"
     },
     "CupoNation": {
-      "usual": 10,
+      "usual": 11,
       "lastOk": "2026-12-29"
     },
     "Curve": {
@@ -178,7 +178,7 @@
       "lastOk": "2026-12-29"
     },
     "Rabatta": {
-      "usual": 237,
+      "usual": 241,
       "lastOk": "2026-12-29"
     },
     "Rabattkode": {
@@ -230,7 +230,7 @@
       "lastOk": "2026-12-29"
     },
     "StudentTorget": {
-      "usual": 236,
+      "usual": 237,
       "lastOk": "2026-12-29"
     },
     "Syklistforeningen": {
@@ -254,7 +254,7 @@
       "lastOk": "2026-12-29"
     },
     "Tilbud-siden: Prisjakt": {
-      "usual": 396,
+      "usual": 395,
       "lastOk": "2026-12-29"
     },
     "Tilbud-siden: Prisradar": {
