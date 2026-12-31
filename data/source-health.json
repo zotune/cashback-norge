@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:41:05.733Z",
+  "generatedAt": "2026-12-31T15:39:50.468Z",
   "sources": {
     "Addrevenue": {
       "usual": 86,
@@ -182,11 +182,11 @@
       "lastOk": "2026-12-31"
     },
     "Rabatta": {
-      "usual": 251,
+      "usual": 293,
       "lastOk": "2026-12-31"
     },
     "Rabattkode": {
-      "usual": 152,
+      "usual": 148,
       "lastOk": "2026-12-31"
     },
     "Rabble": {
@@ -230,11 +230,11 @@
       "lastOk": "2026-12-31"
     },
     "Studentkortet": {
-      "usual": 182,
+      "usual": 183,
       "lastOk": "2026-12-31"
     },
     "StudentTorget": {
-      "usual": 238,
+      "usual": 236,
       "lastOk": "2026-12-31"
     },
     "Syklistforeningen": {
@@ -254,19 +254,19 @@
       "lastOk": "2026-12-18"
     },
     "Tilbud-siden: Klarna": {
-      "usual": 131,
+      "usual": 132,
       "lastOk": "2026-12-31"
     },
     "Tilbud-siden: Prisjakt": {
-      "usual": 397,
+      "usual": 399,
       "lastOk": "2026-12-31"
     },
     "Tilbud-siden: Prisradar": {
-      "usual": 55,
+      "usual": 53,
       "lastOk": "2026-12-31"
     },
     "Tilbud-siden: Tek": {
-      "usual": 295,
+      "usual": 293,
       "lastOk": "2026-12-31"
     },
     "TOBB": {
@@ -302,7 +302,7 @@
       "lastOk": "2026-12-31"
     },
     "Utdanning i Bergen": {
-      "usual": 118,
+      "usual": 117,
       "lastOk": "2026-12-31"
     },
     "Vebl": {

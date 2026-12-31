@@ -1,4 +1,4 @@
-{"version":1,"generatedAt":"2026-12-31T13:41:05.733Z","source":"https://www.pokepris.no","products":[
+{"version":1,"generatedAt":"2026-12-31T15:39:50.468Z","source":"https://www.pokepris.no","products":[
 {"id":3311,"canonicalId":"en_upc_mega_charizard_x","name":"Mega Charizard X ex Ultra Premium Collection","category":"ultra_premium","language":"en"},
 {"id":3313,"canonicalId":"jp_inferno_x_booster_pack","name":"Inferno X Booster Pack [JP]","category":"booster_pack","language":"jp"},
 {"id":3314,"canonicalId":"en_phantasmal_flames_booster_pack","name":"Phantasmal Flames Booster Pack","category":"booster_pack","setName":"Phantasmal Flames","language":"en"},
@@ -4571,6 +4571,7 @@
 "mystictrades.no/pokemon/booster-packs-bundles/pre-order-pokemon-tcg-me05-pitch-black-booster-pack-risk-of-allocation":11731,
 "mystictrades.no/pokemon/booster-packs-bundles/pre-order-pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle-6-pakker":4589,
 "mystictrades.no/pokemon/booster-packs-bundles/produktnavn-forhandsbestilling-pokemon-sv085-prismatic-evolutions-booster-pack":3316,
+"mystictrades.no/pokemon/booster-pakker-bundles/forhandsbestilling-pokemon-me01-mega-evolution-base-set-sleeved-booster-pack":4075,
 "mystictrades.no/pokemon/booster-pakker-bundles/forhandsbestilling-pokemon-sv10-destined-rivals-booster-pack-bundle-6-pakker-rare":4572,
 "mystictrades.no/pokemon/booster-pakker-bundles/forhandsbestilling-pokemon-tcg-fusion-strike-sleeved-booster-pack":4363,
 "mystictrades.no/pokemon/booster-pakker-bundles/forhandsbestilling-pokemon-tcg-scarlet-violet-base-set-sleeved-booster-display-24-pakker":3625,
@@ -5521,6 +5522,7 @@
 "playlot.no/produkt/generations-elite-trainer-box":10332,
 "playlot.no/produkt/glory-of-team-rocket-boosterpack-jpn":3332,
 "playlot.no/produkt/hidden-fates-boosterpack":3319,
+"playlot.no/produkt/hidden-fates-tin-charizard":3340,
 "playlot.no/produkt/iono-premium-tournament-collection":5153,
 "playlot.no/produkt/ionos-bellibolt-ex-premium-collection-boks":3433,
 "playlot.no/produkt/journey-together-3pk-blister":3409,
@@ -5528,6 +5530,7 @@
 "playlot.no/produkt/journey-together-boosterpack":3350,
 "playlot.no/produkt/journey-together-checklane-blister":3429,
 "playlot.no/produkt/kangaskhan-ex-collection-box":12764,
+"playlot.no/produkt/kanto-friends-minitin":3486,
 "playlot.no/produkt/kanto-powers-minitin":3888,
 "playlot.no/produkt/lost-abyss-boosterpack-jpn":4801,
 "playlot.no/produkt/lost-origin-boosterbox":5173,
