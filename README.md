@@ -99,4 +99,11 @@ gaves egen side gir vilkår, bindingstid og sist oppdatert. Bilder hentes ikke, 
 lenkene går til gavens side hos kilden. Gaver som krever kjøp eller starter et
 abonnement, vises som «Betinget tilbud», ikke «Gratis».
 
+`rabatta` (Rabatta-poeng) og kodene fra Rabatta leses fra de åpne sidene under
+`rabatta.app/no/shops` med Crawlee: listen sier hvilke butikker som har koder eller
+poeng, og bare de sidene åpnes. Antall poeng er ikke oppgitt åpent og vises derfor
+ikke. Listen bak innlogging (`/app/shops`) hentes ikke. Rabatta forbeholder seg
+rettighetene til datautvinning i robots.txt; fjern kilden hvis de ber om det.
+CLI-valg: `--skip-rabatta` og `--rabatta-shops fjellsport.no,2020`.
+
 The crawlers only extract publicly available information. No proprietary or copyrighted content from third parties is included in this repository. Offers requiring authentication/login are not shown. If a discount code is shown, it is because it is available without login.

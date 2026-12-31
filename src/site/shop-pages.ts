@@ -108,7 +108,7 @@ function headHtml(options: { title: string; description: string; path: string; i
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(options.title)}</title>
-<script src="/theme.js?v=10"></script>
+<script src="/theme.js?v=11"></script>
 <script>if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("is-mobile");</script>
 <link rel="stylesheet" href="/site.css?v=10">
 <link rel="stylesheet" href="/merchants.css?v=1">

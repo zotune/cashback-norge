@@ -170,17 +170,18 @@ test("Godpris goes on with another key when the first one runs out in the middle
 });
 
 test("a slow source is stopped after its time limit and keeps the deals it has read", async () => {
+  // The limit leaves room for a slow start when the whole suite runs at once.
   let products = 0;
   const server = createServer((req, res) => {
     const target = new URL(new URL(req.url!, "http://localhost").searchParams.get("url")!);
     res.setHeader("Content-Type", "text/html");
     if (target.pathname === "/tilbud") res.end(Array.from({ length: 40 }, (_, id) => `<div class="search-item-wrapper"><h3><a href="https://godpris.no/produkt/1234${id}" title="${product.name}">${product.name}</a></h3><a data-price="2990"></a><div class="app-offer-badge"><span aria-hidden="true">25%</span></div></div>`).join(""));
-    else { products++; setTimeout(() => res.end(ld(godProduct([godOffer]))), 200); }
+    else { products++; setTimeout(() => res.end(ld(godProduct([godOffer]))), 700); }
   });
   await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
   const address = server.address(); assert.ok(address && typeof address === "object");
   try {
-    const deals = await fetchProductDealSource({ source: "godpris", generatedAt: now, logger: { info() {}, warn() {}, error() {} }, maxPages: 1, maxRunSecs: 2, requestUrl: url => `http://127.0.0.1:${address.port}/?url=${encodeURIComponent(url)}` });
+    const deals = await fetchProductDealSource({ source: "godpris", generatedAt: now, logger: { info() {}, warn() {}, error() {} }, maxPages: 1, maxRunSecs: 8, requestUrl: url => `http://127.0.0.1:${address.port}/?url=${encodeURIComponent(url)}` });
     assert.ok(deals.length > 0 && deals.length < 40, String(deals.length));
     assert.ok(products < 40);
   } finally { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())); }

@@ -14,18 +14,18 @@ async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const allShops = args.includes("--all");
   const writeSitePreview = args.includes("--write-site");
-  const shopSlugs = args.filter((value) => !value.startsWith("--"));
-  const selectedShops = allShops
-    ? undefined
-    : shopSlugs.length > 0
-      ? shopSlugs
-      : ["lyko", "temu"];
+  const requestedShops = args.filter((value) => !value.startsWith("--"));
+  const shops = allShops
+    ? []
+    : requestedShops.length > 0
+      ? requestedShops
+      : ["fjellsport.no", "temu.com"];
   const logger = createConsoleLogger();
   const generatedAt = new Date().toISOString();
   const offers = await fetchRabatta({
     generatedAt,
     logger,
-    ...(selectedShops === undefined ? {} : { shopSlugs: selectedShops }),
+    shops,
   });
 
   if (writeSitePreview) {
@@ -50,7 +50,7 @@ async function main(): Promise<void> {
     const previewPath = resolve("site/cashback-index.json");
     await writeJsonFile(previewPath, previewIndex);
     console.info(
-      `Rabatta preview: wrote ${offers.length} codes to ${previewPath}`,
+      `Rabatta preview: wrote ${offers.length} offers to ${previewPath}`,
     );
     return;
   }

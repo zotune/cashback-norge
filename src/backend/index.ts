@@ -215,7 +215,7 @@ type CliConfig = {
   groceryOffersPath: string;
   skipPrisjaktDeals: boolean;
   prisjaktDealsPath: string;
-  rabattaShopSlugs: string[];
+  rabattaShops: string[];
   sourceHealthPath: string;
   sourceWarningsPath: string;
   dnbPageDataUrl: string;
@@ -277,10 +277,9 @@ async function main(): Promise<void> {
   // Awin allows 20 API requests per minute, so its programme details take
   // about four minutes; Phase 3 runs meanwhile and Awin's domains join the
   // full lookup in Phase 4. Spenn fetches its offers and refunder rates now
-  // and maps merchant names in Phase 4. Rabatta's public Norwegian catalogue
-  // provides exact locale-specific shop ids, so no Swedish, Danish or Finnish
-  // variants are accepted by fuzzy search. --rabatta-shops can restrict local
-  // test crawls.
+  // and maps merchant names in Phase 4. Rabatta's open Norwegian list gives
+  // exact shop ids, so no Swedish, Danish or Finnish variants are accepted by
+  // fuzzy search. --rabatta-shops can restrict local test crawls.
   // A rejected Awin token must not stop the other sources, so a failed run
   // reuses Awin's own offers for up to 14 days, like the other providers.
   const awinOffersPromise = startEarly(config.skipAwin ? Promise.resolve([]) : collectOffers({
@@ -321,18 +320,18 @@ async function main(): Promise<void> {
   const rabattaOffersPromise = startEarly(config.skipRabatta ? Promise.resolve([]) : collectOffers({
     label: "Rabatta",
     maxPreviousOfferAgeDays: STALE_PROVIDER_FALLBACK_MAX_AGE_DAYS,
-    // Rabatta shares the rabattkode provider key with the Rabattkode source,
+    // Rabatta's codes share the rabattkode provider key with the Rabattkode source,
     // so the fallback must only reuse the offers that came from rabatta.app.
+    // Its points have their own provider key.
     previousOfferFilter: (offer) =>
       parseUrl(offer.sourceUrl)?.hostname === "rabatta.app",
+    previousOfferProviders: ["rabattkode", "rabatta"],
     provider: "rabattkode",
     reusePreviousOnFailure: true,
     run: () => fetchRabatta({
       generatedAt,
       logger,
-      ...(config.rabattaShopSlugs.length === 0
-        ? {}
-        : { shopSlugs: config.rabattaShopSlugs }),
+      shops: config.rabattaShops,
     }),
   }));
 
@@ -1422,7 +1421,7 @@ function readCliConfig(args: string[]): CliConfig {
     groceryOffersPath: resolve(readArgumentValue(args, "--grocery-offers-output") ?? "data/grocery-offers.json"),
     skipPrisjaktDeals: args.includes("--skip-prisjakt-deals"),
     prisjaktDealsPath: resolve(readArgumentValue(args, "--prisjakt-deals-output") ?? "data/prisjakt-deals.json"),
-    rabattaShopSlugs: readCommaSeparatedArgument(args, "--rabatta-shops"),
+    rabattaShops: readCommaSeparatedArgument(args, "--rabatta-shops"),
     dnbPageDataUrl:
       readArgumentValue(args, "--dnb-page-data-url") ??
       "https://www.dnb.no/kundeprogram/fordeler/faste-rabatter",
