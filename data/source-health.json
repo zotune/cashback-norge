@@ -1,41 +1,41 @@
 {
-  "generatedAt": "2026-12-31T15:39:50.468Z",
+  "generatedAt": "2027-01-01T14:12:09.309Z",
   "sources": {
     "Addrevenue": {
       "usual": 86,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Agrol": {
-      "usual": 23,
-      "lastOk": "2026-12-31"
+      "usual": 22,
+      "lastOk": "2027-01-01"
     },
     "Akademikerne Pluss": {
       "usual": 28,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "AMCAR": {
       "usual": 22,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Awin": {
       "usual": 41,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "babypakker": {
       "usual": 15,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Bate": {
       "usual": 55,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "BBL Fordel": {
       "usual": 28,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Coop": {
       "usual": 7,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Coupert": {
       "usual": 27,
@@ -43,67 +43,71 @@
     },
     "CupoNation": {
       "usual": 10,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Curve": {
       "usual": 62,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Dagligvarer": {
-      "usual": 920,
-      "lastOk": "2026-12-31"
+      "usual": 901,
+      "lastOk": "2027-01-01"
     },
     "DNB": {
       "usual": 64,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "DNB SATS": {
       "usual": 1,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "DNB Supertilbud": {
       "usual": 0,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Dreams": {
-      "usual": 223,
-      "lastOk": "2026-12-31"
+      "usual": 222,
+      "lastOk": "2027-01-01"
     },
     "Elbilforeningen": {
       "usual": 24,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Elkjøp": {
       "usual": 8,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "FinnKupongkoder": {
       "usual": 0,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "gjerrigknark": {
       "usual": 37,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "gratis": {
       "usual": 36,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Gratis Bursdag": {
       "usual": 56,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Huseierne": {
       "usual": 18,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Hørselsforbundet": {
       "usual": 12,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
+    },
+    "Instabank": {
+      "usual": 13,
+      "lastOk": "2027-01-01"
     },
     "Kickback": {
       "usual": 5,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Klarna": {
       "usual": 105,
@@ -111,87 +115,87 @@
     },
     "KNA": {
       "usual": 12,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "KNBF": {
       "usual": 20,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Kondis": {
       "usual": 13,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "LHL": {
       "usual": 6,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "LO Favør": {
       "usual": 16,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "LogBuy": {
       "usual": 19,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "NAF": {
       "usual": 51,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Nettbonus": {
       "usual": 150,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "NITO": {
       "usual": 35,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "NJFF": {
       "usual": 22,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Norges Huseierforbund": {
       "usual": 23,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Norsk Revmatikerforbund": {
       "usual": 16,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Norskfamilie": {
       "usual": 37,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Norwegian Reward": {
       "usual": 3,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "OBOS": {
-      "usual": 61,
-      "lastOk": "2026-12-31"
+      "usual": 59,
+      "lastOk": "2027-01-01"
     },
     "Orion": {
       "usual": 6,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Partner-Ads": {
       "usual": 52,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Pensjonistforbundet": {
       "usual": 28,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Rabatta": {
-      "usual": 293,
-      "lastOk": "2026-12-31"
+      "usual": 299,
+      "lastOk": "2027-01-01"
     },
     "Rabattkode": {
-      "usual": 148,
-      "lastOk": "2026-12-31"
+      "usual": 145,
+      "lastOk": "2027-01-01"
     },
     "Rabble": {
-      "usual": 100,
-      "lastOk": "2026-12-31"
+      "usual": 101,
+      "lastOk": "2027-01-01"
     },
     "re:member": {
       "usual": 194,
@@ -199,55 +203,55 @@
     },
     "Redningsselskapet": {
       "usual": 7,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Santander": {
       "usual": 71,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "SAS": {
       "usual": 276,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Skiforeningen": {
       "usual": 7,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "SpareBank 1": {
       "usual": 21,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Sparebørsen": {
       "usual": 406,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "sparelosen": {
       "usual": 6,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Spenn": {
-      "usual": 210,
-      "lastOk": "2026-12-31"
+      "usual": 211,
+      "lastOk": "2027-01-01"
     },
     "Studentkortet": {
-      "usual": 183,
-      "lastOk": "2026-12-31"
+      "usual": 182,
+      "lastOk": "2027-01-01"
     },
     "StudentTorget": {
-      "usual": 236,
-      "lastOk": "2026-12-31"
+      "usual": 234,
+      "lastOk": "2027-01-01"
     },
     "Syklistforeningen": {
       "usual": 14,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Tekna": {
       "usual": 13,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "TF Bank": {
-      "usual": 76,
-      "lastOk": "2026-12-31"
+      "usual": 75,
+      "lastOk": "2027-01-01"
     },
     "Tilbud-siden: Godpris": {
       "usual": 42,
@@ -255,63 +259,63 @@
     },
     "Tilbud-siden: Klarna": {
       "usual": 132,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Tilbud-siden: Prisjakt": {
-      "usual": 399,
-      "lastOk": "2026-12-31"
+      "usual": 406,
+      "lastOk": "2027-01-01"
     },
     "Tilbud-siden: Prisradar": {
-      "usual": 53,
-      "lastOk": "2026-12-31"
+      "usual": 57,
+      "lastOk": "2027-01-01"
     },
     "Tilbud-siden: Tek": {
-      "usual": 293,
-      "lastOk": "2026-12-31"
+      "usual": 326,
+      "lastOk": "2027-01-01"
     },
     "TOBB": {
       "usual": 61,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Tradedoubler": {
       "usual": 50,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "TradeTracker": {
       "usual": 46,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Trumf": {
       "usual": 276,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "TrustDeals": {
       "usual": 16,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "UNiDAYS": {
-      "usual": 30,
-      "lastOk": "2026-12-31"
+      "usual": 29,
+      "lastOk": "2027-01-01"
     },
     "Unio": {
       "usual": 12,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "USBL": {
       "usual": 50,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "Utdanning i Bergen": {
-      "usual": 117,
-      "lastOk": "2026-12-31"
+      "usual": 116,
+      "lastOk": "2027-01-01"
     },
     "Vebl": {
       "usual": 21,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     },
     "YS": {
       "usual": 19,
-      "lastOk": "2026-12-31"
+      "lastOk": "2027-01-01"
     }
   }
 }
