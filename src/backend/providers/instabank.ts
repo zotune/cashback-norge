@@ -66,7 +66,7 @@ export async function fetchInstabank(input: FetchInstabankInput): Promise<Cashba
       const $ = load(fallback ? renderedPage(text, fallback) : text);
       $("script, style, nav, header, footer").remove();
       if (kind === "discounts") calendar = readCalendar($, input.generatedAt, Boolean(fallback));
-      else costs = readCosts($);
+      else costs = readCosts($, input.logger);
       input.logger.info(`Instabank: parsed ${kind} from ${fallback ? "WordPress API" : "HTML"} ${request.url}`);
     },
     failedRequestHandler: async ({ request, crawler: queue }, error) => {
@@ -198,7 +198,7 @@ function readCalendar($: CheerioAPI, generatedAt: string, fromApi: boolean): Cal
   return { months: [...months.values(), ...previews].sort((a, b) => a.year - b.year || a.month - b.month), green, terms };
 }
 
-function readCosts($: CheerioAPI): string {
+function readCosts($: CheerioAPI, logger: Logger): string {
   const text = clean($("body").html() ?? "");
   const fee = text.match(/Termingebyr\s+(\d+(?:[.,]\d+)?)\s*kr/i)?.[1];
   const rate = text.match(/Nominell rente\s+(\d+(?:[.,]\d+)?)\s*%/i)?.[1];
@@ -206,7 +206,11 @@ function readCosts($: CheerioAPI): string {
   if (!fee || !rate || !/ikke har en rentefri periode|ingen rentefri periode/i.test(text)) {
     throw new Error("Instabank: current interest-free-period statement, interest rate or term fee missing");
   }
-  return `${rate} % nominell rente. Termingebyr ${fee} kr.${fx ? ` Valutapåslag ${fx} %.` : ""} Rabattgrenser gjelder samlet, ikke per kjøp. Renter og gebyrer kan spise opp rabatten.`;
+  // The ad must show the bank's current example, so it is its own line (getInstabankExample).
+  const example = text.match(/effektiv rente\s*(\d+(?:[.,]\d+)?)\s*%,?\s*(\d[\d ]*)\s*kr,?\s*o\/\s*(\d+)\s*år,?\s*kostnad:?\s*\d[\d ]*\s*kr,?\s*totalt:?\s*(\d[\d ]*)\s*kr/i);
+  if (!example) logger.warn("Instabank: the card page has no loan example in the known form; the ad uses the built-in one");
+  const exampleLine = example ? `\nEff. rente ${example[1]} %, ${example[2]!.trim()} kr/${example[3]} år, totalt ${example[4]!.trim()} kr.` : "";
+  return `${rate} % nominell rente. Termingebyr ${fee} kr.${fx ? ` Valutapåslag ${fx} %.` : ""} Rabattgrenser gjelder samlet, ikke per kjøp. Renter og gebyrer kan spise opp rabatten.${exampleLine}`;
 }
 
 function clean(text: string): string { return stripHtml(text).replace(/\s+/g, " ").trim(); }

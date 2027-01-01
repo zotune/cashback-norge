@@ -3,7 +3,7 @@
 // Styles live in site/site.css; the pages own their layout.
 import { INSTABANK_AD, PROVIDER_COLORS, PREMIUM_CARDS, type BonusCard } from "../shared/provider-data";
 import { isCashbackOffer, isRecord, type CashbackOffer } from "../shared/cashback";
-import { getCardBenefitOffers, getFreeCards, getInstabankMonth, watchCardBenefitDate } from "../shared/card-benefits";
+import { getCardBenefitOffers, getFreeCards, getInstabankExample, getInstabankMonth, watchCardBenefitDate } from "../shared/card-benefits";
 import { getSupportAdvertisementText, getSupportAdvertisementTooltipParts, selectSupportAdvertisement, type SupportAdvertisement } from "../shared/support-advertisements";
 import { formatTooltipHtml } from "../shared/tooltip-content";
 import { getBrandChipCss, getBrandButtonCss } from "../shared/theme";
@@ -55,7 +55,7 @@ export type SupportInvite = { id: string; name: string; url: string; title: stri
 
 /** The Instabank card for this draw, or undefined when the draw picked another ad. */
 export function getInstabankInvite(draw: number, benefits: CashbackOffer[], now = new Date()): SupportInvite | undefined {
-  if (selectSupportAdvertisement(draw, now) !== INSTABANK_AD) return undefined;
+  if (selectSupportAdvertisement(draw) !== INSTABANK_AD) return undefined;
   const month = getInstabankMonth(benefits, now);
   return {
     id: "instabank", name: "Instabank", url: INSTABANK_AD.url,
@@ -63,7 +63,7 @@ export function getInstabankInvite(draw: number, benefits: CashbackOffer[], now 
     description: month
       ? `${month}. Sjekk bransjekode og rabattgrenser. Ingen rentefri periode.`
       : "Se gjeldende rabatter og vilkår hos Instabank. Ingen rentefri periode.",
-    finePrint: INSTABANK_AD.example,
+    finePrint: getInstabankExample(benefits, now),
     action: "Se vilkårene hos Instabank",
   };
 }

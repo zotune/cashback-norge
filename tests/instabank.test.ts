@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { fetchInstabank } from "../src/backend/providers/instabank.js";
 import { collectProviderOffers } from "../src/backend/provider-offers.js";
 import { buildCashbackIndex, findOffersForHostname, isCashbackIndex, isCashbackOffer, type CashbackOffer } from "../src/shared/cashback.js";
-import { getActiveCardBenefits, getCardBenefitOffers, getFreeCards, getInstabankMonth, osloDate, watchCardBenefitDate } from "../src/shared/card-benefits.js";
+import { getActiveCardBenefits, getCardBenefitOffers, getFreeCards, getInstabankExample, getInstabankMonth, osloDate, watchCardBenefitDate } from "../src/shared/card-benefits.js";
 import { buildProviderMeta, FREE_CARDS, INSTABANK_AD, PROVIDER_TIPS } from "../src/shared/provider-data.js";
 import { calculateCashback, calculateCashbackMaxKr } from "../src/shared/reward-calculation.js";
 import { isCashbackFoundMessage, isOffersForUrlResponse } from "../src/shared/extension-messages.js";
@@ -162,7 +162,7 @@ test("dated November announcement overrides the stale calendar without taking th
     assert.equal(card.pct, 0.03);
     assert.equal(card.minPct, undefined);
     assert.match(card.tip, /November: 3 % på netthandel/);
-    // The campaign runs in November, so the chip is a marked ad with the affiliate link.
+    // The chip is a marked ad with the affiliate link.
     assert.deepEqual([card.ad, card.url], [true, INSTABANK_AD.url]);
   }, { body });
 });
@@ -184,7 +184,7 @@ test("December announcement takes precedence and only explicitly dated next-year
     assert.match(tip, /Desember: 5 % på kjøp hos gullsmed\nJanuar: 4 % på bøker/);
     assert.doesNotMatch(tip + getSupportAdvertisementText(INSTABANK_AD), /3 %|alle kjøp/);
     const card = getFreeCards(offers, january).find(c => c.badge === "instabank")!;
-    assert.deepEqual([card.minPct, card.maxPct, card.ad, card.url], [0, 0.04, undefined, "https://instabank.no/kredittkort"]);
+    assert.deepEqual([card.minPct, card.maxPct, card.ad, card.url], [0, 0.04, true, INSTABANK_AD.url]);
   }, { body });
 });
 
@@ -230,8 +230,8 @@ test("the current benefit joins the free cards as a conditional card with this m
   assert.deepEqual(cards.slice(1), FREE_CARDS);
   const card = cards[0]!;
   assert.deepEqual({ ...card, tip: undefined }, {
-    pct: 0.05, minPct: 0, maxPct: 0.05, label: "Instabank", badge: "instabank", url: "https://instabank.no/kredittkort",
-    approx: false, conditional: true, tip: undefined,
+    pct: 0.05, minPct: 0, maxPct: 0.05, label: "Instabank", badge: "instabank", url: INSTABANK_AD.url,
+    approx: false, conditional: true, ad: true, tip: undefined,
   });
   assert.deepEqual(card.tip.split("\n"), [
     "Oktober: 5 % på sportsutstyr",
@@ -250,6 +250,23 @@ test("the current benefit joins the free cards as a conditional card with this m
   assert.deepEqual([novemberCard.pct, novemberCard.minPct], [0.05, undefined]);
   assert.equal(getFreeCards([], new Date(generatedAt)), FREE_CARDS);
   assert.equal(getFreeCards(offers, new Date("2026-11-08T12:00:01Z")), FREE_CARDS);
+});
+
+test("the loan example in the ad is the one on the bank's card page, with the built-in one as fallback", async () => {
+  const now = new Date(generatedAt);
+  const warnings: string[] = [];
+  const warnLogger = { ...logger, warn: (message: string) => { warnings.push(message); } };
+  const cardBody = costs.replace("</ul>", "</ul><p>Nominell rente 18,9%, effektiv rente 23,10%, 45 000 kr, o/1 år, kostnad: 5 300 kr, totalt: 50 300 kr.</p>");
+  await withSource(async (urls) => {
+    const offers = await fetchInstabank({ ...urls, generatedAt, logger: warnLogger });
+    assert.equal(getInstabankExample(offers, now), "Eff. rente 23,10 %, 45 000 kr/1 år, totalt 50 300 kr.");
+    assert.equal(warnings.length, 0);
+  }, { cardBody });
+  await withSource(async (urls) => {
+    const offers = await fetchInstabank({ ...urls, generatedAt, logger: warnLogger });
+    assert.equal(getInstabankExample(offers, now), INSTABANK_AD.example);
+    assert.match(warnings.join("\n"), /no loan example/);
+  });
 });
 
 test("an already open page updates once when the Oslo date changes and the watcher can be disposed", (t) => {

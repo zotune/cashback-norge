@@ -57,9 +57,8 @@ export function getFreeCards(offers: CashbackOffer[], now = new Date()): BonusCa
   // 0 % as the lower bound. All purchases and all online shopping apply here.
   const allPurchases = /^\d+(?:[.,]\d+)?\s*%$/.test(benefit.reward.trim()) &&
     /^(?:alle kjøp|(?:all )?netthandel(?: inkludert .*)?)$/i.test(benefit.cardBenefit!.category);
-  // While the Instabank campaign runs, the chip uses the affiliate link.
-  const today = osloDate(now);
-  const ad = benefit.provider === "instabank" && today >= INSTABANK_AD.validFrom && today <= INSTABANK_AD.validUntil;
+  // The Instabank chip uses the affiliate link and is marked as an ad.
+  const ad = benefit.provider === "instabank";
   const card: BonusCard = {
     pct,
     ...(allPurchases ? {} : { minPct: 0, maxPct: pct }),
@@ -76,13 +75,20 @@ export function getFreeCards(offers: CashbackOffer[], now = new Date()): BonusCa
 
 function describeBenefit(name: string, offer: CashbackOffer): string {
   // The December announcement reads "all kjøp hos gullsmed" in the bank's HTML.
-  const category = offer.cardBenefit!.category.replace(/^all kjøp hos /i, "kjøp hos ");
+  // January's reads "alt av hjem, interiør og møbler".
+  const category = offer.cardBenefit!.category.replace(/^all kjøp hos /i, "kjøp hos ").replace(/^alt av /i, "");
   return `${name}: ${formatCompactRewardLabel(offer) ?? offer.reward} på ${category}`;
 }
 
 export function getInstabankMonth(offers: CashbackOffer[], now = new Date()): string | undefined {
   const current = getActiveCardBenefits(offers, now).find((offer) => offer.provider === "instabank" && offer.cardBenefit?.kind === "monthly");
   return current && describeBenefit(monthName(current.cardBenefit!.validFrom!), current);
+}
+
+/** The bank's own representative example, as the crawl last read it. */
+export function getInstabankExample(offers: CashbackOffer[], now = new Date()): string {
+  const current = getActiveCardBenefits(offers, now).find((offer) => offer.provider === "instabank");
+  return current?.terms.split("\n").find((line) => /^Eff\. rente .+ totalt .+ kr\.$/.test(line)) ?? INSTABANK_AD.example;
 }
 
 function describeCardBenefits(current: CashbackOffer, offers: CashbackOffer[], now: Date): string {

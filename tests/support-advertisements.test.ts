@@ -1,25 +1,37 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { INSTABANK_AD, SUPPORT_LINKS } from "../src/shared/provider-data.js";
-import { isInstabankAdActive, selectSupportAdvertisement } from "../src/shared/support-advertisements.js";
+import { selectSupportAdvertisement } from "../src/shared/support-advertisements.js";
 
 const november = new Date("2026-11-04T12:00:00Z");
 
 test("Instabank gets 80 percent and every other support link remains reachable", () => {
-  const picks = Array.from({ length: 1000 }, (_, i) => selectSupportAdvertisement((i + 0.5) / 1000, november));
+  const picks = Array.from({ length: 1000 }, (_, i) => selectSupportAdvertisement((i + 0.5) / 1000));
   assert.equal(picks.filter(pick => pick === INSTABANK_AD).length, 800);
   assert.deepEqual(new Set(picks.filter(pick => pick !== INSTABANK_AD)), new Set(SUPPORT_LINKS));
-  assert.equal(selectSupportAdvertisement(0.799999, november), INSTABANK_AD);
-  assert.equal(selectSupportAdvertisement(0.8, november), SUPPORT_LINKS[0]);
-  assert.equal(selectSupportAdvertisement(1, november), SUPPORT_LINKS.at(-1));
+  assert.equal(selectSupportAdvertisement(0.799999), INSTABANK_AD);
+  assert.equal(selectSupportAdvertisement(0.8), SUPPORT_LINKS[0]);
+  assert.equal(selectSupportAdvertisement(1), SUPPORT_LINKS.at(-1));
 });
 
-test("campaign expiry follows Oslo midnight", () => {
-  assert.equal(isInstabankAdActive(new Date("2026-10-31T22:59:59Z")), false);
-  assert.equal(isInstabankAdActive(new Date("2026-10-31T23:00:00Z")), true);
-  const expired = new Date("2026-12-31T23:00:00Z");
-  assert.equal(isInstabankAdActive(expired), false);
-  for (const draw of [0, 0.5, 0.8, 0.99]) assert.notEqual(selectSupportAdvertisement(draw, expired), INSTABANK_AD);
+test("the ad goes on after New Year with the new month's rebate and the bank's current loan example", async () => {
+  const { getInstabankInvite } = await import("../src/site/site-ui.js");
+  const row = (month: string, category: string, last: string) => ({
+    provider: "instabank", merchantName: "Instabank", domains: [], reward: "5 %",
+    sourceUrl: "https://instabank.no/kredittkort/rabatter", activationUrl: "https://instabank.no/kredittkort", updatedAt: "2026-12-31T12:00:00Z",
+    terms: "Maks rabatt pr måned er kr 500\nEff. rente 23,10 %, 45 000 kr/1 år, totalt 50 300 kr.",
+    cardBenefit: { kind: "monthly" as const, category, validFrom: `${month}-01`, validUntil: `${month}-${last}` },
+  });
+  const offers = [row("2026-12", "all kjøp hos gullsmed", "31"), row("2027-01", "alt av hjem, interiør og møbler", "31")];
+  const december = getInstabankInvite(0, offers, new Date("2026-12-31T22:59:59Z"))!;
+  const january = getInstabankInvite(0, offers, new Date("2026-12-31T23:00:00Z"))!;
+  assert.match(december.description, /^Desember: 5 % på kjøp hos gullsmed\./);
+  assert.match(january.description, /^Januar: 5 % på hjem, interiør og møbler\. .*Ingen rentefri periode/);
+  assert.deepEqual([january.url, january.finePrint], [INSTABANK_AD.url, "Eff. rente 23,10 %, 45 000 kr/1 år, totalt 50 300 kr."]);
+  // Without fresh data the ad promises no rebate and keeps the built-in example.
+  const later = getInstabankInvite(0, offers, new Date("2027-03-01T12:00:00Z"))!;
+  assert.doesNotMatch(later.description, /\d %/);
+  assert.equal(later.finePrint, INSTABANK_AD.example);
 });
 
 test("the footer reuses dated card benefits and rebate limits, never inventing benefits without source data", async () => {

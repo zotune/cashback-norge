@@ -341,10 +341,10 @@ export const INSTABANK_AD = {
   emoji: "💳",
   url: "https://oriomed.com/click.track?CID=452956&AFID=570033&ADID=2608370&SID=",
   affiliate: true,
-  validFrom: "2026-11-01",
-  validUntil: "2026-12-31",
-  // Monthly terms come from the dated card benefits, independently of the ad period.
-  // Credit ads must carry the representative example. Keep it to one line.
+  // No end date: the month's rebate comes from the dated card benefits, and the ad runs until
+  // Orion ends the campaign and it is removed here.
+  // Credit ads must carry the representative example, on one line. The bank's current one is
+  // read by the crawl; this is used when it is missing.
   example: "Eff. rente 22,85 %, 45 000 kr/1 år, totalt 50 219 kr.",
 } as const;
 
@@ -353,7 +353,6 @@ export const SUPPORT_LINKS = [
   { text: "Horde: Oversikt over alle kort", detail: "Horde: Oversikt over alle kort + nedbetaling", emoji: "📊", url: "https://app.horde.no/66CS/verve?code=kloube", affiliate: true },
   { text: "Kjøp en kaffe til utvikler ♥", emoji: "☕", url: "https://buymeacoffee.com/adore", affiliate: false },
   { text: "Wise: Gratis overføring til utlandet", detail: "Wise: Gratis utlandsoverføring opptil 5 000 kr", emoji: "🌍", url: "https://wise.com/invite/dic/mikaele41", affiliate: true },
-  { text: "Tibber: 1 000 kr i Tibber Store", detail: "Tibber: 1 000 kr i Store eller 12 mnd fri avgift", emoji: "⚡", url: "https://invite.tibber.com/nwm7kene", affiliate: true },
   { text: "Revolut: Gratis valutaveksling", detail: "Revolut: Gratis valutaveksling + bonus", emoji: "💳", url: "https://revolut.com/referrals?r=FELPJK", affiliate: true },
   { text: "Crypto.com: Gratis Spotify/Netflix", detail: "Crypto.com: 3-6 mnd gratis Spotify/Netflix", emoji: "🎵", url: "https://crypto.com/app/ns3fma5hou", affiliate: true },
   { text: "NBX: 75 kr i BTC", emoji: "₿", url: "https://app.nbx.com/login/signup?referral=cjgOu54PvA", affiliate: true },
