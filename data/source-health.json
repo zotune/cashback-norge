@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T14:12:09.309Z",
+  "generatedAt": "2027-01-01T17:06:58.640Z",
   "sources": {
     "Addrevenue": {
       "usual": 86,
@@ -50,7 +50,7 @@
       "lastOk": "2027-01-01"
     },
     "Dagligvarer": {
-      "usual": 901,
+      "usual": 882,
       "lastOk": "2027-01-01"
     },
     "DNB": {
@@ -170,7 +170,7 @@
       "lastOk": "2027-01-01"
     },
     "OBOS": {
-      "usual": 59,
+      "usual": 57,
       "lastOk": "2027-01-01"
     },
     "Orion": {
@@ -190,7 +190,7 @@
       "lastOk": "2027-01-01"
     },
     "Rabattkode": {
-      "usual": 145,
+      "usual": 143,
       "lastOk": "2027-01-01"
     },
     "Rabble": {
@@ -238,7 +238,7 @@
       "lastOk": "2027-01-01"
     },
     "StudentTorget": {
-      "usual": 234,
+      "usual": 233,
       "lastOk": "2027-01-01"
     },
     "Syklistforeningen": {
@@ -258,19 +258,19 @@
       "lastOk": "2026-12-18"
     },
     "Tilbud-siden: Klarna": {
-      "usual": 132,
+      "usual": 131,
       "lastOk": "2027-01-01"
     },
     "Tilbud-siden: Prisjakt": {
-      "usual": 406,
+      "usual": 402,
       "lastOk": "2027-01-01"
     },
     "Tilbud-siden: Prisradar": {
-      "usual": 57,
+      "usual": 59,
       "lastOk": "2027-01-01"
     },
     "Tilbud-siden: Tek": {
-      "usual": 326,
+      "usual": 324,
       "lastOk": "2027-01-01"
     },
     "TOBB": {
