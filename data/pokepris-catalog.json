@@ -1,4 +1,4 @@
-{"version":1,"generatedAt":"2027-01-01T17:06:58.640Z","source":"https://www.pokepris.no","products":[
+{"version":1,"generatedAt":"2027-01-02T12:49:19.116Z","source":"https://www.pokepris.no","products":[
 {"id":3311,"canonicalId":"en_upc_mega_charizard_x","name":"Mega Charizard X ex Ultra Premium Collection","category":"ultra_premium","language":"en"},
 {"id":3313,"canonicalId":"jp_inferno_x_booster_pack","name":"Inferno X Booster Pack [JP]","category":"booster_pack","language":"jp"},
 {"id":3314,"canonicalId":"en_phantasmal_flames_booster_pack","name":"Phantasmal Flames Booster Pack","category":"booster_pack","setName":"Phantasmal Flames","language":"en"},
@@ -837,7 +837,6 @@
 {"id":10954,"canonicalId":"en_gem_pack_booster_pack_vol_3","name":"Gem Pack Booster Pack (Vol 3)","category":"booster_pack","language":"en"},
 {"id":11025,"canonicalId":"en_ascended_heroes_bundle_case","name":"Ascended Heroes Bundle (Case)","category":"bundle","setName":"Ascended Heroes","language":"en"},
 {"id":11063,"canonicalId":"en_pokemon_go_pin_collection_charmander","name":"Pokemon Go Pin Collection (Charmander)","category":"collection","setName":"Pokemon GO","language":"en"},
-{"id":11064,"canonicalId":"en_pokemon_go_pin_collection_bulbasaur","name":"Pokemon Go Pin Collection (Bulbasaur)","category":"collection","setName":"Pokemon GO","language":"en"},
 {"id":11065,"canonicalId":"en_pokemon_go_pin_collection_squirtle","name":"Pokemon Go Pin Collection (Squirtle)","category":"collection","setName":"Pokemon GO","language":"en"},
 {"id":11076,"canonicalId":"en_character_arceus_premium_collection","name":"Arceus Vstar Premium Collection (SKIP THE LINE)","category":"premium_collection","language":"en"},
 {"id":11255,"canonicalId":"en_scarlet_violet_base_premium_collection_greninja","name":"Scarlet Violet Base Premium Collection (Greninja)","category":"premium_collection","setName":"Scarlet & Violet","language":"en"},
@@ -1865,7 +1864,6 @@
 "cardcenter.no/products/pokemon-go-elite-trainer-box":3679,
 "cardcenter.no/products/pokemon-go-japansk-booster-box":7577,
 "cardcenter.no/products/pokemon-go-japansk-boosterpakke":12004,
-"cardcenter.no/products/pokemon-go-pin-collection-bulbasaur":11064,
 "cardcenter.no/products/pokemon-go-pin-collection-charmander":11063,
 "cardcenter.no/products/pokemon-go-pin-collection-squirtle":11065,
 "cardcenter.no/products/pokemon-go-premium-collection-radiant-eevee":5200,
@@ -3967,6 +3965,7 @@
 "littlemtcg.no/products/pokemon-tcg-30th-celebration-poster-collection-articuno-zapdos-moltres":12990,
 "littlemtcg.no/products/pokemon-tcg-30th-celebration-sylveon-ex-tin":13010,
 "littlemtcg.no/products/pokemon-tcg-30th-celebration-tech-sticker-collection-alolan-exeggutor":12986,
+"littlemtcg.no/products/pokemon-tcg-astral-radiance-booster-pack-en":3390,
 "littlemtcg.no/products/pokemon-tcg-aura-seeker-booster-pack-jp":5669,
 "littlemtcg.no/products/pokemon-tcg-clay-burst-booster-pack-jp":4793,
 "littlemtcg.no/products/pokemon-tcg-first-partner-illustration-collection-series-1":5623,
